@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>日算集｜日常稅務・交通・生活秒算工具箱</title>
+  <meta name="description" content="台灣免費純靜態生活試算工具箱：三聯式發票 5% 含稅未稅與國字大寫、台電 6 段累進電費與租屋對比、汽機車牌照燃料稅、郵局便利包比價、高鐵台鐵搶票日期與票價優惠一覽表。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "日算集｜日常稅務・交通・生活秒算工具箱",
+    "description": "所有計算皆在使用者瀏覽器本地即時執行，免登入、不傳送資料的台灣日常稅務、交通與生活試算工具箱。"
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <section class="home-hero" aria-label="日算集簡介">
+      <span class="page-badge">100% 瀏覽器本地即時運算・零資料上傳</span>
+      <h1>日算集｜台灣日常稅務・交通・生活秒算工具箱</h1>
+      <p class="page-lead">專為台灣生活打造的 6 款免登入極速微工具：從手開三聯式發票、租屋電費防雷、養車稅金、郵局便利包比價到高鐵台鐵搶票與票價查詢，輸入即算、一鍵複製。</p>
+      <div class="hero-pills">
+        <span class="hero-pill">免登入・免安裝</span>
+        <span class="hero-pill">最新 2025–2026 台灣官方費率</span>
+        <span class="hero-pill">專屬互動視覺預覽</span>
+        <span class="hero-pill">3 種視覺風格 ＆ 深淺色自由切換</span>
+      </div>
+    </section>
+
+    <section class="search-bar-card" aria-label="快速搜尋工具列">
+      <div class="search-input-wrap">
+        <label for="home-tool-search" class="sr-only">搜尋台灣生活試算工具</label>
+        <input id="home-tool-search" class="input" type="search" placeholder="快速搜尋工具或情境：例如 統編、一度5元、1800c.c.、1號包、週五搶票、大學生5折..." autocomplete="off">
+        <button type="button" id="home-search-clear" class="btn btn-sm" style="display:none;">清除</button>
+      </div>
+      <div class="search-meta-row">
+        <div class="chip-row" style="margin-top:0;" aria-label="熱門關鍵字快速篩選">
+          <button type="button" class="chip" data-search-chip="統編">統編／發票</button>
+          <button type="button" class="chip" data-search-chip="租屋">租屋電費</button>
+          <button type="button" class="chip" data-search-chip="電動車">電動車／牌照稅</button>
+          <button type="button" class="chip" data-search-chip="便利包">郵局便利包</button>
+          <button type="button" class="chip" data-search-chip="搶票">搶票日曆</button>
+          <button type="button" class="chip" data-search-chip="大學生">大學生優惠</button>
+        </div>
+        <span id="home-search-count" class="form-hint num">共顯示 6 款工具</span>
+      </div>
+    </section>
+
+    <div id="home-recent-bar" class="recent-bar" aria-label="最近使用的工具"></div>
+
+    <div id="home-search-empty" class="search-empty" role="status">
+      <div style="font-weight:800;margin-bottom:6px;">找不到符合「<span id="home-search-term"></span>」的工具</div>
+      <div style="font-size:0.88rem;margin-bottom:12px;">您可以改用較簡短的關鍵字（如「發票」、「電費」、「郵資」），或到聯絡頁面許願想新增的工具！</div>
+      <button type="button" id="home-search-reset" class="btn btn-primary btn-sm">顯示全部工具</button>
+    </div>
+
+    <section aria-label="六大秒算工具列表">
+      <div id="home-tools-grid" class="tools-grid">
+        <a class="tool-card" href="invoice.html" data-keywords="發票 三聯式 營業稅 5% 未稅 含稅 國字大寫 統編 統一編號 會計 報稅 稅務">
+          <div class="tool-card-top">
+            <span class="tool-icon" aria-hidden="true">稅</span>
+            <span class="tool-tag">稅務會計</span>
+          </div>
+          <h2>三聯式發票含稅／未稅 ＆ 國字大寫</h2>
+          <p>5% 營業稅雙向換算、台灣會計國字大寫、財政部最新 8 碼統編檢核，附仿真手開三聯式發票示意卡片與逐格大寫對照。</p>
+          <div class="tool-card-foot">
+            <span>立即試算</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="tool-card" href="electricity.html" data-keywords="電費 台電 累進 夏月 非夏月 租屋 房東 一度5元 冷氣 度數 電器耗電 生活">
+          <div class="tool-card-top">
+            <span class="tool-icon" aria-hidden="true">電</span>
+            <span class="tool-tag">生活租屋</span>
+          </div>
+          <h2>台灣電費 ＆ 租屋一度比較</h2>
+          <p>依台電最新表燈 6 段累進電價（支援單月／雙月、夏月／非夏月、電器耗電推估），以瀑布圖一眼看清房東收費價差。</p>
+          <div class="tool-card-foot">
+            <span>立即試算</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="tool-card" href="car-tax.html" data-keywords="汽車 機車 重機 電動車 牌照稅 燃料費 公路養管費 1800 1801 排氣量 馬力 買車 稅務">
+          <div class="tool-card-top">
+            <span class="tool-icon" aria-hidden="true">車</span>
+            <span class="tool-tag">養車必備</span>
+          </div>
+          <h2>汽機車牌照稅 ＆ 燃料費</h2>
+          <p>涵蓋自用小客車、機車與純電動車（含 2030 免徵與法定馬力級距），搭配年度繳費時間軸與相鄰級距防雷對比條。</p>
+          <div class="tool-card-foot">
+            <span>立即試算</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="tool-card" href="postage.html" data-keywords="郵局 中華郵政 郵資 平信 掛號 限時 小包 便利包 1號包 2號包 3號包 便利箱 店到店 網拍 寄件">
+          <div class="tool-card-top">
+            <span class="tool-icon" aria-hidden="true">郵</span>
+            <span class="tool-tag">網拍寄件</span>
+          </div>
+          <h2>中華郵政郵資 ＆ 便利包省錢比價</h2>
+          <p>輸入重量公克與掛號／限時選項，同步算出平信、掛號、小包、便利包與便利箱／店到店參考，自動推薦最划算寄法。</p>
+          <div class="tool-card-foot">
+            <span>立即比價</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="tool-card" href="ticket-date.html" data-keywords="高鐵 台鐵 搶票 訂票日期 29天 28天 週五 連假 返鄉 去回程 Google日曆 提醒 交通">
+          <div class="tool-card-top">
+            <span class="tool-icon" aria-hidden="true">搶</span>
+            <span class="tool-tag">連假返鄉</span>
+          </div>
+          <h2>高鐵／台鐵搶票日期秒算機</h2>
+          <p>自動套用高鐵前 29 天與台鐵前 28 天（週五多訂週六日）規則，支援去回程一次算與免 API 一鍵加入 Google 日曆。</p>
+          <div class="tool-card-foot">
+            <span>立即換算</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="tool-card" href="rail-fare.html" data-keywords="高鐵 台鐵 票價 表 12站 大學生 5折 75折 88折 早鳥 65折 自由座 自強號 區間車 敬老 交通">
+          <div class="tool-card-top">
+            <span class="tool-icon" aria-hidden="true">鐵</span>
+            <span class="tool-tag">雙鐵省錢</span>
+          </div>
+          <h2>高鐵／台鐵票價 ＆ 學生優惠一覽表</h2>
+          <p>內建高鐵全線 12 站票價矩陣與台鐵大站 2025 新票價，一鍵互換起訖站，並列大學生、早鳥、敬老與自由座省下金額。</p>
+          <div class="tool-card-foot">
+            <span>立即查詢</span>
+            <span aria-hidden="true">→</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <section class="content-section" aria-label="本站特色與隱私承諾">
+      <h2>為什麼選擇日算集？</h2>
+      <ul>
+        <li><strong>純前端本地運算，保護您的財務隱私</strong>：不論是公司統編、營業額或家裡電費度數，所有試算都在您的瀏覽器當場完成，絕不傳送至任何伺服器。</li>
+        <li><strong>視覺化預覽，一看就懂</strong>：不只是冰冷的數字結果——每個工具都配備專屬純 CSS 視覺化卡片（仿真發票格、累進瀑布圖、防雷對比條、搶票倒數票卡與省錢明細表）。</li>
+        <li><strong>緊貼台灣現行最新法規與費率</strong>：同步更新財政部 5 整除統編規則、台電最新 6 段住宅電價、電動車 2030 免稅期限與台鐵 2025 年調整後參考票價。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

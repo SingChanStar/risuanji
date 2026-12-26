@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高鐵／台鐵票價表 ＆ 大學生／早鳥優惠省錢對比｜日算集</title>
+  <meta name="description" content="內建台灣高鐵全線 12 站標準車廂票價矩陣與台鐵主要大站 2025 新票價參考表，支援起訖站一鍵互換，並列全票、大學生 5/75/88 折、早鳥 65/8/9 折、敬老孩童與自由座省錢對比。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "高鐵／台鐵票價 ＆ 學生優惠一覽表",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "查詢台灣高鐵 12 站與台鐵主要大站單程票價，並列全票、自由座、大學生優惠、早鳥與敬老愛心孩童票省錢金額。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "高鐵大學生優惠 5 折、75 折、88 折乘車時要帶什麼證件？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "購買高鐵大學生優惠車票者，乘車時務必攜帶本人有效學生證正本（若學生證無當學期註冊章或為免蓋章學校，須另備在學證明正本或電子版畫面）以備查驗，未攜帶將被補收全票差額。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "高鐵自由座比標準車廂對號座便宜多少？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "高鐵自由座全票約為標準車廂對號座全票的 97 折（尾數依規則以 5 元為單位捨去），例如台北到左營對號座 1,490 元、自由座 1,445 元，單程省下 45 元。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "高鐵早鳥優惠 65 折要怎麼搶才買得到？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "高鐵早鳥優惠採記名制、限量發售，最早於乘車日前 29 天（含當天）凌晨 00:00 開放訂票。離峰時段與週二至週四班次較容易搶到 65 折或 8 折早鳥票。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "台鐵 2025 年 6 月調漲票價後，通勤族有優惠嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "行政院 TPASS 通勤月票價格維持不變，由政府吸收差額，因此每日通勤使用 TPASS 的旅客不受調漲影響；另外常客回饋方案也可依每月搭乘次數獲得現金回饋。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>雙鐵票價與優惠</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">交通省錢工具</span>
+      <h1>高鐵／台鐵票價 ＆ 學生優惠一覽表</h1>
+      <p class="page-lead">內建台灣高鐵全線 12 站標準車廂票價矩陣與台鐵主要大站 2025 新票價參考表，一鍵互換起訖站，秒看各票種比全票省多少元。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="雙鐵票價查詢區">
+      <div class="card">
+        <h2 class="section-title">選擇運具與起訖站</h2>
+
+        <div class="form-group">
+          <div class="form-label">選擇鐵路系統</div>
+          <div class="seg-group" role="group" aria-label="切換高鐵或台鐵">
+            <button type="button" class="seg-btn active" data-rail-mode="thsr">台灣高鐵（全線 12 站）</button>
+            <button type="button" class="seg-btn" data-rail-mode="tra">台鐵（主要大站參考）</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="swap-row">
+            <div>
+              <label class="form-label" for="rail-from">出發站（起站）</label>
+              <select id="rail-from" class="select"></select>
+            </div>
+            <div class="swap-btn-wrap">
+              <button type="button" id="rail-swap-btn" class="btn" title="起訖站一鍵互換" aria-label="起訖站一鍵互換">⇄ 互換</button>
+            </div>
+            <div>
+              <label class="form-label" for="rail-to">到達站（訖站）</label>
+              <select id="rail-to" class="select"></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid cols-2" style="margin-top:16px;">
+          <div class="kpi-box">
+            <div id="rail-route-title" class="kpi-label">高鐵 台北 ⇄ 左營</div>
+            <div id="rail-full-fare" class="kpi-value num">NT$ 1,490</div>
+            <div class="kpi-sub">單程基準全票</div>
+          </div>
+          <div class="kpi-box highlight">
+            <div class="kpi-label">最優惠票種參考</div>
+            <div id="rail-min-fare" class="kpi-value num" style="font-size:1.12rem;">最低 NT$ 745</div>
+            <div class="kpi-sub">詳見右側省錢對比表</div>
+          </div>
+        </div>
+
+        <div class="action-bar split">
+          <button type="button" id="rail-copy-btn" class="btn btn-primary">一鍵複製本區間票價省錢表</button>
+          <button type="button" id="rail-share-btn" class="btn">複製結果連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>票種省錢對比一覽表</span>
+          <span class="form-hint">單程票價・新台幣</span>
+        </h2>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>票種</th>
+                <th>折扣</th>
+                <th class="text-right">單程票價</th>
+                <th class="text-right">比全票省下</th>
+              </tr>
+            </thead>
+            <tbody id="rail-fare-tbody"></tbody>
+          </table>
+        </div>
+
+        <p id="rail-mode-note" style="margin:12px 0 0;font-size:0.8rem;color:var(--text-muted);"></p>
+        <div id="rail-cross-box" class="rail-cross-box" style="display:none;"></div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算規則白話說明</h2>
+      <p>出差、返鄉或規劃國內旅遊時，善用不同票種折扣能大幅降低交通預算：</p>
+      <ul>
+        <li><strong>高鐵大學生優惠（5 折 / 75 折 / 88 折）</strong>：台灣大專院校在學生（含碩博士生）搭乘指定優惠車次即可享最低 5 折票價，以台北到左營為例，單程只要 745 元，來回直接省下 1,490 元！</li>
+        <li><strong>高鐵早鳥優惠（65 折 / 8 折 / 9 折）</strong>：無年齡與身分限制，只要提早訂購指定車次（已採實名記名制）即可享折扣，建議搭配本站「<a href="ticket-date.html">搶票日期秒算機</a>」準時開搶。</li>
+        <li><strong>高鐵自由座與優待票</strong>：自由座約為全票 97 折（5 元尾數捨去），隨到隨搭最彈性；年滿 65 歲長者、身心障礙者及未滿 12 歲兒童享 5 折優待票。</li>
+        <li><strong>台鐵 2025 年 6 月新票價</strong>：台鐵已於 2025 年 6 月 23 日起實施遞遠遞減新費率（例如台北—高雄自強號調整為 994 元、台北—花蓮 583 元），區間車票價則約為自強號的 64%，短程通勤可善用 TPASS 月票。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>高鐵早鳥票改時間，原本的 65 折優惠還會保留嗎？</summary>
+          <div class="faq-answer">早鳥票若辦理「變更車次」，必須在新的車次仍有早鳥名額時才適用該班次的早鳥折數；若新車次早鳥已售完，則須補差額改為原價車票，且早鳥票採記名制不可轉讓他人。</div>
+        </details>
+        <details class="faq-item">
+          <summary>未滿 6 歲的小朋友搭高鐵或台鐵要買票嗎？</summary>
+          <div class="faq-answer">身高未滿 115 公分，或滿 115 公分但未滿 6 歲且經出示證件之兒童，不佔位時可由購票成人免費攜帶乘車；若需要獨立座位則須購買 5 折孩童優待票。</div>
+        </details>
+        <details class="faq-item">
+          <summary>用信用卡買高鐵票，為什麼沒有列在這裡的折扣表？</summary>
+          <div class="faq-answer">各家銀行信用卡升等商務車廂、紅利折抵或回饋活動會每季變動，因此本表專注列出台灣高鐵與台鐵官方常態公告之票種價格，方便先抓準基準預算。</div>
+        </details>
+        <details class="faq-item">
+          <summary>持悠遊卡或一卡通刷卡搭台鐵自強號，現在還有 9 折嗎？</summary>
+          <div class="faq-answer">台鐵電子票證已取消早期的區間 9 折，改為實施「常客回饋優惠」（依當月累積搭乘次數回饋 10%–20%）；此外，持電子票證搭乘非新自強號對號列車的里程上限已調整為 50 公里，且不可刷卡搭乘普悠瑪、太魯閣及新自強（EMU3000）。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方資料參考來源">
+      <div class="source-box-title">官方資料參考來源</div>
+      <ul>
+        <li>台灣高速鐵路股份有限公司 — 票價表與各項優惠票種說明：<a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">https://www.thsrc.com.tw/</a></li>
+        <li>國營臺灣鐵路股份有限公司 — 票價查詢系統與最新運價調整公告：<a href="https://www.railway.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.railway.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供參考，實際金額與規則以官方最新公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

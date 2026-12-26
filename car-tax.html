@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>汽機車牌照稅 ＆ 燃料費試算（含電動車免徵 ＆ 級距防雷對比）｜日算集</title>
+  <meta name="description" content="快速查詢台灣自用小客車、機車與純電動車每年 4 月牌照稅與 7 月燃料費（公路養管費），獨家相鄰級距防雷對比條，買車前一眼看穿 1800c.c. 與 1801c.c. 的年度稅差。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "汽機車牌照稅 ＆ 燃料費試算機",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "查詢台灣自用小客車、機車與純電動車之年度使用牌照稅與汽燃費／公路養管費，附年度繳費時間軸與相鄰級距防雷對比。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "台灣汽車牌照稅和燃料費分別在幾月繳納？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "自用汽車與大型重型機車的「使用牌照稅」於每年 4 月 1 日至 4 月 30 日開徵；「汽車燃料使用費（正名為公路養管費）」則於每年 7 月 1 日至 7 月 31 日開徵。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "為什麼買車大家常說要避開 1801 c.c. 或 2401 c.c.？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "因為台灣稅制採級距跳升制。1,800 c.c. 每年牌照加燃料共 11,920 元，但只要多 1 c.c. 來到 1,801 c.c.，就跳入 1,801–2,400 c.c. 級距，年度總稅費瞬間暴增至 17,410 元，每年多付 5,490 元。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "純電動車現在要繳牌照稅和燃料費嗎？免稅到什麼時候？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "立法院已三讀通過延長純電動車輛免徵使用牌照稅優惠至 2030 年 12 月 31 日止，目前亦免徵燃料費／公路養管費；待 2031 年起若恢復課徵，將依馬達最大馬力級距計稅。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "油電混合車（HEV / PHEV）可以比照電動車免繳牌照稅嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不行。只要車輛仍配有傳統內燃機引擎，就必須按照引擎汽缸排氣量級距，比照一般燃油車繳納牌照稅與燃料費。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>汽機車牌照稅 ＆ 燃料費</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">養車稅務工具</span>
+      <h1>汽機車牌照稅 ＆ 燃料費試算</h1>
+      <p class="page-lead">秒查自用小客車、機車與純電動車年度總稅金、4 月牌照稅與 7 月燃料費（公路養管費），內建買車必看「相鄰級距防雷對比條」。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="汽機車稅金試算區">
+      <div class="card">
+        <h2 class="section-title">選擇車種與排氣量／馬力級距</h2>
+
+        <div class="form-group">
+          <div class="form-label">車輛種類</div>
+          <div class="seg-group" role="group" aria-label="選擇車輛種類">
+            <button type="button" class="seg-btn active" data-tax-type="car">自用小客車</button>
+            <button type="button" class="seg-btn" data-tax-type="moto">機車／重機</button>
+            <button type="button" class="seg-btn" data-tax-type="ev">純電動小客車</button>
+          </div>
+        </div>
+
+        <div id="tax-fuel-row" class="form-group">
+          <div class="form-label">燃料別（影響 7 月汽燃費）</div>
+          <div class="seg-group" role="group" aria-label="選擇汽油或柴油">
+            <button type="button" class="seg-btn active" data-tax-fuel="gas">汽油車（含油電）</button>
+            <button type="button" class="seg-btn" data-tax-fuel="diesel">柴油車</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="tax-bracket-label" class="form-label" for="tax-bracket">汽缸總排氣量級距（c.c.）</label>
+          <select id="tax-bracket" class="select num"></select>
+        </div>
+
+        <div id="tax-exempt-box" class="notice-banner" style="display:none;margin-top:14px;"></div>
+
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-box highlight">
+            <div class="kpi-label">年度實繳總稅費</div>
+            <div id="tax-out-total" class="kpi-value num">NT$ 11,920</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">4 月使用牌照稅</div>
+            <div id="tax-out-license" class="kpi-value num">NT$ 7,120</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">7 月燃料／養管費</div>
+            <div id="tax-out-fuel" class="kpi-value num">NT$ 4,800</div>
+          </div>
+        </div>
+
+        <div class="action-bar split">
+          <button type="button" id="tax-copy-btn" class="btn btn-primary">一鍵複製年度稅費試算結果</button>
+          <button type="button" id="tax-share-btn" class="btn">複製結果連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>年度繳費時間軸 ＆ 相鄰級距防雷對比</span>
+          <span class="form-hint">純 CSS 視覺化</span>
+        </h2>
+
+        <div class="timeline" aria-label="年度繳費時間軸">
+          <div class="tl-node">
+            <span class="tl-month">每年 4/1 – 4/30</span>
+            <div class="tl-title">使用牌照稅（地方稅）</div>
+            <div id="tl-license-val" class="tl-amount num">NT$ 7,120</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">由車籍所在地地方稅務局開徵</div>
+          </div>
+          <div class="tl-node fuel">
+            <span class="tl-month">每年 7/1 – 7/31</span>
+            <div class="tl-title">汽燃費／公路養管費</div>
+            <div id="tl-fuel-val" class="tl-amount num">NT$ 4,800</div>
+            <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px;">由交通部公路局監理機關開徵</div>
+          </div>
+        </div>
+
+        <div id="tax-trap-box" class="trap-card" aria-label="相鄰級距防雷對比條"></div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算規則白話說明</h2>
+      <p>在台灣持有汽機車，每年固定會有兩筆主要規費與稅捐，並依照《使用牌照稅法》與交通部《汽車燃料使用費徵收及分配辦法》（已修法正名為「公路使用養護安全管理費」）按排氣量或馬力分級課徵：</p>
+      <ul>
+        <li><strong>自用小客車「甜蜜點」級距</strong>：最常見的是 <code>1,201–1,800 c.c.</code>（年繳 11,920 元）與 <code>601–1,200 c.c.</code>（年繳 8,640 元）。購車時務必核對行照上的「實際排氣量」，例如 1,798 c.c. 與 1,801 c.c. 雖然只差 3 c.c.，但 10 年下來稅金就相差將近 5.5 萬元！</li>
+        <li><strong>機車 150 c.c. 以下免牌照稅</strong>：白牌常見的 125 c.c. 每年僅需於 7 月繳交 450 元燃料費；但只要跨入 151 c.c. 以上（含黃牌、紅牌重機），每年 4 月也須繳納使用牌照稅。</li>
+        <li><strong>純電動車（BEV）免徵期限</strong>：免徵使用牌照稅與公路養管費優惠已延長至 2030 年 12 月 31 日。但若未來恢復課徵，大馬力電動車（如 322–414 HP 或 509 HP 以上）的法定牌照稅級距相當高，選車時建議同步參考上方「法定馬力稅額」。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>年中才買新車或二手車過戶，稅金是繳整年還是按天數算？</summary>
+          <div class="faq-answer">新領牌照車輛的牌照稅與燃料費均按「實際使用日數」比例計算（從領牌日起算至當年 12 月 31 日）；二手車過戶則須先繳清當年度欠稅費，實務上買賣雙方常依交車日按比例自行結算。</div>
+        </details>
+        <details class="faq-item">
+          <summary>營業用小客車（計程車、多元計程車）和自用車稅金一樣嗎？</summary>
+          <div class="faq-answer">不同。營業用車輛的牌照稅採上下期（4 月與 10 月）分期徵收且稅額較低，但燃料費則按季徵收且全年費額較高；本工具以一般民眾最常查詢之「自用」標準計算。</div>
+        </details>
+        <details class="faq-item">
+          <summary>身心障礙者名下或家屬車輛可以申請免牌照稅嗎？</summary>
+          <div class="faq-answer">可以。符合條件之身心障礙者本人或同戶二親等以內親屬所有、供身障者使用之車輛，可向地方稅務局申請免徵牌照稅，免稅上限以 2,400 c.c.（稅額 11,230 元）為限，超過部分仍須補繳差額。</div>
+        </details>
+        <details class="faq-item">
+          <summary>忘記繳牌照稅或燃料費會被罰多少錢？</summary>
+          <div class="faq-answer">牌照稅逾期每逾 3 日加徵 1% 滯納金（最高 10%），且逾期未繳仍上路行駛遭查獲可能面臨應納稅額 1 倍以下罰鍰；燃料費逾期經催繳仍不繳納則處 300 至 3,000 元罰鍰並停止辦理車輛異動。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方資料參考來源">
+      <div class="source-box-title">官方資料參考來源</div>
+      <ul>
+        <li>財政部稅務入口網 — 使用牌照稅稅額表（自用小客車、機車、完全以電能為動力之電動小客車）：<a href="https://www.etax.nat.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.etax.nat.gov.tw/</a></li>
+        <li>交通部公路局 — 汽機車燃料使用費（公路養管費）費額表：<a href="https://www.thb.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.thb.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供參考，實際金額與規則以官方最新公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

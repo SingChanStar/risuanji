@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聯絡我們與服務說明｜日算集</title>
+  <meta name="description" content="日算集站長官方聯絡資訊、服務說明、自願性小額贊助與退款處理原則，以及工具錯誤回報與新功能許願管道。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>聯絡我們</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">官方聯絡資訊 ＆ 回饋管道</span>
+      <h1>聯絡我們與服務說明</h1>
+      <p class="page-lead">歡迎回報台灣法規與費率異動、提出新工具許願，或洽詢本網站隱私權政策與小額贊助相關事宜。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="站長聯絡資訊與回報草稿產生器">
+      <div class="card">
+        <h2 class="section-title">站長聯絡資訊（與收款平台核對一致）</h2>
+        <p style="margin-top:0;color:var(--text-secondary);font-size:0.92rem;">
+          本站為 100% 純靜態免費試算工具網站，不設後端資料庫亦不攔截儲存表單資料。請透過以下公開聯絡資訊與站長聯繫：
+        </p>
+
+        <div class="info-kv-list">
+          <div class="info-kv">
+            <div class="info-kv-label">網站名稱與經營者</div>
+            <div id="info-site-owner" class="info-kv-val">日算集｜諾瓦‧希利克斯（Nova Helix）</div>
+          </div>
+          <div class="info-kv">
+            <div class="info-kv-label">客服電子信箱（Email）</div>
+            <div id="info-contact-email" class="info-kv-val"><a href="mailto:scaquarius28127@gmail.com">scaquarius28127@gmail.com</a></div>
+          </div>
+          <div id="info-phone-wrap" class="info-kv" style="display:none;">
+            <div class="info-kv-label">聯絡電話／備用聯繫方式</div>
+            <div id="info-contact-phone" class="info-kv-val"></div>
+          </div>
+          <div class="info-kv">
+            <div class="info-kv-label">客服回覆時間</div>
+            <div id="info-service-hours" class="info-kv-val">週一至週五 10:00~17:00（1~3 個工作天回覆）</div>
+          </div>
+        </div>
+
+        <p style="margin:0 0 12px;font-size:0.9rem;font-weight:700;color:var(--brand-text);">感謝支持日算集~ 有任何建議或問題都歡迎寫信給諾瓦！</p>
+
+        <h3 style="margin:18px 0 8px;font-size:0.98rem;">服務內容與贊助／退款說明</h3>
+        <ul style="padding-left:20px;color:var(--text-secondary);font-size:0.88rem;margin:0;">
+          <li><strong>免費服務性質</strong>：本站提供之所有日常稅務、交通與生活試算工具皆完全免費公開使用，所有試算金額以新台幣（NTD）計價參考。</li>
+          <li><strong>自願性小額贊助</strong>：「請站長喝杯咖啡」屬於純自願性支持網站維護與網域費用之贊助（無實體商品寄送，亦不影響任何工具使用權限）。</li>
+          <li><strong>異常扣款與退款協助</strong>：若贊助過程中發生重複扣款、金額誤植或其他交易異常，請於交易後 7 日內來信至上方客服信箱並提供交易編號與日期，站長核對無誤後將協助透過原金流平台辦理退款（實際入帳時間依各發卡銀行或金流商作業為準）。</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">快速整理回報／許願信件（純本地產生）</h2>
+        <p style="margin-top:0;color:var(--text-secondary);font-size:0.9rem;">
+          選擇問題類型與內容後，可一鍵開啟郵件軟體或複製草稿寄給站長；文字僅在您的瀏覽器整理，不會上傳至任何伺服器。
+        </p>
+
+        <div class="form-group">
+          <label class="form-label" for="contact-topic">問題類型</label>
+          <select id="contact-topic" class="select">
+            <option value="費率／數據更新回報">費率／數據更新回報</option>
+            <option value="功能異常或介面建議">功能異常或介面建議</option>
+            <option value="新工具許願">新工具許願</option>
+            <option value="小額贊助或退款諮詢">小額贊助或退款諮詢</option>
+            <option value="隱私權政策疑問">隱私權政策疑問</option>
+            <option value="其他聯繫事項">其他聯繫事項</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contact-page">相關頁面／工具名稱（選填）</label>
+          <input id="contact-page" class="input" type="text" placeholder="例如：台灣電費試算、雙鐵票價表">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contact-msg">說明內容</label>
+          <textarea id="contact-msg" class="textarea" rows="6" placeholder="請簡述您發現的費率異動、官方公告網址、想許願的工具或問題說明..."></textarea>
+        </div>
+        <div class="action-bar">
+          <button type="button" id="contact-mailto-btn" class="btn btn-primary">開啟郵件軟體寄送</button>
+          <button type="button" id="contact-copy-btn" class="btn">一鍵複製信件內容</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script>
+    (function () {
+      var cfg = window.RISUANJI_CONFIG || {
+        siteOwner: "諾瓦‧希利克斯（Nova Helix）",
+        contactEmail: "scaquarius28127@gmail.com",
+        contactPhone: "",
+        serviceHours: "週一至週五 10:00~17:00（1~3 個工作天回覆）"
+      };
+
+      var ownerEl = document.getElementById("info-site-owner");
+      var emailEl = document.getElementById("info-contact-email");
+      var phoneEl = document.getElementById("info-contact-phone");
+      var phoneWrap = document.getElementById("info-phone-wrap");
+      var hoursEl = document.getElementById("info-service-hours");
+
+      if (ownerEl) ownerEl.textContent = "日算集｜" + cfg.siteOwner;
+      if (emailEl) {
+        emailEl.innerHTML = '<a href="mailto:' + cfg.contactEmail + '">' + cfg.contactEmail + "</a>";
+      }
+      if (phoneEl && phoneWrap) {
+        if (cfg.contactPhone) {
+          phoneEl.textContent = cfg.contactPhone;
+        } else {
+          phoneWrap.style.display = "none";
+        }
+      }
+      if (hoursEl) hoursEl.textContent = cfg.serviceHours;
+
+      var topicEl = document.getElementById("contact-topic");
+      var pageEl = document.getElementById("contact-page");
+      var msgEl = document.getElementById("contact-msg");
+
+      // 自動帶入從工具頁底部回報連結傳來的 ?page=...
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var fromPage = params.get("page");
+        if (fromPage && pageEl) pageEl.value = fromPage;
+      } catch (e) {}
+
+      function buildDraft() {
+        var subject = "[日算集] " + topicEl.value + (pageEl.value.trim() ? " - " + pageEl.value.trim() : "");
+        var body =
+          "問題類型：" + topicEl.value + "\n" +
+          "相關頁面：" + (pageEl.value.trim() || "未指定") + "\n" +
+          "說明內容：\n" + (msgEl.value.trim() || "（請填寫內容）");
+        return { subject: subject, body: body };
+      }
+
+      document.getElementById("contact-mailto-btn").addEventListener("click", function () {
+        var d = buildDraft();
+        window.location.href =
+          "mailto:" + cfg.contactEmail + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body);
+      });
+
+      document.getElementById("contact-copy-btn").addEventListener("click", function () {
+        var d = buildDraft();
+        var full = "收件人：" + cfg.contactEmail + "\n主旨：" + d.subject + "\n\n" + d.body;
+        if (window.RisuanjiUI) {
+          window.RisuanjiUI.copyText(full, "已複製信件草稿內容");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

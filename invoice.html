@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三聯式發票含稅／未稅試算 ＆ 國字大寫・統編驗證｜日算集</title>
+  <meta name="description" content="免費台灣三聯式發票 5% 營業稅雙向試算機，即時反推未稅銷售額、自動轉換會計國字大寫、驗證財政部最新 8 碼統編，附仿真手開三聯式發票示意卡片直接照抄。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "三聯式發票含稅／未稅試算 ＆ 國字大寫",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "支援 5% 營業稅雙向換算、會計國字大寫轉換、財政部最新 8 碼統一編號檢核與手開三聯式發票示意預覽。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "三聯式發票含稅金額要怎麼反推未稅銷售額與 5% 營業稅？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "將含稅總金額除以 1.05 後四捨五入至整數即為未稅銷售額，再以「含稅總計減去未稅銷售額」算出 5% 營業稅額，可確保銷售額加稅額完全等於收款總計。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "財政部統一編號驗證規則 2023 年改了什麼？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "財政部為因應統編號碼需求，自 2023 年 4 月起將 8 碼統編加權邏輯總和的整除基準由原本的 10 調整為 5；舊統編因可被 10 整除亦必然可被 5 整除，新舊皆相容。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "手開三聯式發票的國字大寫有哪些常見寫錯字？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "標準會計國字大寫為「零、壹、貳、參、肆、伍、陸、柒、捌、玖、拾、佰、仟、萬、億」。常見誤寫如將「貳」漏撇或寫成「二」、或將 10 萬元少寫「壹」直接寫「拾」，應以完整大寫填寫避免塗改爭議。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "在這裡輸入公司統編與交易金額會被網站紀錄嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不會。日算集所有計算邏輯皆在您的瀏覽器本地執行，不會傳送、儲存或記錄任何發票金額、買受人或統一編號至外部伺服器。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>三聯式發票試算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">稅務會計工具</span>
+      <h1>三聯式發票含稅／未稅試算 ＆ 國字大寫</h1>
+      <p class="page-lead">即時雙向換算 5% 營業稅、自動轉會計國字大寫、支援財政部最新 8 碼統編檢核，並即時產生手開三聯式發票示意卡片供照抄。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="三聯式發票試算區">
+      <div class="card">
+        <h2 class="section-title">輸入金額與買受人資訊</h2>
+
+        <div class="form-group">
+          <div class="form-label">換算方向</div>
+          <div class="seg-group" role="group" aria-label="選擇換算方向">
+            <button type="button" class="seg-btn active" data-inv-mode="untaxed">未稅 → 算含稅（＋5%）</button>
+            <button type="button" class="seg-btn" data-inv-mode="taxed">含稅 → 反推未稅（÷1.05）</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="inv-amount">
+            <span>輸入金額（新台幣元）</span>
+            <span class="form-hint">輸入即算，免按送出</span>
+          </label>
+          <input id="inv-amount" class="input input-lg num" type="number" min="0" step="1" value="10000" inputmode="numeric">
+          <div class="chip-row" aria-label="常用金額快速帶入">
+            <button type="button" class="chip num" data-inv-preset="1000">1,000</button>
+            <button type="button" class="chip num" data-inv-preset="5000">5,000</button>
+            <button type="button" class="chip num" data-inv-preset="10000">10,000</button>
+            <button type="button" class="chip num" data-inv-preset="25000">25,000</button>
+            <button type="button" class="chip num" data-inv-preset="52500">52,500</button>
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="inv-taxid">買受人統一編號（選填）</label>
+            <input id="inv-taxid" class="input num" type="text" maxlength="8" placeholder="例如：22099131" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="inv-buyer">買受人抬頭（選填）</label>
+            <input id="inv-buyer" class="input" type="text" placeholder="例如：日算科技有限公司">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top:12px;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div id="inv-taxid-status" class="status-badge neutral" role="status" aria-live="polite">請輸入 8 碼統一編號</div>
+            <button type="button" id="inv-save-taxid-btn" class="btn btn-sm">收藏此統編至本機</button>
+          </div>
+          <div id="inv-saved-wrap" class="saved-tax-bar" style="display:none;">
+            <div class="saved-tax-head">
+              <span>常用公司統編（僅存於您的瀏覽器本機）</span>
+              <span class="form-hint">點擊快速帶入</span>
+            </div>
+            <div id="inv-saved-list" class="saved-tax-list"></div>
+          </div>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-box">
+            <div class="kpi-label">銷售額（未稅）</div>
+            <div id="inv-out-untaxed" class="kpi-value num">NT$ 10,000</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">營業稅（5%）</div>
+            <div id="inv-out-tax" class="kpi-value num">NT$ 500</div>
+          </div>
+          <div class="kpi-box highlight">
+            <div class="kpi-label">總計（含稅）</div>
+            <div id="inv-out-total" class="kpi-value num">NT$ 10,500</div>
+          </div>
+        </div>
+
+        <div class="kpi-box" style="margin-bottom:0;">
+          <div class="kpi-label">總計新台幣（會計國字大寫）</div>
+          <div id="inv-out-chinese" style="font-size:1.12rem;font-weight:800;letter-spacing:0.06em;">壹萬零伍佰元整</div>
+        </div>
+
+        <div class="action-bar split">
+          <button type="button" id="inv-copy-btn" class="btn btn-primary">一鍵複製試算結果與國字大寫</button>
+          <button type="button" id="inv-share-btn" class="btn">複製結果連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>仿真手開三聯式發票示意卡片</span>
+          <span class="form-hint">純 CSS 繪製・直接照抄</span>
+        </h2>
+
+        <div class="invoice-paper" aria-label="三聯式發票填寫示意">
+          <div class="invoice-paper-head">
+            <div class="invoice-paper-title">統一發票（三聯式）填寫示意</div>
+            <div id="pre-inv-date" class="invoice-paper-sub num">中華民國 115 年</div>
+          </div>
+
+          <div class="invoice-meta-row">
+            <div><strong>買受人：</strong><span id="pre-inv-buyer">（買受人抬頭示意）</span></div>
+            <div>
+              <strong>統一編號：</strong>
+              <span id="pre-inv-taxboxes" class="taxid-boxes"></span>
+            </div>
+          </div>
+
+          <table class="invoice-table">
+            <thead>
+              <tr>
+                <th>欄位名稱</th>
+                <th>填寫金額（新台幣）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>銷售額合計（未稅）</td>
+                <td id="pre-inv-untaxed" class="num-cell num">10,000</td>
+              </tr>
+              <tr>
+                <td>營業稅（應稅 5%）</td>
+                <td id="pre-inv-tax" class="num-cell num">500</td>
+              </tr>
+              <tr>
+                <td><strong>總計（含稅）</strong></td>
+                <td id="pre-inv-total" class="num-cell num" style="color:var(--invoice-accent);">10,500</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="invoice-chinese-bar">
+            <div class="invoice-chinese-label">總計新台幣（中文大寫，請依格填入）</div>
+            <div id="pre-inv-chinese" class="invoice-chinese-val">壹萬零伍佰元整</div>
+            <div id="pre-inv-cngrid" class="cn-digit-grid" aria-label="逐格手寫大寫對照"></div>
+          </div>
+        </div>
+
+        <p style="margin:12px 0 0;font-size:0.8rem;color:var(--text-muted);">
+          註：本區為純 CSS 繪製之手開對照示意格，僅供會計開立發票核對數字之用，非財政部實體發票樣張。
+        </p>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算規則白話說明</h2>
+      <p>台灣一般營業人開立三聯式統一發票（B2B 公司對公司交易）時，須將「未稅銷售額」與「5% 營業稅」分開填寫，最後再加總成「含稅總計」並寫上國字大寫：</p>
+      <ul>
+        <li><strong>已知未稅價算含稅價</strong>：營業稅 ＝ <code>Math.round(未稅銷售額 × 0.05)</code>（四捨五入至整數元），含稅總計 ＝ 未稅銷售額 ＋ 營業稅。</li>
+        <li><strong>已知含稅價反推未稅價</strong>：未稅銷售額 ＝ <code>Math.round(含稅總計 ÷ 1.05)</code>，營業稅 ＝ 含稅總計 － 未稅銷售額，確保兩欄相加與實收總額零誤差。</li>
+        <li><strong>財政部最新 8 碼統編檢查邏輯</strong>：將 8 碼數字依序乘上權重 <code>1, 2, 1, 2, 1, 2, 4, 1</code>，兩位數乘積則將十位與個位相加；加總後只要可被 <strong>5</strong> 整除（2023 年新制）即通過檢核。若第 7 碼為 <code>7</code>，該位數可計為 <code>1</code> 或 <code>0</code> 擇一符合即可。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>二聯式發票和三聯式發票差在哪裡？</summary>
+          <div class="faq-answer">二聯式發票開給一般自然人（消費者），不需填寫買受人統一編號，金額直接寫含稅總計即可；三聯式發票開給公司行號或機關團體，須填買受人 8 碼統編，並將未稅銷售額與 5% 營業稅分欄填寫，供對方報稅扣抵進項稅額。</div>
+        </details>
+        <details class="faq-item">
+          <summary>為什麼反推未稅金額時，稅額要用「含稅減未稅」而不是「未稅乘 5%」？</summary>
+          <div class="faq-answer">因為四捨五入可能產生 1 元尾差。例如含稅 1,000 元除以 1.05 四捨五入為 952 元，若 952 × 5% = 47.6 四捨五入為 48 元剛好相符；但部分金額會差 1 元，採「含稅 － 未稅」可確保手開三聯式發票的銷售額與稅額相加完全等於收款總計。</div>
+        </details>
+        <details class="faq-item">
+          <summary>手開三聯式發票寫錯數字可以塗改嗎？</summary>
+          <div class="faq-answer">依統一發票使用辦法，發票金額或統編若寫錯不可使用立可帶或塗改液修改，應將該張發票收執聯、扣抵聯與存根聯一併收回「作廢」，於發票上打叉註明作廢後重新開立新發票。</div>
+        </details>
+        <details class="faq-item">
+          <summary>為什麼有些新公司的 8 碼統編在舊系統驗證不過？</summary>
+          <div class="faq-answer">財政部已於 2023 年 4 月起正式將統編檢核邏輯由「總和可被 10 整除」改為「可被 5 整除」以擴充可用配號。部分未更新的老舊 ERP 或網頁驗證器仍停留在舊公式，本站已完全套用財政部最新 5 整除規則。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方資料參考來源">
+      <div class="source-box-title">官方資料參考來源</div>
+      <ul>
+        <li>財政部稅務入口網 — 加值型及非加值型營業稅法（營業稅稅率 5%）＆ 統一發票使用辦法：<a href="https://www.etax.nat.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.etax.nat.gov.tw/</a></li>
+        <li>財政部財政資訊中心 — 營利事業統一編號檢查邏輯修正公告（2023 年新制）：<a href="https://www.fia.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.fia.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供參考，實際金額與規則以官方最新公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# 日算集本地專屬工作台與私人構思筆記（嚴禁上傳至 GitHub / Cloudflare Pages）
+local_studio.py
+_studio.html
+studio_notes.json
+啟動本地工作台.bat
+
+# Python / OS / Editor temporary files
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

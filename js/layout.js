@@ -1,0 +1,536 @@
+/* ==========================================================================
+   日算集｜共用介面注入腳本 (Navbar, Footer, Sponsorship Modal, Theme/Style, Toast)
+   100% Client-side Vanilla JS — 僅使用 localStorage 儲存深淺模式與視覺風格偏好
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  // 站長日後設定區（辦好綠界與正式聯絡資料後，只需改這裡即全站與頁尾同步更新）
+  var SITE_CONFIG = {
+    siteOwner: "諾瓦‧希利克斯（Nova Helix）",
+    contactEmail: "scaquarius28127@gmail.com", // 須與綠界個人會員註冊 Email 完全一致
+    contactPhone: "", // 保護個人隱私，留空即自動隱藏電話欄
+    serviceHours: "週一至週五 10:00~17:00（1~3 個工作天回覆）",
+    ecpayUrl: "#" // 辦好綠界 ECPay 收款連結後貼在這裡即可立即啟用
+  };
+
+  var THEME_KEY = "risuanji_theme";
+  var STYLE_KEY = "risuanji_style";
+
+  var STYLE_OPTIONS = [
+    { id: "teal", label: "極簡青綠" },
+    { id: "paper", label: "暖紙文青" },
+    { id: "blue", label: "商務深藍" }
+  ];
+
+  // 集中式工具註冊表（未來擴充第 7、8... 個工具時，只需於此新增一筆即自動更新全站導覽列）
+  var TOOL_CATEGORIES = [
+    {
+      id: "tax",
+      label: "稅務理財",
+      items: [
+        {
+          href: "invoice.html",
+          label: "發票試算",
+          sub: "5% 含稅未稅・國字大寫・統編",
+          keywords: "發票 三聯式 營業稅 5% 未稅 含稅 國字大寫 統編 統一編號 會計 報稅"
+        },
+        {
+          href: "car-tax.html",
+          label: "汽機車稅",
+          sub: "牌照稅・燃料費・電動車",
+          keywords: "汽車 機車 重機 電動車 牌照稅 燃料費 公路養管費 1800 排氣量 馬力 買車"
+        }
+      ]
+    },
+    {
+      id: "life",
+      label: "生活費用",
+      items: [
+        {
+          href: "electricity.html",
+          label: "電費試算",
+          sub: "台電 6 段累進・租屋一度比較",
+          keywords: "電費 台電 累進 夏月 非夏月 租屋 房東 一度5元 冷氣 度數 電器耗電"
+        },
+        {
+          href: "postage.html",
+          label: "郵資比價",
+          sub: "平信・掛號・小包・便利包",
+          keywords: "郵局 中華郵政 郵資 平信 掛號 限時 小包 便利包 1號包 2號包 3號包 便利箱 店到店 網拍"
+        }
+      ]
+    },
+    {
+      id: "travel",
+      label: "交通雙鐵",
+      items: [
+        {
+          href: "ticket-date.html",
+          label: "搶票日期",
+          sub: "高鐵 29 天・台鐵 28 天・日曆",
+          keywords: "高鐵 台鐵 搶票 訂票日期 29天 28天 週五 連假 返鄉 去回程 Google日曆 提醒"
+        },
+        {
+          href: "rail-fare.html",
+          label: "雙鐵票價",
+          sub: "高鐵 12 站・大學生／早鳥優惠",
+          keywords: "高鐵 台鐵 票價 表 12站 大學生 5折 75折 88折 早鳥 65折 自由座 自強號 區間車 敬老"
+        }
+      ]
+    }
+  ];
+
+  // 公開給首頁搜尋或其他模組引用
+  window.RISUANJI_CONFIG = SITE_CONFIG;
+  window.RISUANJI_CATEGORIES = TOOL_CATEGORIES;
+
+  function getCurrentPage() {
+    var path = window.location.pathname || "";
+    var file = path.split("/").pop();
+    return file && file.indexOf(".") !== -1 ? file : "index.html";
+  }
+
+  function getStoredTheme() {
+    try {
+      var saved = localStorage.getItem(THEME_KEY);
+      if (saved === "dark" || saved === "light") return saved;
+    } catch (e) {}
+    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      return "dark";
+    }
+    return "light";
+  }
+
+  function getStoredStyle() {
+    try {
+      var saved = localStorage.getItem(STYLE_KEY);
+      if (saved === "teal" || saved === "paper" || saved === "blue") return saved;
+    } catch (e) {}
+    return "teal";
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch (e) {}
+    var btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-label", theme === "dark" ? "切換至淺色模式" : "切換至深色模式");
+      btn.setAttribute("title", theme === "dark" ? "切換至淺色模式" : "切換至深色模式");
+      btn.innerHTML = theme === "dark" ? getSunIcon() : getMoonIcon();
+    }
+  }
+
+  function applyStyle(styleId) {
+    document.documentElement.setAttribute("data-style", styleId);
+    try {
+      localStorage.setItem(STYLE_KEY, styleId);
+    } catch (e) {}
+    var sel = document.getElementById("style-theme-select");
+    if (sel && sel.value !== styleId) sel.value = styleId;
+  }
+
+  function getSunIcon() {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>';
+  }
+
+  function getMoonIcon() {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+  }
+
+  function getCoffeeIcon() {
+    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>';
+  }
+
+  function getMenuIcon() {
+    return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+  }
+
+  // Immediately apply theme & style before DOM paint to prevent flash
+  var initialTheme = getStoredTheme();
+  var initialStyle = getStoredStyle();
+  document.documentElement.setAttribute("data-theme", initialTheme);
+  document.documentElement.setAttribute("data-style", initialStyle);
+
+  // Global Toast, Clipboard & Modal helpers
+  window.RisuanjiUI = {
+    showToast: function (message) {
+      var container = document.getElementById("toast-container");
+      if (!container) {
+        container = document.createElement("div");
+        container.id = "toast-container";
+        container.className = "toast-container";
+        container.setAttribute("aria-live", "polite");
+        document.body.appendChild(container);
+      }
+      var toast = document.createElement("div");
+      toast.className = "toast";
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(function () {
+        toast.classList.add("show");
+      });
+      setTimeout(function () {
+        toast.classList.remove("show");
+        setTimeout(function () {
+          if (toast.parentNode) toast.parentNode.removeChild(toast);
+        }, 220);
+      }, 2400);
+    },
+
+    copyText: function (text, successMsg) {
+      var msg = successMsg || "已複製到剪貼簿";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(
+          function () {
+            window.RisuanjiUI.showToast(msg);
+          },
+          function () {
+            fallbackCopy(text, msg);
+          }
+        );
+      } else {
+        fallbackCopy(text, msg);
+      }
+    },
+
+    openSponsorModal: function () {
+      var modal = document.getElementById("sponsor-modal");
+      if (modal) {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        var closeBtn = document.getElementById("sponsor-close-btn");
+        if (closeBtn) closeBtn.focus();
+      }
+    },
+
+    closeSponsorModal: function () {
+      var modal = document.getElementById("sponsor-modal");
+      if (modal) {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    }
+  };
+
+  function fallbackCopy(text, msg) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      window.RisuanjiUI.showToast(msg);
+    } catch (e) {
+      window.RisuanjiUI.showToast("複製失敗，請手動選取複製");
+    }
+  }
+
+  function renderHeader() {
+    var headerEl = document.getElementById("site-header");
+    if (!headerEl) return;
+
+    var current = getCurrentPage();
+
+    var desktopNavHtml =
+      '<a href="index.html"' + (current === "index.html" ? ' class="active" aria-current="page"' : "") + ">首頁</a>";
+
+    desktopNavHtml += TOOL_CATEGORIES.map(function (cat) {
+      var catActive = cat.items.some(function (it) {
+        return it.href === current;
+      });
+      var itemsHtml = cat.items
+        .map(function (it) {
+          var cls = it.href === current ? ' class="active" aria-current="page"' : "";
+          return (
+            '<a href="' + it.href + '"' + cls + ">" +
+              "<span>" + it.label + "</span>" +
+              "<small>" + it.sub + "</small>" +
+            "</a>"
+          );
+        })
+        .join("");
+
+      return (
+        '<div class="nav-dropdown" data-nav-dropdown="' + cat.id + '">' +
+          '<button type="button" class="nav-drop-btn' + (catActive ? " active" : "") + '" aria-expanded="false">' +
+            cat.label + ' <span aria-hidden="true" style="font-size:0.72rem;">▾</span>' +
+          "</button>" +
+          '<div class="nav-drop-menu" role="menu">' + itemsHtml + "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    var mobileHtml =
+      '<div class="mobile-cat-title">總覽</div>' +
+      '<div class="mobile-nav-grid" style="margin-bottom:8px;">' +
+        '<a href="index.html"' + (current === "index.html" ? ' class="active" aria-current="page"' : "") + ">首頁總覽</a>" +
+        '<a href="about.html"' + (current === "about.html" ? ' class="active" aria-current="page"' : "") + ">關於本站</a>" +
+      "</div>";
+
+    mobileHtml += TOOL_CATEGORIES.map(function (cat) {
+      var links = cat.items
+        .map(function (it) {
+          var cls = it.href === current ? ' class="active" aria-current="page"' : "";
+          return '<a href="' + it.href + '"' + cls + ">" + it.label + "</a>";
+        })
+        .join("");
+      return '<div class="mobile-cat-title">' + cat.label + '</div><div class="mobile-nav-grid">' + links + "</div>";
+    }).join("");
+
+    var styleOptionsHtml = STYLE_OPTIONS.map(function (opt) {
+      return '<option value="' + opt.id + '"' + (opt.id === initialStyle ? " selected" : "") + ">" + opt.label + "</option>";
+    }).join("");
+
+    headerEl.className = "site-header";
+    headerEl.innerHTML =
+      '<div class="container nav-inner">' +
+        '<a class="brand-link" href="index.html">' +
+          '<span class="brand-mark" aria-hidden="true">算</span>' +
+          '<span>日算集 <span class="brand-sub">｜台灣日常秒算工具箱</span></span>' +
+        "</a>" +
+        '<nav class="nav-links" aria-label="主要導覽">' + desktopNavHtml + "</nav>" +
+        '<div class="nav-actions">' +
+          '<div class="style-select-wrap">' +
+            '<label for="style-theme-select" class="sr-only">選擇視覺風格</label>' +
+            '<select id="style-theme-select" class="style-select" title="切換視覺風格" aria-label="切換視覺風格">' +
+              styleOptionsHtml +
+            "</select>" +
+          "</div>" +
+          '<button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="切換深淺色模式">' +
+            (initialTheme === "dark" ? getSunIcon() : getMoonIcon()) +
+          "</button>" +
+          '<button type="button" class="btn-coffee" data-open-sponsor="true">' +
+            getCoffeeIcon() +
+            '<span class="btn-coffee-text">請站長喝杯咖啡</span>' +
+          "</button>" +
+          '<button type="button" id="mobile-menu-btn" class="icon-btn nav-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-nav-drawer">' +
+            getMenuIcon() +
+          "</button>" +
+        "</div>" +
+      "</div>" +
+      '<nav id="mobile-nav-drawer" class="mobile-nav" aria-label="手機版導覽">' +
+        mobileHtml +
+      "</nav>";
+
+    // Theme toggle
+    var themeBtn = document.getElementById("theme-toggle-btn");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", function () {
+        var now = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(now);
+        window.RisuanjiUI.showToast(now === "dark" ? "已切換為深色模式" : "已切換為淺色模式");
+      });
+    }
+
+    // Visual style switcher
+    var styleSelect = document.getElementById("style-theme-select");
+    if (styleSelect) {
+      styleSelect.addEventListener("change", function () {
+        var chosen = styleSelect.value;
+        applyStyle(chosen);
+        var found = STYLE_OPTIONS.find(function (o) { return o.id === chosen; });
+        window.RisuanjiUI.showToast("已切換視覺風格：" + (found ? found.label : chosen));
+      });
+    }
+
+    // Dropdown toggles
+    var dropdowns = headerEl.querySelectorAll(".nav-dropdown");
+    function closeAllDropdowns() {
+      dropdowns.forEach(function (dd) {
+        dd.classList.remove("open");
+        var b = dd.querySelector(".nav-drop-btn");
+        if (b) b.setAttribute("aria-expanded", "false");
+      });
+    }
+
+    dropdowns.forEach(function (dd) {
+      var btn = dd.querySelector(".nav-drop-btn");
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var wasOpen = dd.classList.contains("open");
+        closeAllDropdowns();
+        if (!wasOpen) {
+          dd.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    document.addEventListener("click", closeAllDropdowns);
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeAllDropdowns();
+    });
+
+    // Mobile drawer
+    var menuBtn = document.getElementById("mobile-menu-btn");
+    var drawer = document.getElementById("mobile-nav-drawer");
+    if (menuBtn && drawer) {
+      menuBtn.addEventListener("click", function () {
+        var isOpen = drawer.classList.toggle("open");
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  }
+
+  function renderFooter() {
+    var footerEl = document.getElementById("site-footer");
+    if (!footerEl) return;
+
+    var year = new Date().getFullYear();
+    footerEl.className = "site-footer";
+    footerEl.innerHTML =
+      '<div class="container">' +
+        '<div class="footer-grid">' +
+          '<div class="footer-brand">' +
+            "<strong>日算集｜日常稅務・交通・生活秒算工具箱</strong>" +
+            '<p style="margin:6px 0 0;">所有試算皆於您的瀏覽器本地即時完成，絕不傳送或儲存任何輸入數值至伺服器。</p>' +
+            '<p style="margin:6px 0 0;font-size:0.8rem;">客服聯絡信箱：<a href="mailto:' + SITE_CONFIG.contactEmail + '">' + SITE_CONFIG.contactEmail + "</a>（" + SITE_CONFIG.siteOwner + "）</p>" +
+          "</div>" +
+          '<div class="footer-links">' +
+            '<a href="about.html">關於本站</a>' +
+            '<a href="privacy.html">隱私權政策</a>' +
+            '<a href="contact.html">聯絡我們</a>' +
+            '<button type="button" class="btn btn-sm" data-open-sponsor="true">' +
+              getCoffeeIcon() +
+              " 請站長喝杯咖啡" +
+            "</button>" +
+          "</div>" +
+        "</div>" +
+        '<div class="footer-bottom">' +
+          "<span>© " + year + " 日算集 Risuanji. 本站為民間製作之免費輔助試算工具，非政府或交通事業官方網站。</span>" +
+          "<span>免責聲明：試算結果僅供參考，實際金額以官方公告為準。</span>" +
+        "</div>" +
+      "</div>";
+  }
+
+  // 方案一：於每個工具頁底部自動注入極簡聯絡與回報入口，並紀錄「最近使用工具」
+  function renderToolFeedbackStripAndTrack() {
+    var current = getCurrentPage();
+    var matchedTool = null;
+    TOOL_CATEGORIES.forEach(function (cat) {
+      cat.items.forEach(function (it) {
+        if (it.href === current) matchedTool = it;
+      });
+    });
+    if (!matchedTool) return;
+
+    // 紀錄最近使用工具至 localStorage（最多 4 筆）
+    try {
+      var RECENT_KEY = "risuanji_recent_tools";
+      var raw = localStorage.getItem(RECENT_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) arr = [];
+      arr = arr.filter(function (x) { return x && x.href !== matchedTool.href; });
+      arr.unshift({ href: matchedTool.href, label: matchedTool.label });
+      if (arr.length > 4) arr = arr.slice(0, 4);
+      localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
+    } catch (e) {}
+
+    // 插入方案一極簡聯絡回報列（放在官方來源盒下方）
+    var mainEl = document.getElementById("main-content");
+    if (!mainEl || document.getElementById("tool-feedback-strip")) return;
+    var strip = document.createElement("section");
+    strip.id = "tool-feedback-strip";
+    strip.className = "feedback-strip";
+    strip.setAttribute("aria-label", "工具回饋與聯絡入口");
+    strip.innerHTML =
+      '<div class="feedback-strip-text">' +
+        "<strong>發現費率更新、試算疑問，或想許願新功能？</strong> " +
+        "<span>歡迎直接回報給站長（免登入、無廣告留言板）。</span>" +
+      "</div>" +
+      '<a class="btn btn-sm" href="contact.html?page=' + encodeURIComponent(matchedTool.label) + '">前往回報／聯絡站長 →</a>';
+    mainEl.appendChild(strip);
+  }
+
+  function renderSponsorModal() {
+    if (document.getElementById("sponsor-modal")) return;
+
+    var ecpayReady = SITE_CONFIG.ecpayUrl && SITE_CONFIG.ecpayUrl !== "#";
+    var ecpayBtnLabel = ecpayReady ? "透過綠界 ECPay 贊助" : "透過綠界 ECPay 贊助（籌備中）";
+
+    var backdrop = document.createElement("div");
+    backdrop.id = "sponsor-modal";
+    backdrop.className = "modal-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+    backdrop.setAttribute("aria-labelledby", "sponsor-modal-title");
+    backdrop.setAttribute("aria-hidden", "true");
+
+    backdrop.innerHTML =
+      '<div class="modal-dialog">' +
+        '<div class="modal-head">' +
+          '<h2 id="sponsor-modal-title">請站長喝杯咖啡</h2>' +
+          '<button type="button" id="sponsor-close-btn" class="icon-btn" aria-label="關閉視窗">✕</button>' +
+        "</div>" +
+        '<p style="margin:0 0 10px;color:var(--text-secondary);font-size:0.92rem;">' +
+          "感謝支持日算集~ 本站由諾瓦（Nova Helix）獨立維護，堅持無登入、免安裝、所有計算皆於本地瀏覽器即時完成，並持續追蹤台灣最新稅率、電價與雙鐵票價更新。如果這些工具曾幫您省下寶貴時間，歡迎小額贊助支持網站維持運作與網域費用。" +
+        "</p>" +
+        '<div class="qr-placeholder">' +
+          '<div class="qr-box">' +
+            "<span>QR Code 預留區</span>" +
+            '<span style="font-size:0.74rem;margin-top:4px;">街口支付／銀行轉帳</span>' +
+          "</div>" +
+          '<div style="font-size:0.82rem;color:var(--text-muted);">站長可於此處替換個人街口支付或銀行收款 QR Code 圖檔</div>' +
+        "</div>" +
+        '<div class="modal-actions">' +
+          '<a href="' + SITE_CONFIG.ecpayUrl + '" id="ecpay-sponsor-link" class="btn btn-primary btn-block"' +
+            (ecpayReady ? ' target="_blank" rel="noopener noreferrer"' : "") + ">" + ecpayBtnLabel + "</a>" +
+          '<button type="button" id="share-page-btn" class="btn btn-block">一鍵複製本頁連結分享</button>' +
+        "</div>" +
+        '<p style="margin:12px 0 0;font-size:0.76rem;color:var(--text-muted);text-align:center;">贊助純屬自願性支持，不影響任何工具使用權限。</p>' +
+      "</div>";
+
+    document.body.appendChild(backdrop);
+
+    backdrop.addEventListener("click", function (e) {
+      if (e.target === backdrop) window.RisuanjiUI.closeSponsorModal();
+    });
+
+    document.getElementById("sponsor-close-btn").addEventListener("click", function () {
+      window.RisuanjiUI.closeSponsorModal();
+    });
+
+    document.getElementById("ecpay-sponsor-link").addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") {
+        e.preventDefault();
+        window.RisuanjiUI.showToast("綠界 ECPay 收款連結正在申辦中，謝謝您的支持！您可先分享本站給朋友");
+      }
+    });
+
+    document.getElementById("share-page-btn").addEventListener("click", function () {
+      window.RisuanjiUI.copyText(window.location.href, "已複製本頁連結，歡迎分享給朋友！");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && backdrop.classList.contains("open")) {
+        window.RisuanjiUI.closeSponsorModal();
+      }
+    });
+  }
+
+  function bindGlobalEvents() {
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest ? e.target.closest("[data-open-sponsor]") : null;
+      if (trigger) {
+        e.preventDefault();
+        window.RisuanjiUI.openSponsorModal();
+      }
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    renderHeader();
+    renderFooter();
+    renderSponsorModal();
+    renderToolFeedbackStripAndTrack();
+    bindGlobalEvents();
+    applyTheme(initialTheme);
+    applyStyle(initialStyle);
+  });
+})();

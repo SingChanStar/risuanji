@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 替換為您正式上線的網域（例如 https://risuanji.pages.dev/sitemap.xml）
+Sitemap: https://risuanji.pages.dev/sitemap.xml

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>高鐵／台鐵搶票日期秒算機（含 Google 日曆一鍵提醒）｜日算集</title>
+  <meta name="description" content="選擇預計搭車日，立刻算出台灣高鐵（前 29 天含當天）與台鐵（前 28 天、遇週五多訂週六日）的開放訂票日期與星期幾，支援一鍵加入 Google 日曆免 API 提醒。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "高鐵／台鐵搶票日期秒算機",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依高鐵 29 天（含當日）與台鐵 28 天（週五多訂週六日）規則計算開放訂票日期與倒數天數，並提供 Google 日曆一鍵加入連結。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "台灣高鐵 29 天（含當天）到底要怎麼算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "將預計搭車日期往前推算 28 天即為一般開放訂票日（包含搭車當日共計 29 天），並於該日凌晨 00:00 開放購票。例如 5 月 29 日搭車，於 5 月 1 日凌晨 00:00 開搶。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "台鐵「每逢週五可多訂週六、週日」是什麼意思？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "台鐵平常為乘車日前 28 天開放，但若搭車日是週六或週日，系統會在四週前的週五凌晨 00:00 一次開放該週末（五、六、日）車票，因此週六可提前 29 天、週日可提前 30 天搶票。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "春節、清明或中秋連假也適用這個 28/29 天規則嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不適用。遇連續假期或大型疏運期，台灣高鐵與台鐵均會另行發布「專案疏運開賣時程」，通常會統一在某一日凌晨一次開放整個連假區間車票，請以官方公告為準。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "按下「一鍵加入 Google 日曆」需要授權帳號給本站嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "完全不需要。本站採用 Google 日曆公開網址參數導向，不會要求登入或存取您的 Google 帳號，點擊後將直接開啟您自己的 Google 日曆編輯畫面確認儲存。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>高鐵／台鐵搶票日期</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">交通旅遊工具</span>
+      <h1>高鐵／台鐵搶票日期秒算機</h1>
+      <p class="page-lead">選定預計搭車日，立即精算高鐵與台鐵的開搶日期、星期幾與倒數天數，並一鍵加入 Google 日曆設好凌晨 00:00 搶票鬧鐘。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="搶票日期秒算區">
+      <div class="card">
+        <h2 class="section-title">選擇預計搭車日期</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="ticket-ride-date">
+            <span>去程預計搭車日</span>
+            <span class="form-hint">即時同步計算雙鐵規則</span>
+          </label>
+          <input id="ticket-ride-date" class="input input-lg num" type="date">
+          <div class="chip-row" aria-label="快速選定距今日期">
+            <button type="button" class="chip" data-ticket-offset="30">30 天後</button>
+            <button type="button" class="chip" data-ticket-offset="35">35 天後</button>
+            <button type="button" class="chip" data-ticket-offset="45">45 天後</button>
+            <button type="button" class="chip" data-ticket-offset="60">60 天後</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="ticket-return-date">
+            <span>回程搭車日（選填・一次算去回程）</span>
+            <span class="form-hint">清空即只算單程</span>
+          </label>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input id="ticket-return-date" class="input num" type="date" style="flex:1;">
+            <button type="button" id="ticket-return-clear" class="btn btn-sm">清除</button>
+          </div>
+        </div>
+
+        <div class="notice-banner" style="margin-top:16px;margin-bottom:0;">
+          <strong>合規提醒：</strong>本工具純屬日期換算與個人日曆提醒輔助，不提供任何自動搶票程式（Bot）或外掛功能，請於開訂時間透過台灣高鐵或台鐵官方網站／App 正常購票。
+        </div>
+
+        <div class="action-bar split">
+          <button type="button" id="ticket-copy-btn" class="btn btn-primary">一鍵複製雙鐵開訂日期</button>
+          <button type="button" id="ticket-share-btn" class="btn">複製結果連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>搶票倒數票卡</span>
+          <span class="form-hint">開搶時間皆為凌晨 00:00</span>
+        </h2>
+        <div id="ticket-preview"></div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算規則白話說明</h2>
+      <p>高鐵與台鐵常態訂票都是每天<strong>凌晨 00:00</strong> 開搶，但「週末連訂規則」很容易讓人少算 1–2 天而錯過最佳班次：</p>
+      <ul>
+        <li><strong>台灣高鐵</strong>：可預訂 <strong>29 天內（含乘車當日）</strong>之車票，數學上即為「搭車日減 28 天」。此外，每逢週五與週六，高鐵系統至多可預訂至四週後的週日，因此週六、週日搭車者最早在四週前的週五凌晨就能提前搶票。</li>
+        <li><strong>台鐵（國營臺灣鐵路股份有限公司）</strong>：常態為<strong>乘車日前 28 天（四週前）</strong>開放預訂；每逢週五可多預訂四週後之週六、週日車票（週六提前 29 天、週日提前 30 天）。</li>
+        <li><strong>Google 日曆一鍵提醒</strong>：點擊票卡上的日曆按鈕會自動帶入事件名稱、日期（開搶日 00:00–00:30）與台北時區（Asia/Taipei），建議在日曆裡多設一個「15 分鐘前」通知！</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>高鐵和台鐵網路訂票每天幾點開始開放？</summary>
+          <div class="faq-answer">兩者常態網路與手機 App 訂票皆於開放訂票日的「凌晨 00:00」準時開放。若要搶熱門早鳥票或花東線自強號，建議於前一天 23:55 就先開啟官方 App 備妥資料。</div>
+        </details>
+        <details class="faq-item">
+          <summary>為什麼週日搭車，台鐵會比一般規則多提前 2 天開搶？</summary>
+          <div class="faq-answer">為了方便返鄉與旅遊旅客在週五一次買齊週末來回票，台鐵設計了「週五可一次預訂四週後週五、週六、週日」的機制，因此週日搭車在 30 天前的週五凌晨 00:00 就會開賣。</div>
+        </details>
+        <details class="faq-item">
+          <summary>高鐵自由座也需要提前 29 天搶票嗎？</summary>
+          <div class="faq-answer">不需要。高鐵自由座僅限乘車當日購買，不提供預購；若沒搶到理想對號座，可於當日現場買自由座或刷開啟自動加值的悠遊聯名卡／一卡通聯名卡進站。</div>
+        </details>
+        <details class="faq-item">
+          <summary>訂到票後多久內必須完成付款取票？</summary>
+          <div class="faq-answer">高鐵與台鐵一般訂票均須於訂位日起 2–3 日內（若距發車日較近則須於發車前指定時間內）完成付款，逾期系統將自動取消訂位並釋出座位。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方資料參考來源">
+      <div class="source-box-title">官方資料參考來源</div>
+      <ul>
+        <li>台灣高速鐵路股份有限公司 — 購票資訊與預售期規定：<a href="https://www.thsrc.com.tw/" target="_blank" rel="noopener noreferrer">https://www.thsrc.com.tw/</a></li>
+        <li>國營臺灣鐵路股份有限公司 — 個人訂票預售規定：<a href="https://www.railway.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.railway.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供參考，實際金額與規則以官方最新公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

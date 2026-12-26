@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣電費試算 ＆ 租屋一度比較（最新 6 段累進電價）｜日算集</title>
+  <meta name="description" content="依台灣電力公司最新住宅表燈非時間電價 6 段累進級距，即時試算 1 個月或 2 個月一期夏月／非夏月電費，並以視覺條狀圖比較房東一度 5 元收費價差。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "台灣電費 ＆ 租屋一度比較試算機",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依台電表燈非時間電價 6 段累進級距計算夏月與非夏月電費，並對比租屋房東固定一度電費價差。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "台電夏月與非夏月電價的起迄日期是什麼時候？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "台電表燈住宅用電的夏月期間為每年 6 月 1 日至 9 月 30 日；非夏月期間為每年 10 月 1 日至隔年 5 月 31 日。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "兩個月一期帳單的累進度數要怎麼看？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般住宅多為每兩個月抄表一次，計算一期帳單時，6 段級距的度數上限會直接乘以 2（例如第一段由 120 度變為 240 度），但每度單價不變。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "租屋房東收一度 5 元合法嗎？有什麼新規定？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依內政部住宅租賃定型化契約新制，租屋電費計收標準原則不得超過台電當期每度平均電價，且不得超過台電帳單總額，房東亦須配合提供電費資訊供房客查詢。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "用電超過 500 度是全部度數都用較高費率算嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不是。台電採分段累進計費，只有超出該門檻的度數才會套用較高級距單價，前面低級距的度數仍按較便宜的費率計算。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>台灣電費試算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">生活水電工具</span>
+      <h1>台灣電費試算 ＆ 租屋一度比較</h1>
+      <p class="page-lead">套用台電最新表燈非時間電價（住宅 6 段累進級距），即時拆解每段電費瀑布圖，一眼看清台電帳單與房東固定一度收費的價差。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="台灣電費試算區">
+      <div class="card">
+        <h2 class="section-title">設定用電條件</h2>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <div class="form-label">帳單計費期別</div>
+            <div class="seg-group" role="group" aria-label="帳單計費期別">
+              <button type="button" class="seg-btn" data-elec-months="1">單月（1 個月）</button>
+              <button type="button" class="seg-btn active" data-elec-months="2">雙月（2 個月一期）</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="form-label">計費季節</div>
+            <div class="seg-group" role="group" aria-label="計費季節">
+              <button type="button" class="seg-btn active" data-elec-season="summer">夏月（6–9 月）</button>
+              <button type="button" class="seg-btn" data-elec-season="nonSummer">非夏月</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="elec-kwh">
+            <span>總用電度數（kWh）</span>
+            <span class="form-hint">輸入即刻更新圖表</span>
+          </label>
+          <input id="elec-kwh" class="input input-lg num" type="number" min="0" step="1" value="650" inputmode="numeric">
+          <div class="chip-row" aria-label="常用度數快速帶入">
+            <button type="button" class="chip num" data-elec-preset="200">200 度</button>
+            <button type="button" class="chip num" data-elec-preset="450">450 度</button>
+            <button type="button" class="chip num" data-elec-preset="650">650 度</button>
+            <button type="button" class="chip num" data-elec-preset="1000">1,000 度</button>
+            <button type="button" class="chip num" data-elec-preset="1500">1,500 度</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="elec-landlord-rate">
+            <span>房東一度電收費（元／度）</span>
+            <span class="form-hint">預設 5 元，可自行修改</span>
+          </label>
+          <input id="elec-landlord-rate" class="input num" type="number" min="0" max="20" step="0.1" value="5" inputmode="decimal">
+        </div>
+
+        <details class="mini-helper">
+          <summary>不知道用幾度？冷氣／電器耗電快速估算</summary>
+          <div class="mini-helper-body">
+            <div class="input-row stack-sm" style="margin-bottom:10px;">
+              <div>
+                <label class="form-label" for="elec-app-watt" style="font-size:0.82rem;">常見電器（功率 W）</label>
+                <select id="elec-app-watt" class="select num" style="font-size:0.86rem;padding:7px 9px;">
+                  <option value="800">變頻冷氣（約 800W）</option>
+                  <option value="1500">定頻冷氣（約 1,500W）</option>
+                  <option value="300">除濕機（約 300W）</option>
+                  <option value="1200">電熱水瓶／快煮壺（約 1,200W）</option>
+                  <option value="4000">儲熱式電熱水器（約 4,000W）</option>
+                  <option value="350">桌上型電腦＋螢幕（約 350W）</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="elec-app-hours" style="font-size:0.82rem;">每日使用時數（小時）</label>
+                <input id="elec-app-hours" class="input num" type="number" min="0.5" max="24" step="0.5" value="8" style="font-size:0.86rem;padding:7px 9px;">
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <span id="elec-app-result" class="num" style="font-weight:700;">推估單月約 192 度（雙月 384 度）</span>
+              <button type="button" id="elec-app-add-btn" class="btn btn-sm">加入上方總度數</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-box highlight">
+            <div class="kpi-label">台電累進帳單</div>
+            <div id="elec-out-taipower" class="kpi-value num">NT$ 0</div>
+            <div id="elec-out-avg" class="kpi-sub num">平均每度 0 元</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">房東一度收費</div>
+            <div id="elec-out-landlord" class="kpi-value num">NT$ 0</div>
+            <div class="kpi-sub">固定單價直乘</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">房東 vs. 台電價差</div>
+            <div id="elec-out-diff" class="kpi-value num">NT$ 0</div>
+            <div class="kpi-sub">正數為房東較貴</div>
+          </div>
+        </div>
+
+        <div class="action-bar split">
+          <button type="button" id="elec-copy-btn" class="btn btn-primary">一鍵複製電費試算與對比結果</button>
+          <button type="button" id="elec-share-btn" class="btn">複製結果連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>累進級距瀑布條狀圖</span>
+          <span class="form-hint">台電表燈非營業用最新費率</span>
+        </h2>
+        <div id="elec-waterfall" class="waterfall-list" aria-label="六段累進電費瀑布圖"></div>
+
+        <div class="compare-box">
+          <h3 style="margin:0 0 8px;font-size:0.96rem;">台電帳單 vs. 房東收費 雙橫條價差對比</h3>
+          <div class="compare-bar-group">
+            <div>
+              <div class="cmp-item-head">
+                <span>台電累進電費</span>
+                <span id="cmp-tp-val" class="num">NT$ 0</span>
+              </div>
+              <div class="cmp-track"><div id="cmp-tp-bar" class="cmp-fill-taipower" style="width:0%"></div></div>
+            </div>
+            <div>
+              <div class="cmp-item-head">
+                <span>房東收費總計</span>
+                <span id="cmp-ll-val" class="num">NT$ 0</span>
+              </div>
+              <div class="cmp-track"><div id="cmp-ll-bar" class="cmp-fill-landlord" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div id="cmp-callout" class="diff-callout status-badge neutral" role="status"></div>
+          <div id="elec-season-tip" style="margin-top:8px;font-size:0.82rem;color:var(--text-muted);" class="num"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算規則白話說明</h2>
+      <p>台灣一般住家與套房總電表多採用台灣電力公司「表燈非營業用非時間電價」，將用電度數切成 6 個級距由低到高累進收費（2025 年 10 月調整後最新費率）：</p>
+      <div class="table-wrap" style="margin-bottom:14px;">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>單月用電級距</th>
+              <th>雙月一期級距</th>
+              <th class="text-right">夏月（6/1–9/30）</th>
+              <th class="text-right">非夏月（10/1–5/31）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>120 度以下</td><td>240 度以下</td><td class="text-right num">1.78 元</td><td class="text-right num">1.78 元</td></tr>
+            <tr><td>121 – 330 度</td><td>241 – 660 度</td><td class="text-right num">2.55 元</td><td class="text-right num">2.26 元</td></tr>
+            <tr><td>331 – 500 度</td><td>661 – 1,000 度</td><td class="text-right num">3.80 元</td><td class="text-right num">3.13 元</td></tr>
+            <tr><td>501 – 700 度</td><td>1,001 – 1,400 度</td><td class="text-right num">5.14 元</td><td class="text-right num">4.24 元</td></tr>
+            <tr><td>701 – 1,000 度</td><td>1,401 – 2,000 度</td><td class="text-right num">6.44 元</td><td class="text-right num">5.27 元</td></tr>
+            <tr><td>1,001 度以上</td><td>2,001 度以上</td><td class="text-right num">8.86 元</td><td class="text-right num">7.03 元</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>許多分租套房因為整層共用一顆台電總電表，多人同時開冷氣容易衝上第 5、6 級距；若獨自擁有獨立電表，通常平均每度電會遠低於 5 元，租屋簽約前建議先用本工具試算差距。</p>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>為什麼我家帳單跨越 5 月和 6 月，金額和試算有一點落差？</summary>
+          <div class="faq-answer">如果帳單計費起迄日剛好跨越 6 月 1 日（進入夏月）或 10 月 1 日（進入非夏月），台電會依照夏月與非夏月的實際天數比例拆分度數分別計算，因此會介於純夏月與純非夏月之間。</div>
+        </details>
+        <details class="faq-item">
+          <summary>公共電費（梯間燈、電梯）包含在這個試算裡嗎？</summary>
+          <div class="faq-answer">本試算機計算的是「純流動電費」（依電表度數乘上各級距費率）。大樓住戶的帳單通常還會另加「分攤公共設施電費」，實際應繳金額請以台電帳單明細為準。</div>
+        </details>
+        <details class="faq-item">
+          <summary>小資族單身租屋，通常一個月會用幾度電？</summary>
+          <div class="faq-answer">一般 5–8 坪套房若配備變頻冷氣、小冰箱與電熱水器，非夏月約 120–220 度／月；夏月每天晚上吹冷氣約 250–400 度／月。可利用上方預設按鈕快速比較單人與家庭電費。</div>
+        </details>
+        <details class="faq-item">
+          <summary>如果裝了智慧電表，改用「時間電價」一定比較便宜嗎？</summary>
+          <div class="faq-answer">不一定。時間電價設有固定基本電費且尖峰時段單價較高，通常適合單月用電超過 700–800 度以上、且多在夜間或週末離峰用電的家庭；一般中低度數住宅仍以非時間累進電價最划算。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方資料參考來源">
+      <div class="source-box-title">官方資料參考來源</div>
+      <ul>
+        <li>台灣電力公司 — 電價表（表燈非營業用非時間電價）：<a href="https://www.taipower.com.tw/" target="_blank" rel="noopener noreferrer">https://www.taipower.com.tw/</a></li>
+        <li>內政部地政司 — 住宅租賃定型化契約電費計收新制說明：<a href="https://www.land.moi.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.land.moi.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供參考，實際金額與規則以官方最新公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>

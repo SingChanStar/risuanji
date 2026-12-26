@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中華郵政郵資計算 ＆ 1/2/3 號便利包省錢比價｜日算集</title>
+  <meta name="description" content="輸入郵件重量（公克）與掛號／限時選項，即時算出中華郵政平信、掛號、小包資費，同步比價 1 號包（36元）、2 號包（48元）、3 號包（60元），高亮標出最省寄法。">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "中華郵政郵資 ＆ 便利包省錢比價",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "即時試算中華郵政國內信函、掛號、限時、小包資費，並自動比對 1/2/3 號便利包找出最划算寄法。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "寄東西什麼時候用「1 號便利包（36元）」比掛號信還便宜？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "只要需要掛號且重量超過 50 公克，掛號信函就要 44 元起跳，而 1 號便利包郵資只要 36 元（已含掛號、限重 1 公斤，包材另購 1 元），立刻現省至少 7–8 元，重量越重省越多。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "便利包可以拿來寄純書信或重要公文合約嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依中華郵政規定，便利包主要適用於寄遞 1 公斤以內的小件物品；若內裝具通信性質的信函或合約文件，郵局窗口可能要求改按信函規定計價，建議寄純文件前先向窗口確認。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "小包和信函的計費標準差在哪裡？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "國內信函採級距計費（20g 內 8 元、50g 內 16 元、100g 內 24 元、250g 內 40 元）；國內小包則是每 100 公克固定 12 元（限重 1 公斤），超過 50 公克時寄小包通常比信函便宜。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "便利包可以直接貼郵票投入路邊郵筒嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不可以。便利包屬於掛號郵件，必須拿到郵局窗口交寄並領取掛號執據，不可直接投入一般郵筒，否則會被視為欠資或普通郵件處理。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="index.html">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>郵政資費比價</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">網拍寄件必備</span>
+      <h1>中華郵政郵資 ＆ 便利包省錢比價</h1>
+      <p class="page-lead">輸入郵件公克數，立即同步試算平信、掛號、限時、小包與 1／2／3 號便利包資費，自動高亮最省運費方案。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="郵政資費比價區">
+      <div class="card">
+        <h2 class="section-title">輸入郵件重量與附加服務</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="post-weight">
+            <span>郵件總重量（公克 / g）</span>
+            <span class="form-hint">信函上限 2,000g・小包/便利包 1,000g</span>
+          </label>
+          <input id="post-weight" class="input input-lg num" type="number" min="1" max="5000" step="1" value="150" inputmode="numeric">
+          <div class="chip-row" aria-label="常見郵件重量快速帶入">
+            <button type="button" class="chip num" data-post-preset="20">20g（一般信件）</button>
+            <button type="button" class="chip num" data-post-preset="80">80g（文件多頁）</button>
+            <button type="button" class="chip num" data-post-preset="150">150g（飾品小物）</button>
+            <button type="button" class="chip num" data-post-preset="350">350g（衣服／書）</button>
+            <button type="button" class="chip num" data-post-preset="800">800g（重物小包）</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">附加郵寄服務</div>
+          <div class="check-row">
+            <label class="check-pill">
+              <input id="post-reg" type="checkbox" checked>
+              <span>掛號（＋20 元・可追蹤）</span>
+            </label>
+            <label class="check-pill">
+              <input id="post-prompt" type="checkbox">
+              <span>限時（＋7 元・急件）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="notice-banner" style="margin-top:16px;margin-bottom:0;">
+          <strong>便利包小撇步：</strong>1 號包（36元）、2 號包（48元）、3 號包（60元）資費<strong>皆已含掛號</strong>，全台本外島均一價，不限 1 公斤內重量級距！包材費 1–3 元於購買時另計。
+        </div>
+
+        <div class="action-bar split">
+          <button type="button" id="post-copy-btn" class="btn btn-primary">一鍵複製郵資比價結果</button>
+          <button type="button" id="post-share-btn" class="btn">複製結果連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>最省運費推薦卡片</span>
+          <span class="form-hint">即時同步比價</span>
+        </h2>
+
+        <div id="post-best-box" class="best-deal-card" role="status" aria-live="polite"></div>
+
+        <h3 style="margin:0 0 10px;font-size:0.94rem;">各寄送方式完整資費明細</h3>
+        <div id="post-list" class="postage-list"></div>
+
+        <details class="mini-helper" style="margin-top:16px;">
+          <summary>超過 1 公斤或裝不下？郵局便利箱 ＆ 超商店到店參考</summary>
+          <div class="mini-helper-body">
+            <div class="table-wrap">
+              <table class="data-table" style="font-size:0.82rem;">
+                <thead>
+                  <tr>
+                    <th>寄件方式</th>
+                    <th>限重／規格參考</th>
+                    <th class="text-right">參考運費</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>超商店到店（常溫）</td><td>5 kg 內・長寬高總和 ≤ 105 cm</td><td class="text-right num"><strong>NT$ 60</strong></td></tr>
+                  <tr><td>郵局 5 號小便利箱</td><td>20 kg 內・23 × 14 × 13 cm</td><td class="text-right num"><strong>NT$ 65</strong></td></tr>
+                  <tr><td>郵局 1／2／4 號便利箱</td><td>20 kg 內・依長／方／長柱規格</td><td class="text-right num"><strong>NT$ 80</strong></td></tr>
+                  <tr><td>郵局 3 號大便利箱</td><td>20 kg 內・39.5 × 27.5 × 23 cm</td><td class="text-right num"><strong>NT$ 110</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p style="margin:8px 0 0;font-size:0.76rem;color:var(--text-muted);">註：便利箱價格已含紙箱與郵資，重複使用郵局舊便利箱交寄常有小額折扣，實際以窗口公告為準。</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算規則白話說明</h2>
+      <p>台灣寄送小物與文件時，選對郵種往往能省下一半以上的運費。以下為中華郵政國內常用函件與便利包的計價邏輯：</p>
+      <ul>
+        <li><strong>國內信函</strong>：20g 以內 8 元、21–50g 16 元、51–100g 24 元、101–250g 40 元、251–500g 72 元、501–1000g 112 元、1001–2000g 160 元。加掛號 ＋20 元、加限時 ＋7 元、限時掛號 ＋27 元。</li>
+        <li><strong>國內小包</strong>：適用於 1 公斤以內小件物品，採每 100 公克 12 元計費（未滿 100 公克以 100 公克計）。掛號與限時加收費率與信函相同。</li>
+        <li><strong>郵政便利包（1 / 2 / 3 號）</strong>：限重 1 公斤內且須裝得進專用破壞膠袋，1 號包 36 元（16×28cm）、2 號包 48 元（23×32cm）、3 號包 60 元（28×38cm），郵資已包含掛號服務，網拍寄送衣物、書籍或 200g 以上小物通常最划算。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>便利包的 1 元、2 元、3 元包材費有包含在 36／48／60 元裡面嗎？</summary>
+          <div class="faq-answer">沒有。36、48、60 元是純郵資（已含掛號），專用塑膠便利包袋子本身於郵局窗口購買時會另收 1 元（1 號）、2 元（2 號）或 3 元（3 號）。</div>
+        </details>
+        <details class="faq-item">
+          <summary>寄平信如果貼不夠郵票會怎麼樣？</summary>
+          <div class="faq-answer">若郵資不足，郵局會將信件退回寄件人補貼郵票，或向收件人收取欠資費及欠資手續費；重要文件建議到窗口秤重或直接改寄掛號最安心。</div>
+        </details>
+        <details class="faq-item">
+          <summary>如果包裹超過 1 公斤但不到 2 公斤，還有哪些寄法？</summary>
+          <div class="faq-answer">若為純紙本文件仍可寄「國內信函」（上限 2 公斤，基本 160 元）；若為物品則建議改寄「國內包裹」（5 公斤內本縣市 70 元／外縣市 80 元）或「便利箱」（65 元起），比信函便宜許多。</div>
+        </details>
+        <details class="faq-item">
+          <summary>國內小包可以寄到金門、馬祖、澎湖等離島嗎？要加錢嗎？</summary>
+          <div class="faq-answer">可以！無論是國內信函、國內小包或 1／2／3 號便利包，全台灣本島與離島均採均一郵資，不另加收離島運費。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方資料參考來源">
+      <div class="source-box-title">官方資料參考來源</div>
+      <ul>
+        <li>中華郵政股份有限公司 — 國內函件資費表（信函、小包）＆ 便利包資費說明：<a href="https://www.post.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.post.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供參考，實際金額與規則以官方最新公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools.js"></script>
+</body>
+</html>
