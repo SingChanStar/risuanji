@@ -86,9 +86,10 @@
   window.RISUANJI_CATEGORIES = TOOL_CATEGORIES;
 
   function getCurrentPage() {
-    var path = window.location.pathname || "";
-    var file = path.split("/").pop();
-    return file && file.indexOf(".") !== -1 ? file : "index.html";
+    var path = (window.location.pathname || "").replace(/\/+$/, "");
+    var file = path.split("/").pop() || "";
+    if (!file) return "index.html";
+    return file.indexOf(".") !== -1 ? file : file + ".html";
   }
 
   function getStoredTheme() {

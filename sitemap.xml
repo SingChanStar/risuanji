@@ -2,61 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://risuanji.pages.dev/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/invoice.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/invoice</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/electricity.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/electricity</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/car-tax.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/car-tax</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/postage.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/postage</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/ticket-date.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/ticket-date</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/rail-fare.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/rail-fare</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/about.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/about</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/privacy.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/privacy</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://risuanji.pages.dev/contact.html</loc>
-    <lastmod>2026-12-26</lastmod>
+    <loc>https://risuanji.pages.dev/contact</loc>
+    <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
