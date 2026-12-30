@@ -592,27 +592,91 @@ th,
   font-size: 0.85rem;
 }
 
-/* Plan 1: Minimal Feedback / Contact Strip (Bottom of Tool Pages) */
-.feedback-strip {
-  margin-top: 18px;
-  padding: 14px 18px;
-  border-radius: var(--radius-md);
+/* Inline Feedback & Bug Report Card (Bottom of Tool Pages) */
+.feedback-card {
+  margin-top: 22px;
+  padding: 20px 22px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border);
   background: var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+}
+
+@media (max-width: 480px) {
+  .feedback-card {
+    padding: 16px;
+  }
+}
+
+.feedback-card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  font-size: 0.88rem;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 
-.feedback-strip-text strong {
-  color: var(--text-primary);
+.feedback-card-head h2 {
+  margin: 0;
+  font-size: 1.05rem;
 }
 
-.feedback-strip-text span {
+.feedback-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.feedback-tag-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
   color: var(--text-secondary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.feedback-tag-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.feedback-tag-btn.active {
+  background: var(--brand-soft-bg);
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.feedback-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+@media (min-width: 640px) {
+  .feedback-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.feedback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.feedback-foot-note {
+  margin: 10px 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
 }
 
 /* Home Recent Tools Bar */
@@ -1232,7 +1296,29 @@ th,
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
+  white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+@media (max-width: 440px) {
+  .seg-btn {
+    font-size: 0.78rem;
+    padding: 8px 6px;
+  }
+  .cn-digit-cell {
+    padding: 3px 1px;
+  }
+  .cn-digit-unit {
+    font-size: 0.62rem;
+  }
+  .cn-digit-char {
+    font-size: 0.84rem;
+  }
+  .taxid-cell {
+    width: 20px;
+    height: 22px;
+    font-size: 0.8rem;
+  }
 }
 
 .seg-btn.active {
@@ -2200,12 +2286,13 @@ th,
 }
 
 .qr-box {
-  width: 144px;
-  height: 144px;
+  width: 176px;
+  height: 176px;
   margin: 0 auto 10px;
+  padding: 10px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: var(--bg-elevated);
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2213,6 +2300,14 @@ th,
   color: var(--text-muted);
   font-size: 0.82rem;
   font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.qr-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 .modal-actions {

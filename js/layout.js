@@ -11,7 +11,8 @@
     contactEmail: "scaquarius28127@gmail.com", // 須與綠界個人會員註冊 Email 完全一致
     contactPhone: "", // 保護個人隱私，留空即自動隱藏電話欄
     serviceHours: "週一至週五 10:00~17:00（1~3 個工作天回覆）",
-    ecpayUrl: "#" // 辦好綠界 ECPay 收款連結後貼在這裡即可立即啟用
+    ecpayUrl: "https://p.ecpay.com.tw/7C6E0A9",
+    ecpayQrImg: "images/ecpay-qr.png"
   };
 
   var THEME_KEY = "risuanji_theme";
@@ -433,20 +434,88 @@
       localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
     } catch (e) {}
 
-    // 插入方案一極簡聯絡回報列（放在官方來源盒下方）
+    // 插入內嵌式「回饋留言與問題回報區」（放在官方來源盒下方）
     var mainEl = document.getElementById("main-content");
     if (!mainEl || document.getElementById("tool-feedback-strip")) return;
-    var strip = document.createElement("section");
-    strip.id = "tool-feedback-strip";
-    strip.className = "feedback-strip";
-    strip.setAttribute("aria-label", "工具回饋與聯絡入口");
-    strip.innerHTML =
-      '<div class="feedback-strip-text">' +
-        "<strong>發現費率更新、試算疑問，或想許願新功能？</strong> " +
-        "<span>歡迎直接回報給站長（免登入、無廣告留言板）。</span>" +
+    var card = document.createElement("section");
+    card.id = "tool-feedback-strip";
+    card.className = "feedback-card";
+    card.setAttribute("aria-label", "回饋留言與問題回報區");
+    card.innerHTML =
+      '<div class="feedback-card-head">' +
+        "<h2>回饋留言 ＆ 問題回報</h2>" +
+        '<span class="form-hint">直達站長諾瓦信箱・免登入無廣告</span>' +
       "</div>" +
-      '<a class="btn btn-sm" href="contact.html?page=' + encodeURIComponent(matchedTool.label) + '">前往回報／聯絡站長 →</a>';
-    mainEl.appendChild(strip);
+      '<div class="feedback-tags" role="group" aria-label="選擇回饋類型">' +
+        '<button type="button" class="feedback-tag-btn active" data-fb-tag="回報計算／顯示問題">回報計算／顯示問題</button>' +
+        '<button type="button" class="feedback-tag-btn" data-fb-tag="費率／票價已更新">費率／票價已更新</button>' +
+        '<button type="button" class="feedback-tag-btn" data-fb-tag="許願新功能／新工具">許願新功能／新工具</button>' +
+        '<button type="button" class="feedback-tag-btn" data-fb-tag="給諾瓦的鼓勵留言">給諾瓦的鼓勵留言</button>' +
+      "</div>" +
+      '<div class="feedback-grid">' +
+        '<div>' +
+          '<label class="form-label" for="fb-name" style="font-size:0.82rem;">您的稱呼（選填）</label>' +
+          '<input id="fb-name" class="input" type="text" placeholder="例如：匿名訪客、台北租屋族">' +
+        "</div>" +
+        '<div>' +
+          '<label class="form-label" for="fb-reply" style="font-size:0.82rem;">回覆方式（選填）</label>' +
+          '<input id="fb-reply" class="input" type="text" placeholder="若希望站長回覆可留 Email">' +
+        "</div>" +
+      "</div>" +
+      '<div class="form-group" style="margin-bottom:0;">' +
+        '<label class="form-label" for="fb-message" style="font-size:0.82rem;">留言或問題說明（目前頁面：' + matchedTool.label + "）</label>" +
+        '<textarea id="fb-message" class="textarea" rows="3" placeholder="請描述您遇到的數字誤差、手機排版狀況、最新官方費率，或任何想跟諾瓦說的話..."></textarea>' +
+      "</div>" +
+      '<div class="feedback-actions">' +
+        '<button type="button" id="fb-send-mail" class="btn btn-primary btn-sm">開啟郵件寄給站長</button>' +
+        '<button type="button" id="fb-copy-btn" class="btn btn-sm">一鍵複製留言內容</button>' +
+        '<a class="btn btn-sm" href="contact.html?page=' + encodeURIComponent(matchedTool.label) + '">查看完整聯絡資訊</a>' +
+      "</div>" +
+      '<p class="feedback-foot-note">保護隱私：留言內容僅在您的瀏覽器整理並由您自行寄出至 ' + SITE_CONFIG.contactEmail + "，本站不攔截也不在伺服器留存資料。</p>";
+    mainEl.appendChild(card);
+
+    var selectedTag = "回報計算／顯示問題";
+    var tagBtns = card.querySelectorAll("[data-fb-tag]");
+    tagBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        selectedTag = btn.getAttribute("data-fb-tag");
+        tagBtns.forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+        });
+      });
+    });
+
+    function buildFeedbackDraft() {
+      var nameVal = (document.getElementById("fb-name").value || "").trim() || "匿名訪客";
+      var replyVal = (document.getElementById("fb-reply").value || "").trim() || "無需回覆／依寄件信箱";
+      var msgVal = (document.getElementById("fb-message").value || "").trim();
+      var subject = "[日算集回饋] " + selectedTag + " - " + matchedTool.label;
+      var body =
+        "回饋類型：" + selectedTag + "\n" +
+        "來源工具：" + matchedTool.label + " (" + window.location.href + ")\n" +
+        "訪客稱呼：" + nameVal + "\n" +
+        "聯繫方式：" + replyVal + "\n" +
+        "說明內容：\n" + (msgVal || "（請輸入您的留言或問題說明）");
+      return { subject: subject, body: body, hasMsg: !!msgVal };
+    }
+
+    document.getElementById("fb-send-mail").addEventListener("click", function () {
+      var d = buildFeedbackDraft();
+      if (!d.hasMsg) {
+        window.RisuanjiUI.showToast("請先輸入留言或問題說明再寄送喔！");
+        document.getElementById("fb-message").focus();
+        return;
+      }
+      window.location.href =
+        "mailto:" + SITE_CONFIG.contactEmail + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body);
+      window.RisuanjiUI.showToast("已開啟郵件草稿，送出後諾瓦將於 1~3 個工作天內回覆！");
+    });
+
+    document.getElementById("fb-copy-btn").addEventListener("click", function () {
+      var d = buildFeedbackDraft();
+      var full = "收件人：" + SITE_CONFIG.contactEmail + "\n主旨：" + d.subject + "\n\n" + d.body;
+      window.RisuanjiUI.copyText(full, "已複製回饋內容，可直接貼到 Gmail 寄給站長！");
+    });
   }
 
   function renderSponsorModal() {
@@ -474,10 +543,10 @@
         "</p>" +
         '<div class="qr-placeholder">' +
           '<div class="qr-box">' +
-            "<span>QR Code 預留區</span>" +
-            '<span style="font-size:0.74rem;margin-top:4px;">街口支付／銀行轉帳</span>' +
+            '<img src="' + SITE_CONFIG.ecpayQrImg + '" alt="綠界 ECPay 贊助收款 QR Code" loading="lazy">' +
           "</div>" +
-          '<div style="font-size:0.82rem;color:var(--text-muted);">站長可於此處替換個人街口支付或銀行收款 QR Code 圖檔</div>' +
+          '<div style="font-size:0.84rem;font-weight:700;color:var(--text-primary);">手機掃描綠界 ECPay QR Code 贊助</div>' +
+          '<div style="font-size:0.78rem;color:var(--text-muted);margin-top:2px;">支援信用卡、ATM、超商代碼等多元付款方式</div>' +
         "</div>" +
         '<div class="modal-actions">' +
           '<a href="' + SITE_CONFIG.ecpayUrl + '" id="ecpay-sponsor-link" class="btn btn-primary btn-block"' +
