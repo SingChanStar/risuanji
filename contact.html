@@ -67,17 +67,28 @@
         <h3 style="margin:18px 0 8px;font-size:0.98rem;">服務內容與贊助／退款說明</h3>
         <ul style="padding-left:20px;color:var(--text-secondary);font-size:0.88rem;margin:0;">
           <li><strong>免費服務性質</strong>：本站提供之所有日常稅務、交通與生活試算工具皆完全免費公開使用，所有試算金額以新台幣（NTD）計價參考。</li>
-          <li><strong>自願性小額贊助</strong>：「請站長喝杯咖啡」屬於純自願性支持網站維護與網域費用之贊助（無實體商品寄送，亦不影響任何工具使用權限）。</li>
+          <li><strong>自願性小額贊助</strong>：「請站長喝杯咖啡」屬於純自願性支持網站維護與網域費用之小額贊助（目前起跳設定為新台幣 30 元，無實體商品寄送，亦不影響任何工具使用權限）。</li>
           <li><strong>異常扣款與退款協助</strong>：若贊助過程中發生重複扣款、金額誤植或其他交易異常，請於交易後 7 日內來信至上方客服信箱並提供交易編號與日期，站長核對無誤後將協助透過原金流平台辦理退款（實際入帳時間依各發卡銀行或金流商作業為準）。</li>
         </ul>
       </div>
 
       <div class="card">
-        <h2 class="section-title">快速整理回報／許願信件（純本地產生）</h2>
+        <h2 class="section-title">線上直接留言 ＆ 問題回報</h2>
         <p style="margin-top:0;color:var(--text-secondary);font-size:0.9rem;">
-          選擇問題類型與內容後，可一鍵開啟郵件軟體或複製草稿寄給站長；文字僅在您的瀏覽器整理，不會上傳至任何伺服器。
+          填寫後按「直接送出給站長」即可透過 Web3Forms 寄達諾瓦信箱，不需另開郵件軟體；亦可點「一鍵複製信件內容」自行寄信。
         </p>
 
+        <input type="checkbox" id="contact-botcheck" style="display:none;" tabindex="-1" autocomplete="off">
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="contact-name">您的稱呼（選填）</label>
+            <input id="contact-name" class="input" type="text" placeholder="例如：匿名訪客">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="contact-email">回覆 Email（選填）</label>
+            <input id="contact-email" class="input" type="email" placeholder="需要站長回信請填寫">
+          </div>
+        </div>
         <div class="form-group">
           <label class="form-label" for="contact-topic">問題類型</label>
           <select id="contact-topic" class="select">
@@ -95,11 +106,13 @@
         </div>
         <div class="form-group">
           <label class="form-label" for="contact-msg">說明內容</label>
-          <textarea id="contact-msg" class="textarea" rows="6" placeholder="請簡述您發現的費率異動、官方公告網址、想許願的工具或問題說明..."></textarea>
+          <textarea id="contact-msg" class="textarea" rows="5" placeholder="請簡述您發現的費率異動、官方公告網址、想許願的工具或問題說明..."></textarea>
         </div>
+        <div id="contact-status" class="status-badge neutral" style="display:none;margin-bottom:10px;" role="status" aria-live="polite"></div>
         <div class="action-bar">
-          <button type="button" id="contact-mailto-btn" class="btn btn-primary">開啟郵件軟體寄送</button>
-          <button type="button" id="contact-copy-btn" class="btn">一鍵複製信件內容</button>
+          <button type="button" id="contact-submit-btn" class="btn btn-primary">直接送出給站長</button>
+          <button type="button" id="contact-mailto-btn" class="btn">開啟郵件軟體</button>
+          <button type="button" id="contact-copy-btn" class="btn">一鍵複製內容</button>
         </div>
       </div>
     </section>
@@ -135,9 +148,13 @@
       }
       if (hoursEl) hoursEl.textContent = cfg.serviceHours;
 
+      var nameEl = document.getElementById("contact-name");
+      var replyEl = document.getElementById("contact-email");
       var topicEl = document.getElementById("contact-topic");
       var pageEl = document.getElementById("contact-page");
       var msgEl = document.getElementById("contact-msg");
+      var statusEl = document.getElementById("contact-status");
+      var submitBtn = document.getElementById("contact-submit-btn");
 
       // 自動帶入從工具頁底部回報連結傳來的 ?page=...
       try {
@@ -147,12 +164,74 @@
       } catch (e) {}
 
       function buildDraft() {
+        var who = (nameEl && nameEl.value.trim()) || "匿名訪客";
+        var reply = (replyEl && replyEl.value.trim()) || "";
         var subject = "[日算集] " + topicEl.value + (pageEl.value.trim() ? " - " + pageEl.value.trim() : "");
         var body =
+          "訪客稱呼：" + who + "\n" +
+          "回覆信箱：" + (reply || "未填寫") + "\n" +
           "問題類型：" + topicEl.value + "\n" +
           "相關頁面：" + (pageEl.value.trim() || "未指定") + "\n" +
           "說明內容：\n" + (msgEl.value.trim() || "（請填寫內容）");
-        return { subject: subject, body: body };
+        return { subject: subject, body: body, who: who, reply: reply, rawMsg: msgEl.value.trim() };
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener("click", function () {
+          var d = buildDraft();
+          if (!d.rawMsg) {
+            if (window.RisuanjiUI) window.RisuanjiUI.showToast("請先填寫說明內容再送出喔！");
+            msgEl.focus();
+            return;
+          }
+          var key = (cfg && cfg.web3formsKey) || "cbbe8516-fcee-4f1f-aa81-d22df41a1687";
+          submitBtn.disabled = true;
+          submitBtn.textContent = "傳送中...";
+          statusEl.style.display = "inline-flex";
+          statusEl.className = "status-badge neutral";
+          statusEl.textContent = "正在傳送您的訊息給諾瓦...";
+
+          var payload = {
+            access_key: key,
+            subject: d.subject,
+            from_name: "日算集聯絡表單（" + d.who + "）",
+            name: d.who,
+            botcheck: document.getElementById("contact-botcheck").checked,
+            問題類型: topicEl.value,
+            相關頁面: pageEl.value.trim() || "未指定",
+            message: d.rawMsg
+          };
+          if (d.reply && d.reply.indexOf("@") !== -1) {
+            payload.email = d.reply;
+            payload.replyto = d.reply;
+          }
+
+          fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (res && res.success) {
+                statusEl.className = "status-badge ok";
+                statusEl.textContent = "已成功寄出！諾瓦將於 1~3 個工作天內回覆，感謝支持日算集~";
+                msgEl.value = "";
+                if (window.RisuanjiUI) window.RisuanjiUI.showToast("訊息已成功送出！");
+              } else {
+                statusEl.className = "status-badge err";
+                statusEl.textContent = "送出未成功，請改按「開啟郵件軟體」或「一鍵複製內容」寄信。";
+              }
+            })
+            .catch(function () {
+              statusEl.className = "status-badge err";
+              statusEl.textContent = "網路暫時無法送出，請改按「一鍵複製內容」寄信給站長。";
+            })
+            .finally(function () {
+              submitBtn.disabled = false;
+              submitBtn.textContent = "直接送出給站長";
+            });
+        });
       }
 
       document.getElementById("contact-mailto-btn").addEventListener("click", function () {

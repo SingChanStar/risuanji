@@ -12,16 +12,18 @@
     contactPhone: "", // 保護個人隱私，留空即自動隱藏電話欄
     serviceHours: "週一至週五 10:00~17:00（1~3 個工作天回覆）",
     ecpayUrl: "https://p.ecpay.com.tw/7C6E0A9",
-    ecpayQrImg: "/images/ecpay-qr.png"
+    ecpayQrImg: "/images/ecpay-qr.png",
+    brandLogo: "/images/logo-a-abacus.svg",
+    web3formsKey: "cbbe8516-fcee-4f1f-aa81-d22df41a1687"
   };
 
   var THEME_KEY = "risuanji_theme";
   var STYLE_KEY = "risuanji_style";
 
   var STYLE_OPTIONS = [
-    { id: "teal", label: "極簡青綠" },
-    { id: "paper", label: "暖紙文青" },
-    { id: "blue", label: "商務深藍" }
+    { id: "teal", label: "清雅松墨" },
+    { id: "paper", label: "暖紙書房" },
+    { id: "blue", label: "沉穩靛藍" }
   ];
 
   // 集中式工具註冊表（未來擴充第 7、8... 個工具時，只需於此新增一筆即自動更新全站導覽列）
@@ -457,7 +459,7 @@
     headerEl.innerHTML =
       '<div class="container nav-inner">' +
         '<a class="brand-link" href="/">' +
-          '<span class="brand-mark" aria-hidden="true">算</span>' +
+          '<span class="brand-mark" aria-hidden="true"><img src="' + SITE_CONFIG.brandLogo + '" alt=""></span>' +
           '<span>日算集 <span class="brand-sub">｜台灣日常秒算工具箱</span></span>' +
         "</a>" +
         '<nav class="nav-links" aria-label="主要導覽">' + desktopNavHtml + "</nav>" +
@@ -604,7 +606,7 @@
       localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
     } catch (e) {}
 
-    // 插入內嵌式「回饋留言與問題回報區」（放在官方來源盒下方）
+    // 插入內嵌式「回饋留言與問題回報區」（串接 Web3Forms 一鍵直寄站長信箱）
     var mainEl = document.getElementById("main-content");
     if (!mainEl || document.getElementById("tool-feedback-strip")) return;
     var card = document.createElement("section");
@@ -614,7 +616,7 @@
     card.innerHTML =
       '<div class="feedback-card-head">' +
         "<h2>回饋留言 ＆ 問題回報</h2>" +
-        '<span class="form-hint">直達站長諾瓦信箱・免登入無廣告</span>' +
+        '<span class="form-hint">免登入・直接送達站長信箱</span>' +
       "</div>" +
       '<div class="feedback-tags" role="group" aria-label="選擇回饋類型">' +
         '<button type="button" class="feedback-tag-btn active" data-fb-tag="回報計算／顯示問題">回報計算／顯示問題</button>' +
@@ -622,26 +624,28 @@
         '<button type="button" class="feedback-tag-btn" data-fb-tag="許願新功能／新工具">許願新功能／新工具</button>' +
         '<button type="button" class="feedback-tag-btn" data-fb-tag="給諾瓦的鼓勵留言">給諾瓦的鼓勵留言</button>' +
       "</div>" +
+      '<input type="checkbox" id="fb-botcheck" style="display:none;" tabindex="-1" autocomplete="off">' +
       '<div class="feedback-grid">' +
         '<div>' +
           '<label class="form-label" for="fb-name" style="font-size:0.82rem;">您的稱呼（選填）</label>' +
           '<input id="fb-name" class="input" type="text" placeholder="例如：匿名訪客、台北租屋族">' +
         "</div>" +
         '<div>' +
-          '<label class="form-label" for="fb-reply" style="font-size:0.82rem;">回覆方式（選填）</label>' +
-          '<input id="fb-reply" class="input" type="text" placeholder="若希望站長回覆可留 Email">' +
+          '<label class="form-label" for="fb-reply" style="font-size:0.82rem;">回覆 Email（選填）</label>' +
+          '<input id="fb-reply" class="input" type="email" placeholder="若希望站長回信可填寫 Email">' +
         "</div>" +
       "</div>" +
       '<div class="form-group" style="margin-bottom:0;">' +
         '<label class="form-label" for="fb-message" style="font-size:0.82rem;">留言或問題說明（目前頁面：' + matchedTool.label + "）</label>" +
         '<textarea id="fb-message" class="textarea" rows="3" placeholder="請描述您遇到的數字誤差、手機排版狀況、最新官方費率，或任何想跟諾瓦說的話..."></textarea>' +
       "</div>" +
+      '<div id="fb-submit-status" class="status-badge neutral" style="display:none;margin-top:10px;" role="status" aria-live="polite"></div>' +
       '<div class="feedback-actions">' +
-        '<button type="button" id="fb-send-mail" class="btn btn-primary btn-sm">開啟郵件寄給站長</button>' +
-        '<button type="button" id="fb-copy-btn" class="btn btn-sm">一鍵複製留言內容</button>' +
-        '<a class="btn btn-sm" href="/contact?page=' + encodeURIComponent(matchedTool.label) + '">查看完整聯絡資訊</a>' +
+        '<button type="button" id="fb-send-btn" class="btn btn-primary btn-sm">立即送出回饋</button>' +
+        '<button type="button" id="fb-copy-btn" class="btn btn-sm">一鍵複製內容</button>' +
+        '<a class="btn btn-sm" href="/contact?page=' + encodeURIComponent(matchedTool.label) + '">完整聯絡資訊</a>' +
       "</div>" +
-      '<p class="feedback-foot-note">保護隱私：留言內容僅在您的瀏覽器整理並由您自行寄出至 ' + SITE_CONFIG.contactEmail + "，本站不攔截也不在伺服器留存資料。</p>";
+      '<p class="feedback-foot-note">保護隱私：僅在您主動按下「立即送出回饋」時，透過 Web3Forms 將此欄留言傳送至站長信箱（' + SITE_CONFIG.contactEmail + "）；上方計算機數值絕不傳送。</p>";
     mainEl.appendChild(card);
 
     var selectedTag = "回報計算／顯示問題";
@@ -657,28 +661,80 @@
 
     function buildFeedbackDraft() {
       var nameVal = (document.getElementById("fb-name").value || "").trim() || "匿名訪客";
-      var replyVal = (document.getElementById("fb-reply").value || "").trim() || "無需回覆／依寄件信箱";
+      var replyVal = (document.getElementById("fb-reply").value || "").trim();
       var msgVal = (document.getElementById("fb-message").value || "").trim();
       var subject = "[日算集回饋] " + selectedTag + " - " + matchedTool.label;
       var body =
         "回饋類型：" + selectedTag + "\n" +
         "來源工具：" + matchedTool.label + " (" + window.location.href + ")\n" +
         "訪客稱呼：" + nameVal + "\n" +
-        "聯繫方式：" + replyVal + "\n" +
+        "聯繫方式：" + (replyVal || "無需回覆") + "\n" +
         "說明內容：\n" + (msgVal || "（請輸入您的留言或問題說明）");
-      return { subject: subject, body: body, hasMsg: !!msgVal };
+      return { subject: subject, body: body, nameVal: nameVal, replyVal: replyVal, msgVal: msgVal, hasMsg: !!msgVal };
     }
 
-    document.getElementById("fb-send-mail").addEventListener("click", function () {
+    var sendBtn = document.getElementById("fb-send-btn");
+    var statusEl = document.getElementById("fb-submit-status");
+
+    sendBtn.addEventListener("click", function () {
       var d = buildFeedbackDraft();
       if (!d.hasMsg) {
-        window.RisuanjiUI.showToast("請先輸入留言或問題說明再寄送喔！");
+        window.RisuanjiUI.showToast("請先輸入留言或問題說明再送出喔！");
         document.getElementById("fb-message").focus();
         return;
       }
-      window.location.href =
-        "mailto:" + SITE_CONFIG.contactEmail + "?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body);
-      window.RisuanjiUI.showToast("已開啟郵件草稿，送出後諾瓦將於 1~3 個工作天內回覆！");
+
+      var botChecked = document.getElementById("fb-botcheck").checked;
+      sendBtn.disabled = true;
+      sendBtn.textContent = "傳送中...";
+      statusEl.style.display = "inline-flex";
+      statusEl.className = "status-badge neutral";
+      statusEl.textContent = "正在將您的回饋傳送給站長諾瓦...";
+
+      var payload = {
+        access_key: SITE_CONFIG.web3formsKey,
+        subject: d.subject,
+        from_name: "日算集網站回饋（" + d.nameVal + "）",
+        name: d.nameVal,
+        botcheck: botChecked,
+        回饋類型: selectedTag,
+        來源工具: matchedTool.label,
+        頁面網址: window.location.href,
+        message: d.msgVal
+      };
+      if (d.replyVal && d.replyVal.indexOf("@") !== -1) {
+        payload.email = d.replyVal;
+        payload.replyto = d.replyVal;
+      }
+
+      fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (res) {
+          if (res && res.success) {
+            statusEl.className = "status-badge ok";
+            statusEl.textContent = "已成功送出！諾瓦將於 1~3 個工作天內檢視或回覆，感謝支持日算集~";
+            document.getElementById("fb-message").value = "";
+            window.RisuanjiUI.showToast("回饋已成功送出，感謝您！");
+          } else {
+            statusEl.className = "status-badge err";
+            statusEl.textContent = "送出未成功，請改點「一鍵複製內容」寄至 " + SITE_CONFIG.contactEmail;
+          }
+        })
+        .catch(function () {
+          statusEl.className = "status-badge err";
+          statusEl.textContent = "網路連線暫時無法送出，請改點「一鍵複製內容」寄至 " + SITE_CONFIG.contactEmail;
+        })
+        .finally(function () {
+          sendBtn.disabled = false;
+          sendBtn.textContent = "立即送出回饋";
+        });
     });
 
     document.getElementById("fb-copy-btn").addEventListener("click", function () {
@@ -712,7 +768,7 @@
           "感謝支持日算集~ 本站由諾瓦（Nova Helix）獨立維護，堅持無登入、免安裝、所有計算皆於本地瀏覽器即時完成，並持續追蹤台灣最新稅率、電價與雙鐵票價更新。" +
         "</p>" +
         '<div class="coffee-tip-box">' +
-          "☕ 一杯超商美式 45 元、🧋 一杯手搖珍奶 65 元，任何金額都是諾瓦持續維護網站與更新台灣最新費率的最大動力！" +
+          "目前小額贊助設定為 NT$ 30 起跳（一杯超商咖啡或飲料的小小心意），每一份支持都是諾瓦持續維護網站與更新台灣最新費率的最大動力。" +
         "</div>" +
         '<div class="qr-placeholder">' +
           '<div class="qr-box">' +
