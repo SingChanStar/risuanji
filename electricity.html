@@ -7,11 +7,16 @@
   <meta name="description" content="依台灣電力公司最新住宅表燈非時間電價 6 段累進級距，即時試算 1 個月或 2 個月一期夏月／非夏月電費，並以視覺條狀圖比較房東一度 5 元收費價差。">
   <link rel="canonical" href="https://risuanji.pages.dev/electricity">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
   <meta property="og:site_name" content="日算集">
   <meta property="og:type" content="website">
   <meta property="og:title" content="台灣電費試算 ＆ 租屋一度比較（最新 6 段累進電價）｜日算集">
   <meta property="og:description" content="依台灣電力公司最新住宅表燈非時間電價 6 段累進級距，即時試算 1 個月或 2 個月一期夏月／非夏月電費，並以視覺條狀圖比較房東一度 5 元收費價差。">
   <meta property="og:url" content="https://risuanji.pages.dev/electricity">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -84,7 +89,10 @@
 
     <section class="tool-grid" aria-label="台灣電費試算區">
       <div class="card">
-        <h2 class="section-title">設定用電條件</h2>
+        <h2 class="section-title">
+          <span>設定用電條件</span>
+          <button type="button" id="elec-reset-btn" class="reset-btn">重設</button>
+        </h2>
 
         <div class="input-row stack-sm">
           <div class="form-group">
@@ -154,6 +162,24 @@
           </div>
         </details>
 
+        <details class="mini-helper">
+          <summary>帳單跨越 6/1 或 10/1？跨季天數比例拆算小幫手</summary>
+          <div class="mini-helper-body">
+            <p style="margin:0 0 8px;font-size:0.8rem;color:var(--text-muted);">若本期帳單同時包含夏月（6/1–9/30）與非夏月天數，台電會依實際天數比例拆分計費：</p>
+            <div class="input-row stack-sm" style="margin-bottom:10px;">
+              <div>
+                <label class="form-label" for="elec-split-summer" style="font-size:0.82rem;">夏月天數（天）</label>
+                <input id="elec-split-summer" class="input num" type="number" min="0" max="62" step="1" value="30" style="font-size:0.86rem;padding:7px 9px;">
+              </div>
+              <div>
+                <label class="form-label" for="elec-split-nonsummer" style="font-size:0.82rem;">非夏月天數（天）</label>
+                <input id="elec-split-nonsummer" class="input num" type="number" min="0" max="62" step="1" value="30" style="font-size:0.86rem;padding:7px 9px;">
+              </div>
+            </div>
+            <div id="elec-split-result" class="status-badge ok num" style="display:block;">依目前度數拆算：約 NT$ 0</div>
+          </div>
+        </details>
+
         <div class="kpi-grid" style="margin-top:16px;">
           <div class="kpi-box highlight">
             <div class="kpi-label">台電累進帳單</div>
@@ -172,9 +198,10 @@
           </div>
         </div>
 
-        <div class="action-bar split">
-          <button type="button" id="elec-copy-btn" class="btn btn-primary">一鍵複製電費試算與對比結果</button>
-          <button type="button" id="elec-share-btn" class="btn">複製結果連結</button>
+        <div class="action-bar triple">
+          <button type="button" id="elec-copy-btn" class="btn btn-primary">一鍵複製試算對比</button>
+          <button type="button" id="elec-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="elec-share-btn" class="btn">複製連結</button>
         </div>
       </div>
 

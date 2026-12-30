@@ -7,11 +7,16 @@
   <meta name="description" content="內建台灣高鐵全線 12 站標準車廂票價矩陣與台鐵主要大站 2025 新票價參考表，支援起訖站一鍵互換，並列全票、大學生 5/75/88 折、早鳥 65/8/9 折、敬老孩童與自由座省錢對比。">
   <link rel="canonical" href="https://risuanji.pages.dev/rail-fare">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
   <meta property="og:site_name" content="日算集">
   <meta property="og:type" content="website">
   <meta property="og:title" content="高鐵／台鐵票價表 ＆ 大學生／早鳥優惠省錢對比｜日算集">
   <meta property="og:description" content="內建台灣高鐵全線 12 站標準車廂票價矩陣與台鐵主要大站 2025 新票價參考表，支援起訖站一鍵互換，並列全票、大學生 5/75/88 折、早鳥 65/8/9 折、敬老孩童與自由座省錢對比。">
   <meta property="og:url" content="https://risuanji.pages.dev/rail-fare">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -84,7 +89,10 @@
 
     <section class="tool-grid" aria-label="雙鐵票價查詢區">
       <div class="card">
-        <h2 class="section-title">選擇運具與起訖站</h2>
+        <h2 class="section-title">
+          <span>選擇運具與起訖站</span>
+          <button type="button" id="rail-reset-btn" class="reset-btn">重設</button>
+        </h2>
 
         <div class="form-group">
           <div class="form-label">選擇鐵路系統</div>
@@ -123,9 +131,10 @@
           </div>
         </div>
 
-        <div class="action-bar split">
-          <button type="button" id="rail-copy-btn" class="btn btn-primary">一鍵複製本區間票價省錢表</button>
-          <button type="button" id="rail-share-btn" class="btn">複製結果連結</button>
+        <div class="action-bar triple">
+          <button type="button" id="rail-copy-btn" class="btn btn-primary">一鍵複製票價省錢表</button>
+          <button type="button" id="rail-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="rail-share-btn" class="btn">複製連結</button>
         </div>
       </div>
 

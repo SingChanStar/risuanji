@@ -7,11 +7,16 @@
   <meta name="description" content="免費台灣三聯式發票 5% 營業稅雙向試算機，即時反推未稅銷售額、自動轉換會計國字大寫、驗證財政部最新 8 碼統編，附仿真手開三聯式發票示意卡片直接照抄。">
   <link rel="canonical" href="https://risuanji.pages.dev/invoice">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
   <meta property="og:site_name" content="日算集">
   <meta property="og:type" content="website">
   <meta property="og:title" content="三聯式發票含稅／未稅試算 ＆ 國字大寫・統編驗證｜日算集">
   <meta property="og:description" content="免費台灣三聯式發票 5% 營業稅雙向試算機，即時反推未稅銷售額、自動轉換會計國字大寫、驗證財政部最新 8 碼統編，附仿真手開三聯式發票示意卡片直接照抄。">
   <meta property="og:url" content="https://risuanji.pages.dev/invoice">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -85,7 +90,10 @@
 
     <section class="tool-grid" aria-label="三聯式發票試算區">
       <div class="card">
-        <h2 class="section-title">輸入金額與買受人資訊</h2>
+        <h2 class="section-title">
+          <span>輸入金額與買受人資訊</span>
+          <button type="button" id="inv-reset-btn" class="reset-btn">重設</button>
+        </h2>
 
         <div class="form-group">
           <div class="form-label">換算方向</div>
@@ -155,9 +163,10 @@
           <div id="inv-out-chinese" style="font-size:1.12rem;font-weight:800;letter-spacing:0.06em;">壹萬零伍佰元整</div>
         </div>
 
-        <div class="action-bar split">
-          <button type="button" id="inv-copy-btn" class="btn btn-primary">一鍵複製試算結果與國字大寫</button>
-          <button type="button" id="inv-share-btn" class="btn">複製結果連結</button>
+        <div class="action-bar triple">
+          <button type="button" id="inv-copy-btn" class="btn btn-primary">一鍵複製結果與大寫</button>
+          <button type="button" id="inv-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="inv-share-btn" class="btn">複製連結</button>
         </div>
       </div>
 

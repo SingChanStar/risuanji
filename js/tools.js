@@ -751,7 +751,9 @@
     var taxIdEl = document.getElementById("inv-taxid");
     var buyerEl = document.getElementById("inv-buyer");
     var copyBtn = document.getElementById("inv-copy-btn");
+    var cardBtn = document.getElementById("inv-card-btn");
     var shareBtn = document.getElementById("inv-share-btn");
+    var resetBtn = document.getElementById("inv-reset-btn");
     var saveTaxBtn = document.getElementById("inv-save-taxid-btn");
     var savedWrap = document.getElementById("inv-saved-wrap");
     var savedList = document.getElementById("inv-saved-list");
@@ -963,6 +965,41 @@
       });
     }
 
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var rows = [
+          { label: "銷售額（未稅）", value: "NT$ " + fmtNum(lastRes.untaxed) },
+          { label: "營業稅（5%）", value: "NT$ " + fmtNum(lastRes.tax) },
+          { label: "總計（含稅）", value: "NT$ " + fmtNum(lastRes.total) }
+        ];
+        if (buyerEl.value.trim()) rows.unshift({ label: "買受人抬頭", value: buyerEl.value.trim() });
+        if (taxIdEl.value.trim()) rows.unshift({ label: "統一編號", value: taxIdEl.value.trim() });
+        window.RisuanjiUI.downloadResultCard({
+          title: "三聯式發票 5% 試算結果",
+          subtitle: mode === "taxed" ? "換算方向：含稅反推未稅（÷1.05）" : "換算方向：未稅算含稅（＋5%）",
+          highlightLabel: "總計新台幣（會計國字大寫）",
+          highlightValue: lastRes.chineseTotal,
+          rows: rows,
+          filename: "risuanji-invoice-" + lastRes.total + ".png"
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        mode = "untaxed";
+        modeBtns.forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-inv-mode") === "untaxed");
+        });
+        amountEl.value = "10000";
+        taxIdEl.value = "";
+        buyerEl.value = "";
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設發票試算欄位");
+      });
+    }
+
     renderSavedTaxIds();
 
     copyBtn.addEventListener("click", function () {
@@ -991,7 +1028,12 @@
     var season = "summer";
     var landlordEl = document.getElementById("elec-landlord-rate");
     var copyBtn = document.getElementById("elec-copy-btn");
+    var cardBtn = document.getElementById("elec-card-btn");
     var shareBtn = document.getElementById("elec-share-btn");
+    var resetBtn = document.getElementById("elec-reset-btn");
+    var splitSummerEl = document.getElementById("elec-split-summer");
+    var splitNonEl = document.getElementById("elec-split-nonsummer");
+    var splitResEl = document.getElementById("elec-split-result");
 
     var q = getUrlParams();
     if (q) {
@@ -1106,6 +1148,26 @@
             ? "季節參考：相同 " + fmtNum(res.kwh) + " 度若於非夏月（10–5 月）計費約 NT$ " + fmtNum(altRes.taipowerRounded) + "（夏月多 NT$ " + fmtNum(sDiff) + "）"
             : "季節參考：相同 " + fmtNum(res.kwh) + " 度若於夏月（6–9 月）計費約 NT$ " + fmtNum(altRes.taipowerRounded) + "（夏月將多出 NT$ " + fmtNum(sDiff) + "）";
       }
+
+      updateCrossSeasonSplit();
+    }
+
+    function updateCrossSeasonSplit() {
+      if (!splitSummerEl || !splitNonEl || !splitResEl) return;
+      var sd = Math.max(0, Number(splitSummerEl.value) || 0);
+      var nd = Math.max(0, Number(splitNonEl.value) || 0);
+      var totalDays = sd + nd;
+      if (totalDays <= 0) {
+        splitResEl.textContent = "請輸入夏月與非夏月天數（合計須大於 0 天）";
+        return;
+      }
+      var kwh = Math.max(0, Number(kwhEl.value) || 0);
+      var sumCost = calcElectricity(kwh, months, "summer", landlordEl.value).taipowerTotal;
+      var nonCost = calcElectricity(kwh, months, "nonSummer", landlordEl.value).taipowerTotal;
+      var blended = Math.round((sumCost * sd + nonCost * nd) / totalDays);
+      var avg = kwh > 0 ? blended / kwh : 0;
+      splitResEl.textContent =
+        "跨季比例拆算（夏 " + sd + " 天／非夏 " + nd + " 天）：約 NT$ " + fmtNum(blended) + "（均價 " + fmtDec(avg, 2) + " 元/度）";
     }
 
     document.querySelectorAll("[data-elec-months]").forEach(function (btn) {
@@ -1181,6 +1243,50 @@
       });
     }
 
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var pStr = lastRes.months === 2 ? "2 個月一期" : "單月";
+        var sStr = lastRes.season === "summer" ? "夏月（6–9月）" : "非夏月";
+        window.RisuanjiUI.downloadResultCard({
+          title: "台灣電費 ＆ 租屋一度比較",
+          subtitle: pStr + "・" + sStr + "・總用電 " + fmtNum(lastRes.kwh) + " 度",
+          highlightLabel: "台電 6 段累進帳單試算",
+          highlightValue: "NT$ " + fmtNum(lastRes.taipowerRounded) + "（均價 " + fmtDec(lastRes.avgTaipower, 2) + " 元/度）",
+          rows: [
+            { label: "總用電度數", value: fmtNum(lastRes.kwh) + " 度" },
+            { label: "房東收費（每度 " + fmtDec(lastRes.landlordRate, 1) + " 元）", value: "NT$ " + fmtNum(lastRes.landlordRounded) },
+            { label: "房東 vs. 台電價差", value: (lastRes.diffRounded >= 0 ? "房東多收 NT$ " : "房東較省 NT$ ") + fmtNum(Math.abs(lastRes.diffRounded)) }
+          ],
+          filename: "risuanji-electricity-" + lastRes.kwh + "kwh.png"
+        });
+      });
+    }
+
+    if (splitSummerEl && splitNonEl) {
+      splitSummerEl.addEventListener("input", updateCrossSeasonSplit);
+      splitNonEl.addEventListener("input", updateCrossSeasonSplit);
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        months = 2;
+        season = "summer";
+        document.querySelectorAll("[data-elec-months]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-elec-months") === "2");
+        });
+        document.querySelectorAll("[data-elec-season]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-elec-season") === "summer");
+        });
+        kwhEl.value = "650";
+        landlordEl.value = "5";
+        if (splitSummerEl) splitSummerEl.value = "30";
+        if (splitNonEl) splitNonEl.value = "30";
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設電費試算條件");
+      });
+    }
+
     update();
   }
 
@@ -1193,7 +1299,9 @@
     var fuelRow = document.getElementById("tax-fuel-row");
     var bracketLabel = document.getElementById("tax-bracket-label");
     var copyBtn = document.getElementById("tax-copy-btn");
+    var cardBtn = document.getElementById("tax-card-btn");
     var shareBtn = document.getElementById("tax-share-btn");
+    var resetBtn = document.getElementById("tax-reset-btn");
 
     var outTotal = document.getElementById("tax-out-total");
     var outLicense = document.getElementById("tax-out-license");
@@ -1331,6 +1439,47 @@
       });
     }
 
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var tName = lastRes.type === "car" ? "自用小客車（" + (fuelType === "diesel" ? "柴油" : "汽油") + "）" : lastRes.type === "moto" ? "機車" : "純電動車";
+        var rows = [
+          { label: "車種與級距", value: tName + "・" + lastRes.label },
+          { label: "4 月使用牌照稅", value: "NT$ " + fmtNum(lastRes.license) },
+          { label: "7 月汽燃費／公路養管費", value: "NT$ " + fmtNum(lastRes.fuel) }
+        ];
+        if (lastRes.type === "ev") {
+          rows.push({ label: "2030 免徵說明（法定馬力稅額）", value: "免徵（參考 NT$ " + fmtNum(lastRes.statutoryLicense) + "）" });
+        } else if (lastRes.nextLabel) {
+          rows.push({ label: "跨下一級距年度差額", value: "+NT$ " + fmtNum(lastRes.diffNext) + "／年" });
+        }
+        window.RisuanjiUI.downloadResultCard({
+          title: "台灣汽機車年度稅費試算",
+          subtitle: tName + "｜" + lastRes.label,
+          highlightLabel: "年度實繳總稅費",
+          highlightValue: "NT$ " + fmtNum(lastRes.total),
+          rows: rows,
+          filename: "risuanji-cartax.png"
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        vehicleType = "car";
+        fuelType = "gas";
+        document.querySelectorAll("[data-tax-type]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tax-type") === "car");
+        });
+        document.querySelectorAll("[data-tax-fuel]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-tax-fuel") === "gas");
+        });
+        populateBrackets();
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設汽機車稅查詢");
+      });
+    }
+
     var q = getUrlParams();
     if (q) {
       if (q.get("type") === "car" || q.get("type") === "moto" || q.get("type") === "ev") {
@@ -1366,7 +1515,9 @@
     var bestBox = document.getElementById("post-best-box");
     var listEl = document.getElementById("post-list");
     var copyBtn = document.getElementById("post-copy-btn");
+    var cardBtn = document.getElementById("post-card-btn");
     var shareBtn = document.getElementById("post-share-btn");
+    var resetBtn = document.getElementById("post-reset-btn");
 
     var q = getUrlParams();
     if (q) {
@@ -1458,6 +1609,33 @@
       });
     }
 
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var rows = lastRes.options.filter(function (o) { return o.eligible; }).map(function (o) {
+          return { label: o.name, value: "NT$ " + fmtNum(o.price) };
+        });
+        window.RisuanjiUI.downloadResultCard({
+          title: "中華郵政郵資 ＆ 便利包比價",
+          subtitle: "重量 " + fmtNum(lastRes.weight) + "g（掛號：" + (lastRes.isRegistered ? "是" : "否") + "／限時：" + (lastRes.isPrompt ? "是" : "否") + "）",
+          highlightLabel: "最省運費推薦",
+          highlightValue: lastRes.best ? lastRes.best.name + " — NT$ " + fmtNum(lastRes.best.price) : "超過函件 2,000g 上限，建議改寄包裹",
+          rows: rows,
+          filename: "risuanji-postage-" + lastRes.weight + "g.png"
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        weightEl.value = "150";
+        regEl.checked = true;
+        promptEl.checked = false;
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設郵資比價條件");
+      });
+    }
+
     update();
   }
 
@@ -1469,7 +1647,9 @@
     var returnClearBtn = document.getElementById("ticket-return-clear");
     var previewEl = document.getElementById("ticket-preview");
     var copyBtn = document.getElementById("ticket-copy-btn");
+    var cardBtn = document.getElementById("ticket-card-btn");
     var shareBtn = document.getElementById("ticket-share-btn");
+    var resetBtn = document.getElementById("ticket-reset-btn");
 
     // Default to today + 35 days so user immediately sees an upcoming booking countdown
     var defaultDate = addDays(new Date(), 35);
@@ -1609,6 +1789,40 @@
       });
     }
 
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var thsrD = lastRes.thsr.hasWeekendBonus ? lastRes.thsr.earliestDate + "（週" + lastRes.thsr.earliestWeekday + "）" : lastRes.thsr.openDate + "（週" + lastRes.thsr.openWeekday + "）";
+        var rows = [
+          { label: "去程預計搭車日", value: lastRes.rideLabel },
+          { label: "高鐵開訂日（00:00）", value: thsrD },
+          { label: "台鐵開訂日（00:00）", value: lastRes.tra.openDate + "（週" + lastRes.tra.openWeekday + "）" }
+        ];
+        if (lastRetRes) {
+          var rThsr = lastRetRes.thsr.hasWeekendBonus ? lastRetRes.thsr.earliestDate + "（週" + lastRetRes.thsr.earliestWeekday + "）" : lastRetRes.thsr.openDate + "（週" + lastRetRes.thsr.openWeekday + "）";
+          rows.push({ label: "回程預計搭車日", value: lastRetRes.rideLabel });
+          rows.push({ label: "回程高鐵／台鐵開訂", value: rThsr + " / " + lastRetRes.tra.openDate });
+        }
+        window.RisuanjiUI.downloadResultCard({
+          title: "高鐵／台鐵搶票日期提醒卡",
+          subtitle: "常態訂票皆於開訂日凌晨 00:00 準時開搶",
+          highlightLabel: "預計搭車日",
+          highlightValue: lastRes.rideLabel + (lastRetRes ? " ⇄ " + lastRetRes.rideLabel : ""),
+          rows: rows,
+          filename: "risuanji-ticket-" + lastRes.rideDate + ".png"
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        dateEl.value = formatYMD(addDays(new Date(), 35));
+        if (returnEl) returnEl.value = "";
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設搶票日期");
+      });
+    }
+
     update();
   }
 
@@ -1619,7 +1833,9 @@
     var toEl = document.getElementById("rail-to");
     var swapBtn = document.getElementById("rail-swap-btn");
     var copyBtn = document.getElementById("rail-copy-btn");
+    var cardBtn = document.getElementById("rail-card-btn");
     var shareBtn = document.getElementById("rail-share-btn");
+    var resetBtn = document.getElementById("rail-reset-btn");
     var summaryTitle = document.getElementById("rail-route-title");
     var summaryFull = document.getElementById("rail-full-fare");
     var summaryMin = document.getElementById("rail-min-fare");
@@ -1808,6 +2024,38 @@
           to: toEl.value
         });
         copyWithToast(url, "已複製雙鐵票價查詢連結");
+      });
+    }
+
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || lastRes.same || !window.RisuanjiUI) return;
+        var rows = lastRes.rows.slice(0, 7).map(function (r) {
+          return {
+            label: r.name + "（" + r.tag + "）",
+            value: "NT$ " + fmtNum(r.fare) + (r.save > 0 ? "（省 " + fmtNum(r.save) + "）" : "")
+          };
+        });
+        window.RisuanjiUI.downloadResultCard({
+          title: (mode === "thsr" ? "台灣高鐵" : "台鐵") + " 票價省錢對比表",
+          subtitle: "起訖站：" + lastRes.from + " ⇄ " + lastRes.to + "（單程新台幣）",
+          highlightLabel: "單程全票基準",
+          highlightValue: "NT$ " + fmtNum(lastRes.full),
+          rows: rows,
+          filename: "risuanji-fare-" + mode + ".png"
+        });
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        mode = "thsr";
+        document.querySelectorAll("[data-rail-mode]").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-rail-mode") === "thsr");
+        });
+        populateStations();
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設雙鐵起訖站");
       });
     }
 

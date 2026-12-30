@@ -7,11 +7,16 @@
   <meta name="description" content="輸入郵件重量（公克）與掛號／限時選項，即時算出中華郵政平信、掛號、小包資費，同步比價 1 號包（36元）、2 號包（48元）、3 號包（60元），高亮標出最省寄法。">
   <link rel="canonical" href="https://risuanji.pages.dev/postage">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
   <meta property="og:site_name" content="日算集">
   <meta property="og:type" content="website">
   <meta property="og:title" content="中華郵政郵資計算 ＆ 1/2/3 號便利包省錢比價｜日算集">
   <meta property="og:description" content="輸入郵件重量（公克）與掛號／限時選項，即時算出中華郵政平信、掛號、小包資費，同步比價 1 號包（36元）、2 號包（48元）、3 號包（60元），高亮標出最省寄法。">
   <meta property="og:url" content="https://risuanji.pages.dev/postage">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -84,7 +89,10 @@
 
     <section class="tool-grid" aria-label="郵政資費比價區">
       <div class="card">
-        <h2 class="section-title">輸入郵件重量與附加服務</h2>
+        <h2 class="section-title">
+          <span>輸入郵件重量與附加服務</span>
+          <button type="button" id="post-reset-btn" class="reset-btn">重設</button>
+        </h2>
 
         <div class="form-group">
           <label class="form-label" for="post-weight">
@@ -119,9 +127,10 @@
           <strong>便利包小撇步：</strong>1 號包（36元）、2 號包（48元）、3 號包（60元）資費<strong>皆已含掛號</strong>，全台本外島均一價，不限 1 公斤內重量級距！包材費 1–3 元於購買時另計。
         </div>
 
-        <div class="action-bar split">
-          <button type="button" id="post-copy-btn" class="btn btn-primary">一鍵複製郵資比價結果</button>
-          <button type="button" id="post-share-btn" class="btn">複製結果連結</button>
+        <div class="action-bar triple">
+          <button type="button" id="post-copy-btn" class="btn btn-primary">一鍵複製比價結果</button>
+          <button type="button" id="post-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="post-share-btn" class="btn">複製連結</button>
         </div>
       </div>
 

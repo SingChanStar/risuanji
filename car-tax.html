@@ -7,11 +7,16 @@
   <meta name="description" content="快速查詢台灣自用小客車、機車與純電動車每年 4 月牌照稅與 7 月燃料費（公路養管費），獨家相鄰級距防雷對比條，買車前一眼看穿 1800c.c. 與 1801c.c. 的年度稅差。">
   <link rel="canonical" href="https://risuanji.pages.dev/car-tax">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
   <meta property="og:site_name" content="日算集">
   <meta property="og:type" content="website">
   <meta property="og:title" content="汽機車牌照稅 ＆ 燃料費試算（含電動車免徵 ＆ 級距防雷對比）｜日算集">
   <meta property="og:description" content="快速查詢台灣自用小客車、機車與純電動車每年 4 月牌照稅與 7 月燃料費（公路養管費），獨家相鄰級距防雷對比條，買車前一眼看穿 1800c.c. 與 1801c.c. 的年度稅差。">
   <meta property="og:url" content="https://risuanji.pages.dev/car-tax">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -84,7 +89,10 @@
 
     <section class="tool-grid" aria-label="汽機車稅金試算區">
       <div class="card">
-        <h2 class="section-title">選擇車種與排氣量／馬力級距</h2>
+        <h2 class="section-title">
+          <span>選擇車種與排氣量／馬力級距</span>
+          <button type="button" id="tax-reset-btn" class="reset-btn">重設</button>
+        </h2>
 
         <div class="form-group">
           <div class="form-label">車輛種類</div>
@@ -125,9 +133,10 @@
           </div>
         </div>
 
-        <div class="action-bar split">
-          <button type="button" id="tax-copy-btn" class="btn btn-primary">一鍵複製年度稅費試算結果</button>
-          <button type="button" id="tax-share-btn" class="btn">複製結果連結</button>
+        <div class="action-bar triple">
+          <button type="button" id="tax-copy-btn" class="btn btn-primary">一鍵複製年度稅費</button>
+          <button type="button" id="tax-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="tax-share-btn" class="btn">複製連結</button>
         </div>
       </div>
 

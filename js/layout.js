@@ -12,7 +12,7 @@
     contactPhone: "", // 保護個人隱私，留空即自動隱藏電話欄
     serviceHours: "週一至週五 10:00~17:00（1~3 個工作天回覆）",
     ecpayUrl: "https://p.ecpay.com.tw/7C6E0A9",
-    ecpayQrImg: "images/ecpay-qr.png"
+    ecpayQrImg: "/images/ecpay-qr.png"
   };
 
   var THEME_KEY = "risuanji_theme";
@@ -214,8 +214,172 @@
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
       }
+    },
+
+    // 純前端 HTML5 Canvas 繪製高解析度試算結果圖卡（零後端、不傳送任何資料）
+    downloadResultCard: function (opts) {
+      try {
+        var title = opts.title || "日算集試算結果";
+        var subtitle = opts.subtitle || "";
+        var highlightLabel = opts.highlightLabel || "";
+        var highlightValue = opts.highlightValue || "";
+        var rows = Array.isArray(opts.rows) ? opts.rows : [];
+        var note = opts.note || "試算結果僅供參考，實際金額與規則以官方最新公告為準";
+        var filename = opts.filename || "risuanji-result.png";
+
+        var w = 1080;
+        var rowH = 66;
+        var headerH = 196;
+        var hlH = highlightValue ? 148 : 0;
+        var rowsH = rows.length * rowH + 36;
+        var footerH = 112;
+        var h = headerH + hlH + rowsH + footerH;
+
+        var canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        var ctx = canvas.getContext("2d");
+
+        // Outer soft background
+        ctx.fillStyle = "#f1f5f9";
+        ctx.fillRect(0, 0, w, h);
+
+        // Main white card
+        var pad = 36;
+        var cw = w - pad * 2;
+        var ch = h - pad * 2;
+        roundRect(ctx, pad, pad, cw, ch, 26);
+        ctx.fillStyle = "#ffffff";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.stroke();
+
+        // Top gradient header banner inside card
+        ctx.save();
+        roundRectTop(ctx, pad, pad, cw, 148, 26);
+        var grad = ctx.createLinearGradient(pad, pad, pad + cw, pad + 148);
+        grad.addColorStop(0, "#0f766e");
+        grad.addColorStop(1, "#0284c7");
+        ctx.fillStyle = grad;
+        ctx.fill();
+        ctx.restore();
+
+        // Brand & Title in header
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = '700 24px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+        ctx.fillText("日算集｜台灣日常稅務・交通・生活秒算工具箱", pad + 36, pad + 52);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = '800 38px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+        ctx.fillText(title, pad + 36, pad + 106);
+
+        if (subtitle) {
+          ctx.fillStyle = "rgba(255,255,255,0.9)";
+          ctx.font = '600 22px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+          ctx.fillText(subtitle, pad + 36, pad + 136);
+        }
+
+        var y = pad + 174;
+
+        // Highlight box
+        if (highlightValue) {
+          roundRect(ctx, pad + 36, y, cw - 72, 124, 18);
+          ctx.fillStyle = "#f0fdfa";
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#99f6e4";
+          ctx.stroke();
+
+          ctx.fillStyle = "#0f766e";
+          ctx.font = '700 24px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+          ctx.fillText(highlightLabel, pad + 64, y + 44);
+
+          ctx.fillStyle = "#0f172a";
+          var valFontSize = highlightValue.length > 22 ? 30 : 42;
+          ctx.font = '800 ' + valFontSize + 'px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+          ctx.fillText(highlightValue, pad + 64, y + 98);
+          y += 148;
+        }
+
+        // Key-Value Rows
+        rows.forEach(function (r, idx) {
+          var ry = y + idx * rowH;
+          if (idx > 0) {
+            ctx.beginPath();
+            ctx.moveTo(pad + 36, ry);
+            ctx.lineTo(pad + cw - 36, ry);
+            ctx.strokeStyle = "#e2e8f0";
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+          }
+          ctx.fillStyle = "#475569";
+          ctx.font = '600 25px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+          ctx.fillText(String(r.label || ""), pad + 42, ry + 42);
+
+          ctx.fillStyle = "#0f172a";
+          ctx.font = '800 26px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+          var valStr = String(r.value || "");
+          var m = ctx.measureText(valStr);
+          ctx.fillText(valStr, pad + cw - 42 - m.width, ry + 42);
+        });
+
+        // Footer watermark
+        var fy = h - pad - 56;
+        ctx.beginPath();
+        ctx.moveTo(pad + 36, fy - 20);
+        ctx.lineTo(pad + cw - 36, fy - 20);
+        ctx.strokeStyle = "#cbd5e1";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = "#0f766e";
+        ctx.font = '700 22px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+        ctx.fillText("https://risuanji.pages.dev", pad + 36, fy + 16);
+
+        ctx.fillStyle = "#64748b";
+        ctx.font = '500 20px "Noto Sans TC","Microsoft JhengHei",sans-serif';
+        var nm = ctx.measureText(note);
+        ctx.fillText(note, pad + cw - 36 - nm.width, fy + 16);
+
+        var link = document.createElement("a");
+        link.download = filename;
+        link.href = canvas.toDataURL("image/png");
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        window.RisuanjiUI.showToast("已下載結果圖卡 PNG，可直接傳至 LINE 分享！");
+      } catch (e) {
+        window.RisuanjiUI.showToast("圖卡產生失敗，請改用「一鍵複製結果」");
+      }
     }
   };
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+
+  function roundRectTop(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h);
+    ctx.lineTo(x, y + h);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
 
   function fallbackCopy(text, msg) {
     try {
@@ -422,13 +586,19 @@
     });
     if (!matchedTool) return;
 
-    // 紀錄最近使用工具至 localStorage（最多 4 筆）
+    // 紀錄最近使用工具至 localStorage（最多 4 筆，並自動正規化舊版 .html 路徑）
     try {
       var RECENT_KEY = "risuanji_recent_tools";
       var raw = localStorage.getItem(RECENT_KEY);
       var arr = raw ? JSON.parse(raw) : [];
       if (!Array.isArray(arr)) arr = [];
-      arr = arr.filter(function (x) { return x && x.href !== matchedTool.href; });
+      arr = arr
+        .filter(function (x) { return x && x.href; })
+        .map(function (x) {
+          var cleanHref = x.href.indexOf("/") === 0 ? x.href.replace(/\.html$/i, "") : "/" + x.href.replace(/\.html$/i, "");
+          return { href: cleanHref, label: x.label };
+        })
+        .filter(function (x) { return x.href !== matchedTool.href; });
       arr.unshift({ href: matchedTool.href, label: matchedTool.label });
       if (arr.length > 4) arr = arr.slice(0, 4);
       localStorage.setItem(RECENT_KEY, JSON.stringify(arr));
@@ -538,9 +708,12 @@
           '<h2 id="sponsor-modal-title">請站長喝杯咖啡</h2>' +
           '<button type="button" id="sponsor-close-btn" class="icon-btn" aria-label="關閉視窗">✕</button>' +
         "</div>" +
-        '<p style="margin:0 0 10px;color:var(--text-secondary);font-size:0.92rem;">' +
-          "感謝支持日算集~ 本站由諾瓦（Nova Helix）獨立維護，堅持無登入、免安裝、所有計算皆於本地瀏覽器即時完成，並持續追蹤台灣最新稅率、電價與雙鐵票價更新。如果這些工具曾幫您省下寶貴時間，歡迎小額贊助支持網站維持運作與網域費用。" +
+        '<p style="margin:0 0 8px;color:var(--text-secondary);font-size:0.92rem;">' +
+          "感謝支持日算集~ 本站由諾瓦（Nova Helix）獨立維護，堅持無登入、免安裝、所有計算皆於本地瀏覽器即時完成，並持續追蹤台灣最新稅率、電價與雙鐵票價更新。" +
         "</p>" +
+        '<div class="coffee-tip-box">' +
+          "☕ 一杯超商美式 45 元、🧋 一杯手搖珍奶 65 元，任何金額都是諾瓦持續維護網站與更新台灣最新費率的最大動力！" +
+        "</div>" +
         '<div class="qr-placeholder">' +
           '<div class="qr-box">' +
             '<img src="' + SITE_CONFIG.ecpayQrImg + '" alt="綠界 ECPay 贊助收款 QR Code" loading="lazy">' +
@@ -594,11 +767,33 @@
     });
   }
 
+  function renderBackToTop() {
+    if (document.getElementById("back-to-top-btn")) return;
+    var btn = document.createElement("button");
+    btn.id = "back-to-top-btn";
+    btn.type = "button";
+    btn.className = "back-top-btn";
+    btn.setAttribute("aria-label", "回到頁面頂部");
+    btn.textContent = "↑ 回到頂部";
+    document.body.appendChild(btn);
+
+    btn.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    function onScroll() {
+      btn.classList.toggle("visible", window.scrollY > 380);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     renderHeader();
     renderFooter();
     renderSponsorModal();
     renderToolFeedbackStripAndTrack();
+    renderBackToTop();
     bindGlobalEvents();
     applyTheme(initialTheme);
     applyStyle(initialStyle);

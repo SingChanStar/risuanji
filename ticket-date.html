@@ -7,11 +7,16 @@
   <meta name="description" content="選擇預計搭車日，立刻算出台灣高鐵（前 29 天含當天）與台鐵（前 28 天、遇週五多訂週六日）的開放訂票日期與星期幾，支援一鍵加入 Google 日曆免 API 提醒。">
   <link rel="canonical" href="https://risuanji.pages.dev/ticket-date">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0f766e">
   <meta property="og:site_name" content="日算集">
   <meta property="og:type" content="website">
   <meta property="og:title" content="高鐵／台鐵搶票日期秒算機（含 Google 日曆一鍵提醒）｜日算集">
   <meta property="og:description" content="選擇預計搭車日，立刻算出台灣高鐵（前 29 天含當天）與台鐵（前 28 天、遇週五多訂週六日）的開放訂票日期與星期幾，支援一鍵加入 Google 日曆免 API 提醒。">
   <meta property="og:url" content="https://risuanji.pages.dev/ticket-date">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="css/style.css">
   <script type="application/ld+json">
   {
@@ -84,7 +89,10 @@
 
     <section class="tool-grid" aria-label="搶票日期秒算區">
       <div class="card">
-        <h2 class="section-title">選擇預計搭車日期</h2>
+        <h2 class="section-title">
+          <span>選擇預計搭車日期</span>
+          <button type="button" id="ticket-reset-btn" class="reset-btn">重設</button>
+        </h2>
 
         <div class="form-group">
           <label class="form-label" for="ticket-ride-date">
@@ -115,10 +123,23 @@
           <strong>合規提醒：</strong>本工具純屬日期換算與個人日曆提醒輔助，不提供任何自動搶票程式（Bot）或外掛功能，請於開訂時間透過台灣高鐵或台鐵官方網站／App 正常購票。
         </div>
 
-        <div class="action-bar split">
-          <button type="button" id="ticket-copy-btn" class="btn btn-primary">一鍵複製雙鐵開訂日期</button>
-          <button type="button" id="ticket-share-btn" class="btn">複製結果連結</button>
+        <div class="action-bar triple">
+          <button type="button" id="ticket-copy-btn" class="btn btn-primary">一鍵複製開訂日期</button>
+          <button type="button" id="ticket-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="ticket-share-btn" class="btn">複製連結</button>
         </div>
+
+        <details class="mini-helper" style="margin-top:14px;">
+          <summary>2027 台灣國定連假疏運搶票提醒速查</summary>
+          <div class="mini-helper-body">
+            <p style="margin:0 0 8px;font-size:0.8rem;color:var(--text-muted);">以下連假區間通常採「專案疏運統一開賣」，不適用一般 28/29 天逐日規則，建議提早 35–40 天追蹤高鐵／台鐵官方公告：</p>
+            <ul style="margin:0;padding-left:18px;font-size:0.82rem;color:var(--text-secondary);">
+              <li><strong>元旦</strong>（1/1）、<strong>農曆春節</strong>（2 月上旬，通常提前約 1 個月專案開搶）</li>
+              <li><strong>和平紀念日</strong>（2/28）、<strong>兒童節與清明節</strong>（4 月初）</li>
+              <li><strong>端午節</strong>（6 月上旬）、<strong>中秋節</strong>（9 月中旬）、<strong>國慶日</strong>（10/10）</li>
+            </ul>
+          </div>
+        </details>
       </div>
 
       <div class="card">

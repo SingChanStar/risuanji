@@ -848,10 +848,111 @@ th,
   gap: 8px;
 }
 
-@media (max-width: 520px) {
-  .action-bar.split {
+.action-bar.triple {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .action-bar.split,
+  .action-bar.triple {
     grid-template-columns: 1fr;
   }
+}
+
+/* Inline Reset Button in Section Header */
+.reset-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.reset-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+/* Floating Back-to-Top Button */
+.back-top-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 72px;
+  z-index: 900;
+  padding: 9px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-md);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.15s ease;
+}
+
+.back-top-btn.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-top-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+/* Sponsor Modal Warm Coffee Tip */
+.coffee-tip-box {
+  margin: 10px 0 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft-bg);
+  border: 1px solid var(--brand-soft);
+  color: var(--text-primary);
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+/* Changelog List on About Page */
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.changelog-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.changelog-date {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--brand-soft-bg);
+  color: var(--brand-text);
+  margin-bottom: 6px;
+}
+
+.changelog-item ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
 }
 
 .nav-actions {
