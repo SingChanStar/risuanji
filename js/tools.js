@@ -712,6 +712,62 @@
     };
   }
 
+  // --------------------------------------------------------------------------
+  // 7. 台股整張手續費 ＆ 證交稅試算（僅整張 1,000 股，不含當沖與零股）
+  // --------------------------------------------------------------------------
+  function calcStockFee(buyPriceInput, sellPriceInput, lotsInput, discountInput, assetType) {
+    var buyPrice = Math.max(0, Number(buyPriceInput) || 0);
+    var sellPrice = Math.max(0, Number(sellPriceInput) || 0);
+    var lots = Math.max(1, Math.round(Number(lotsInput) || 1));
+    var discount = Math.max(0.01, Math.min(1, Number(discountInput) || 1));
+    var isEtf = assetType === "etf";
+    var shares = lots * 1000;
+
+    var buyVal = Math.round(buyPrice * shares);
+    var sellVal = Math.round(sellPrice * shares);
+    var feeRate = 0.001425 * discount;
+    var taxRate = isEtf ? 0.001 : 0.003;
+
+    var buyFee = buyVal > 0 ? Math.max(20, Math.floor(buyVal * feeRate)) : 0;
+    var sellFee = sellVal > 0 ? Math.max(20, Math.floor(sellVal * feeRate)) : 0;
+    var sellTax = sellVal > 0 ? Math.floor(sellVal * taxRate) : 0;
+
+    var buyTotal = buyVal + buyFee;
+    var sellNet = sellVal - sellFee - sellTax;
+    var totalFees = buyFee + sellFee + sellTax;
+    var profit = sellNet - buyTotal;
+    var roiPct = buyTotal > 0 ? (profit / buyTotal) * 100 : 0;
+
+    // 損益兩平賣價（考慮手續費比例與最低 20 元低消）
+    var breakEvenPrice = 0;
+    if (buyTotal > 0 && shares > 0) {
+      var beByRate = buyTotal / (shares * (1 - feeRate - taxRate));
+      var beByMinFee = (buyTotal + 20) / (shares * (1 - taxRate));
+      breakEvenPrice = Math.max(beByRate, beByMinFee);
+    }
+
+    return {
+      assetType: isEtf ? "etf" : "stock",
+      buyPrice: buyPrice,
+      sellPrice: sellPrice,
+      lots: lots,
+      shares: shares,
+      discount: discount,
+      taxRate: taxRate,
+      buyVal: buyVal,
+      sellVal: sellVal,
+      buyFee: buyFee,
+      sellFee: sellFee,
+      sellTax: sellTax,
+      totalFees: totalFees,
+      buyTotal: buyTotal,
+      sellNet: sellNet,
+      profit: profit,
+      roiPct: roiPct,
+      breakEvenPrice: breakEvenPrice
+    };
+  }
+
   // Export pure calculators for testing & external inspection
   var CalcAPI = {
     calcInvoice: calcInvoice,
@@ -723,6 +779,7 @@
     calcTicketDates: calcTicketDates,
     calcThsrFares: calcThsrFares,
     calcTraFares: calcTraFares,
+    calcStockFee: calcStockFee,
     THSR_STATIONS: THSR_STATIONS,
     TRA_STATIONS: TRA_STATIONS,
     CAR_TAX_BRACKETS: CAR_TAX_BRACKETS,
@@ -1000,6 +1057,143 @@
       });
     }
 
+    // 二聯式／三聯式說明切換
+    var kindBtns = document.querySelectorAll("[data-inv-kind]");
+    var kindNote = document.getElementById("inv-kind-note");
+    kindBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var k = btn.getAttribute("data-inv-kind");
+        kindBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        if (kindNote) kindNote.style.display = k === "dup" ? "block" : "none";
+      });
+    });
+
+    // 多列品項明細自動加總
+    var linesWrap = document.getElementById("inv-lines-wrap");
+    var linesSumEl = document.getElementById("inv-lines-sum");
+    var addLineBtn = document.getElementById("inv-line-add");
+    var applyLineBtn = document.getElementById("inv-line-apply");
+    var lineItems = [
+      { name: "設計服務費", qty: 1, price: 6000 },
+      { name: "網站維護費", qty: 2, price: 2000 }
+    ];
+
+    function calcLinesSum() {
+      return lineItems.reduce(function (acc, it) {
+        return acc + Math.max(0, Number(it.qty) || 0) * Math.max(0, Number(it.price) || 0);
+      }, 0);
+    }
+
+    function renderLineItems() {
+      if (!linesWrap || !linesSumEl) return;
+      linesWrap.innerHTML = lineItems
+        .map(function (it, idx) {
+          return (
+            '<div class="line-item-row">' +
+              '<input class="input" style="padding:6px 8px;font-size:0.82rem;" data-li-field="name" data-li-idx="' + idx + '" value="' + escapeHtml(it.name) + '" placeholder="品名">' +
+              '<input class="input num" type="number" min="0" step="1" style="padding:6px 8px;font-size:0.82rem;" data-li-field="qty" data-li-idx="' + idx + '" value="' + it.qty + '" placeholder="數量">' +
+              '<input class="input num" type="number" min="0" step="1" style="padding:6px 8px;font-size:0.82rem;" data-li-field="price" data-li-idx="' + idx + '" value="' + it.price + '" placeholder="單價">' +
+              '<button type="button" class="btn btn-sm" data-li-del="' + idx + '" aria-label="刪除品項">×</button>' +
+            "</div>"
+          );
+        })
+        .join("");
+      linesSumEl.textContent = "品項小計：NT$ " + fmtNum(calcLinesSum());
+    }
+
+    if (linesWrap && addLineBtn && applyLineBtn) {
+      linesWrap.addEventListener("input", function (e) {
+        var f = e.target.getAttribute("data-li-field");
+        var idx = Number(e.target.getAttribute("data-li-idx"));
+        if (f && !isNaN(idx) && lineItems[idx]) {
+          lineItems[idx][f] = f === "name" ? e.target.value : Number(e.target.value) || 0;
+          linesSumEl.textContent = "品項小計：NT$ " + fmtNum(calcLinesSum());
+        }
+      });
+      linesWrap.addEventListener("click", function (e) {
+        var del = e.target.getAttribute("data-li-del");
+        if (del !== null && lineItems.length > 1) {
+          lineItems.splice(Number(del), 1);
+          renderLineItems();
+        }
+      });
+      addLineBtn.addEventListener("click", function () {
+        if (lineItems.length >= 6) {
+          if (window.RisuanjiUI) window.RisuanjiUI.showToast("最多可新增 6 列品項");
+          return;
+        }
+        lineItems.push({ name: "品項 " + (lineItems.length + 1), qty: 1, price: 1000 });
+        renderLineItems();
+      });
+      applyLineBtn.addEventListener("click", function () {
+        var totalLines = Math.round(calcLinesSum());
+        amountEl.value = String(totalLines);
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已將品項小計 NT$ " + fmtNum(totalLines) + " 帶入上方金額");
+      });
+      renderLineItems();
+    }
+
+    // 本機發票最近 5 筆試算紀錄
+    var invHistList = document.getElementById("inv-history-list");
+    var invHistSave = document.getElementById("inv-history-save");
+    var invHistClear = document.getElementById("inv-history-clear");
+
+    function renderInvHistory() {
+      if (!invHistList || !window.RisuanjiUI) return;
+      var items = window.RisuanjiUI.loadHistory("invoice");
+      if (!items.length) {
+        invHistList.innerHTML = '<div style="font-size:0.8rem;color:var(--text-muted);">尚無本機紀錄，點擊下方「記下目前試算」即可保存。</div>';
+        return;
+      }
+      invHistList.innerHTML = items
+        .map(function (it, idx) {
+          return (
+            '<div class="history-item">' +
+              '<div><strong>' + escapeHtml(it.summary) + '</strong><div class="history-item-meta num">' + escapeHtml(it.sub) + " · " + escapeHtml(it.time || "") + "</div></div>" +
+              '<button type="button" class="btn btn-sm" data-inv-hist-idx="' + idx + '">還原</button>' +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    if (invHistSave && invHistClear && invHistList) {
+      invHistSave.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        window.RisuanjiUI.saveHistory("invoice", {
+          key: mode + "_" + amountEl.value,
+          amt: amountEl.value,
+          mode: mode,
+          summary: "含稅 NT$ " + fmtNum(lastRes.total) + "（未稅 " + fmtNum(lastRes.untaxed) + "）",
+          sub: lastRes.chineseTotal
+        });
+        renderInvHistory();
+        window.RisuanjiUI.showToast("已記下此筆發票試算至本機瀏覽器");
+      });
+      invHistClear.addEventListener("click", function () {
+        if (window.RisuanjiUI) {
+          window.RisuanjiUI.clearHistory("invoice");
+          renderInvHistory();
+          window.RisuanjiUI.showToast("已清空發票試算紀錄");
+        }
+      });
+      invHistList.addEventListener("click", function (e) {
+        var idxAttr = e.target.getAttribute("data-inv-hist-idx");
+        if (idxAttr === null || !window.RisuanjiUI) return;
+        var items = window.RisuanjiUI.loadHistory("invoice");
+        var picked = items[Number(idxAttr)];
+        if (picked) {
+          mode = picked.mode || "untaxed";
+          modeBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-inv-mode") === mode); });
+          amountEl.value = picked.amt;
+          update();
+          window.RisuanjiUI.showToast("已還原該筆試算數值");
+        }
+      });
+      renderInvHistory();
+    }
+
     renderSavedTaxIds();
 
     copyBtn.addEventListener("click", function () {
@@ -1150,6 +1344,59 @@
       }
 
       updateCrossSeasonSplit();
+      updateAbAnnualCompare();
+    }
+
+    // 分租套房多房公電分攤
+    var sharedBillEl = document.getElementById("elec-shared-bill");
+    var roomEls = [1, 2, 3, 4].map(function (n) { return document.getElementById("elec-room-" + n); });
+    var sharedResEl = document.getElementById("elec-shared-result");
+
+    function updateSharedRooms() {
+      if (!sharedBillEl || !sharedResEl) return;
+      var bill = Math.max(0, Number(sharedBillEl.value) || 0);
+      var kwhs = roomEls.map(function (el) { return el ? Math.max(0, Number(el.value) || 0) : 0; });
+      var sumKwh = kwhs.reduce(function (a, b) { return a + b; }, 0);
+      if (sumKwh <= 0) {
+        sharedResEl.textContent = "請至少輸入一間房間的分表度數（大於 0 度）";
+        return;
+      }
+      var perKwh = bill / sumKwh;
+      var names = ["A 房", "B 房", "C 房", "D 房"];
+      var lines = ['<div style="font-weight:700;margin-bottom:4px;">實攤均價（含公電）：' + fmtDec(perKwh, 2) + " 元／度（總分表 " + fmtNum(sumKwh) + " 度）</div>"];
+      kwhs.forEach(function (k, idx) {
+        if (k > 0) {
+          lines.push("・" + names[idx] + "（" + fmtNum(k) + " 度）：<strong>NT$ " + fmtNum(Math.round(k * perKwh)) + "</strong>");
+        }
+      });
+      sharedResEl.innerHTML = lines.join("<br>");
+    }
+
+    // A 房 vs B 房 全年電費雙方案比較（4 個月夏月 + 8 個月非夏月）
+    var abRateAEl = document.getElementById("elec-ab-rate-a");
+    var abRateBEl = document.getElementById("elec-ab-rate-b");
+    var abResEl = document.getElementById("elec-ab-result");
+
+    function updateAbAnnualCompare() {
+      if (!abRateAEl || !abRateBEl || !abResEl) return;
+      var kwhPerPeriod = Math.max(0, Number(kwhEl.value) || 0);
+      var monthlyKwh = months === 2 ? kwhPerPeriod / 2 : kwhPerPeriod;
+      var rA = Math.max(0, Number(abRateAEl.value) || 0);
+      var rB = Math.max(0, Number(abRateBEl.value) || 0);
+
+      var tpSummerMonth = calcElectricity(monthlyKwh, 1, "summer", 0).taipowerTotal;
+      var tpNonMonth = calcElectricity(monthlyKwh, 1, "nonSummer", 0).taipowerTotal;
+      var tpAnnual = Math.round(tpSummerMonth * 4 + tpNonMonth * 8);
+
+      var costA = rA === 0 ? tpAnnual : Math.round(monthlyKwh * 12 * rA);
+      var costB = rB === 0 ? tpAnnual : Math.round(monthlyKwh * 12 * rB);
+      var labelA = rA === 0 ? "方案 A（台電獨立表）" : "方案 A（" + rA + "元/度）";
+      var labelB = rB === 0 ? "方案 B（台電獨立表）" : "方案 B（" + rB + "元/度）";
+      var gap = Math.abs(costB - costA);
+      var cheaper = costA <= costB ? labelA : labelB;
+      abResEl.textContent =
+        labelA + " 年約 NT$ " + fmtNum(costA) + " vs. " + labelB + " 年約 NT$ " + fmtNum(costB) +
+        " → " + cheaper + " 每年省 NT$ " + fmtNum(gap);
     }
 
     function updateCrossSeasonSplit() {
@@ -1266,6 +1513,88 @@
     if (splitSummerEl && splitNonEl) {
       splitSummerEl.addEventListener("input", updateCrossSeasonSplit);
       splitNonEl.addEventListener("input", updateCrossSeasonSplit);
+    }
+
+    if (sharedBillEl) {
+      sharedBillEl.addEventListener("input", updateSharedRooms);
+      roomEls.forEach(function (el) {
+        if (el) el.addEventListener("input", updateSharedRooms);
+      });
+      updateSharedRooms();
+    }
+
+    if (abRateAEl && abRateBEl) {
+      abRateAEl.addEventListener("input", updateAbAnnualCompare);
+      abRateBEl.addEventListener("input", updateAbAnnualCompare);
+    }
+
+    // 電費本機最近 5 筆試算紀錄
+    var elecHistList = document.getElementById("elec-history-list");
+    var elecHistSave = document.getElementById("elec-history-save");
+    var elecHistClear = document.getElementById("elec-history-clear");
+
+    function renderElecHistory() {
+      if (!elecHistList || !window.RisuanjiUI) return;
+      var items = window.RisuanjiUI.loadHistory("electricity");
+      if (!items.length) {
+        elecHistList.innerHTML = '<div style="font-size:0.8rem;color:var(--text-muted);">尚無本機紀錄，點擊下方「記下目前試算」即可保存。</div>';
+        return;
+      }
+      elecHistList.innerHTML = items
+        .map(function (it, idx) {
+          return (
+            '<div class="history-item">' +
+              '<div><strong>' + escapeHtml(it.summary) + '</strong><div class="history-item-meta num">' + escapeHtml(it.sub) + " · " + escapeHtml(it.time || "") + "</div></div>" +
+              '<button type="button" class="btn btn-sm" data-elec-hist-idx="' + idx + '">還原</button>' +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    if (elecHistSave && elecHistClear && elecHistList) {
+      elecHistSave.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        window.RisuanjiUI.saveHistory("electricity", {
+          key: lastRes.kwh + "_" + lastRes.months + "_" + lastRes.season + "_" + lastRes.landlordRate,
+          kwh: lastRes.kwh,
+          months: lastRes.months,
+          season: lastRes.season,
+          lr: lastRes.landlordRate,
+          summary: fmtNum(lastRes.kwh) + " 度｜台電 NT$ " + fmtNum(lastRes.taipowerRounded),
+          sub: (lastRes.months === 2 ? "雙月" : "單月") + "・" + (lastRes.season === "summer" ? "夏月" : "非夏月") + "・房東 NT$ " + fmtNum(lastRes.landlordRounded)
+        });
+        renderElecHistory();
+        window.RisuanjiUI.showToast("已記下此筆電費試算至本機瀏覽器");
+      });
+      elecHistClear.addEventListener("click", function () {
+        if (window.RisuanjiUI) {
+          window.RisuanjiUI.clearHistory("electricity");
+          renderElecHistory();
+          window.RisuanjiUI.showToast("已清空電費試算紀錄");
+        }
+      });
+      elecHistList.addEventListener("click", function (e) {
+        var idxAttr = e.target.getAttribute("data-elec-hist-idx");
+        if (idxAttr === null || !window.RisuanjiUI) return;
+        var items = window.RisuanjiUI.loadHistory("electricity");
+        var picked = items[Number(idxAttr)];
+        if (picked) {
+          months = picked.months === 1 ? 1 : 2;
+          season = picked.season === "nonSummer" ? "nonSummer" : "summer";
+          document.querySelectorAll("[data-elec-months]").forEach(function (b) {
+            b.classList.toggle("active", Number(b.getAttribute("data-elec-months")) === months);
+          });
+          document.querySelectorAll("[data-elec-season]").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-elec-season") === season);
+          });
+          kwhEl.value = String(picked.kwh);
+          landlordEl.value = String(picked.lr);
+          update();
+          window.RisuanjiUI.showToast("已還原該筆電費試算");
+        }
+      });
+      renderElecHistory();
     }
 
     if (resetBtn) {
@@ -1692,6 +2021,11 @@
           " 天）凌晨 00:00 開放搶票！</div>"
         : '<div class="ticket-rule-note">規則：乘車日前 28 天（四週前）凌晨 00:00 開放訂票。</div>';
 
+      var thsrOpenDateObj = parseYMD(thsrPrimaryDate);
+      var thsrPrevAlarm = thsrOpenDateObj ? formatYMD(addDays(thsrOpenDateObj, -1)) + " 23:55" : "";
+      var traOpenDateObj = parseYMD(res.tra.openDate);
+      var traPrevAlarm = traOpenDateObj ? formatYMD(addDays(traOpenDateObj, -1)) + " 23:55" : "";
+
       return (
         '<div class="ticket-pass-grid">' +
           '<div class="ticket-pass thsr">' +
@@ -1699,11 +2033,12 @@
             '<div class="ticket-pass-body">' +
               '<div class="ticket-open-date num">' + thsrPrimaryDate + "（週" + thsrPrimaryWeekday + "）00:00</div>" +
               '<div class="ticket-countdown num">' + countdownText(res.thsr.daysUntilEarliest) + "</div>" +
+              '<div class="ticket-rule-note num"><strong>搶票鬧鐘建議：</strong>前一天 <strong>' + thsrPrevAlarm + "</strong> 先備妥 App 準備開搶</div>" +
               thsrBonusHtml +
             "</div>" +
             '<div class="ticket-pass-foot">' +
-              '<span style="font-size:0.78rem;color:var(--text-muted);">純 URL 參數加入，免登入授權</span>' +
-              '<a class="btn btn-primary btn-sm" href="' + res.thsr.gcalUrl + '" target="_blank" rel="noopener noreferrer">一鍵加入 Google 日曆</a>' +
+              '<button type="button" class="btn btn-sm" data-ics-title="' + escapeHtml(tripTag + "高鐵搶票提醒（搭車 " + res.rideLabel + "）") + '" data-ics-date="' + thsrPrimaryDate + '">下載 .ics（iPhone／行事曆）</button>' +
+              '<a class="btn btn-primary btn-sm" href="' + res.thsr.gcalUrl + '" target="_blank" rel="noopener noreferrer">加入 Google 日曆</a>' +
             "</div>" +
           "</div>" +
           '<div class="ticket-pass tra">' +
@@ -1711,11 +2046,12 @@
             '<div class="ticket-pass-body">' +
               '<div class="ticket-open-date num">' + res.tra.openDate + "（週" + res.tra.openWeekday + "）00:00</div>" +
               '<div class="ticket-countdown num">' + countdownText(res.tra.daysUntilOpen) + "</div>" +
+              '<div class="ticket-rule-note num"><strong>搶票鬧鐘建議：</strong>前一天 <strong>' + traPrevAlarm + "</strong> 先備妥 App 準備開搶</div>" +
               traNoteHtml +
             "</div>" +
             '<div class="ticket-pass-foot">' +
-              '<span style="font-size:0.78rem;color:var(--text-muted);">純 URL 參數加入，免登入授權</span>' +
-              '<a class="btn btn-primary btn-sm" href="' + res.tra.gcalUrl + '" target="_blank" rel="noopener noreferrer">一鍵加入 Google 日曆</a>' +
+              '<button type="button" class="btn btn-sm" data-ics-title="' + escapeHtml(tripTag + "台鐵搶票提醒（搭車 " + res.rideLabel + "）") + '" data-ics-date="' + res.tra.openDate + '">下載 .ics（iPhone／行事曆）</button>' +
+              '<a class="btn btn-primary btn-sm" href="' + res.tra.gcalUrl + '" target="_blank" rel="noopener noreferrer">加入 Google 日曆</a>' +
             "</div>" +
           "</div>" +
         "</div>"
@@ -1761,6 +2097,45 @@
         update();
       });
     }
+
+    // 產生並下載 .ics 行事曆檔（適用 iPhone / Apple Calendar / Outlook）
+    previewEl.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-ics-date]") : null;
+      if (!btn) return;
+      var icsTitle = btn.getAttribute("data-ics-title") || "雙鐵搶票提醒";
+      var icsDate = btn.getAttribute("data-ics-date");
+      var dObj = parseYMD(icsDate);
+      if (!dObj) return;
+      var ymd = formatYMDCompact(dObj);
+      var ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Risuanji//Taiwan Rail Ticket Reminder//ZH",
+        "BEGIN:VEVENT",
+        "UID:risuanji-" + ymd + "-" + Date.now() + "@risuanji.pages.dev",
+        "DTSTAMP:" + ymd + "T000000Z",
+        "DTSTART;TZID=Asia/Taipei:" + ymd + "T000000",
+        "DTEND;TZID=Asia/Taipei:" + ymd + "T003000",
+        "SUMMARY:" + icsTitle,
+        "DESCRIPTION:由日算集（https://risuanji.pages.dev/ticket-date）產生之開訂日提醒，建議於前一天 23:55 先開啟官方購票 App 準備。",
+        "BEGIN:VALARM",
+        "TRIGGER:-PT15M",
+        "ACTION:DISPLAY",
+        "DESCRIPTION:還有 15 分鐘開搶車票！",
+        "END:VALARM",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+      var blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "risuanji-ticket-" + ymd + ".ics";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      if (window.RisuanjiUI) window.RisuanjiUI.showToast("已下載 .ics 行事曆檔（含前 15 分鐘鬧鐘提醒）");
+    });
 
     copyBtn.addEventListener("click", function () {
       if (!lastRes) return;
@@ -2081,29 +2456,319 @@
     update();
   }
 
+  function initStockFeePage() {
+    var buyEl = document.getElementById("stk-buy");
+    if (!buyEl) return;
+
+    var sellEl = document.getElementById("stk-sell");
+    var lotsEl = document.getElementById("stk-lots");
+    var discEl = document.getElementById("stk-discount");
+    var typeBtns = document.querySelectorAll("[data-stk-type]");
+    var copyBtn = document.getElementById("stk-copy-btn");
+    var cardBtn = document.getElementById("stk-card-btn");
+    var shareBtn = document.getElementById("stk-share-btn");
+    var resetBtn = document.getElementById("stk-reset-btn");
+
+    var outBuyCost = document.getElementById("stk-out-buycost");
+    var outBuyFee = document.getElementById("stk-out-buyfee");
+    var outSellNet = document.getElementById("stk-out-sellnet");
+    var outSellCost = document.getElementById("stk-out-sellcost");
+    var outProfit = document.getElementById("stk-out-profit");
+    var outRoi = document.getElementById("stk-out-roi");
+    var outBreakEven = document.getElementById("stk-out-breakeven");
+    var outTotalFee = document.getElementById("stk-out-totalfee");
+    var feeBarsEl = document.getElementById("stk-fee-bars");
+    var tbodyEl = document.getElementById("stk-detail-tbody");
+
+    var assetType = "stock";
+    var lastRes = null;
+
+    var q = getUrlParams();
+    if (q) {
+      if (q.get("t") === "etf" || q.get("t") === "stock") {
+        assetType = q.get("t");
+        typeBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-stk-type") === assetType); });
+      }
+      if (q.get("b") && !isNaN(Number(q.get("b")))) buyEl.value = q.get("b");
+      if (q.get("s") && !isNaN(Number(q.get("s")))) sellEl.value = q.get("s");
+      if (q.get("l") && !isNaN(Number(q.get("l")))) lotsEl.value = q.get("l");
+      if (q.get("d") && !isNaN(Number(q.get("d")))) discEl.value = q.get("d");
+    }
+
+    function update() {
+      var res = calcStockFee(buyEl.value, sellEl.value, lotsEl.value, discEl.value, assetType);
+      lastRes = res;
+
+      outBuyCost.textContent = "NT$ " + fmtNum(res.buyTotal);
+      outBuyFee.textContent = "含買進手續費 NT$ " + fmtNum(res.buyFee);
+      outSellNet.textContent = "NT$ " + fmtNum(res.sellNet);
+      outSellCost.textContent = "扣賣出費＋稅 NT$ " + fmtNum(res.sellFee + res.sellTax);
+
+      var pSign = res.profit > 0 ? "+" : "";
+      outProfit.textContent = pSign + "NT$ " + fmtNum(res.profit);
+      outProfit.style.color = res.profit > 0 ? "var(--danger)" : res.profit < 0 ? "var(--success)" : "var(--text-primary)";
+      outRoi.textContent = "報酬率 " + pSign + fmtDec(res.roiPct, 2) + "%（台灣紅漲綠跌慣例）";
+
+      outBreakEven.textContent = fmtDec(res.breakEvenPrice, 2) + " 元／股";
+      outTotalFee.textContent = "本次來回總交易稅費合計：NT$ " + fmtNum(res.totalFees);
+
+      var maxPart = Math.max(res.buyFee, res.sellFee, res.sellTax, 1);
+      var bars = [
+        { name: "買進手續費", sub: "0.1425% × 折數", val: res.buyFee, cls: "wf-tier-2" },
+        { name: "賣出手續費", sub: "0.1425% × 折數", val: res.sellFee, cls: "wf-tier-3" },
+        { name: "賣出證交稅", sub: res.assetType === "etf" ? "ETF 0.1%" : "一般股票 0.3%", val: res.sellTax, cls: "wf-tier-5" }
+      ];
+      feeBarsEl.innerHTML = bars
+        .map(function (b) {
+          var pct = b.val > 0 ? Math.max(6, Math.round((b.val / maxPart) * 100)) : 0;
+          return (
+            '<div class="wf-row">' +
+              '<div class="wf-label">' + b.name + "<small>" + b.sub + "</small></div>" +
+              '<div class="wf-track"><div class="wf-bar ' + b.cls + '" style="width:' + pct + '%"></div></div>' +
+              '<div class="wf-cost num">$' + fmtNum(b.val) + "</div>" +
+            "</div>"
+          );
+        })
+        .join("");
+
+      tbodyEl.innerHTML =
+        '<tr><td>買進成交金額</td><td class="text-right num">' + fmtDec(res.buyPrice, 2) + " × " + fmtNum(res.shares) + ' 股</td><td class="text-right num">NT$ ' + fmtNum(res.buyVal) + "</td></tr>" +
+        '<tr><td>買進券商手續費</td><td class="text-right num">最低 20 元・無條件捨去</td><td class="text-right num">NT$ ' + fmtNum(res.buyFee) + "</td></tr>" +
+        '<tr><td>賣出成交金額</td><td class="text-right num">' + fmtDec(res.sellPrice, 2) + " × " + fmtNum(res.shares) + ' 股</td><td class="text-right num">NT$ ' + fmtNum(res.sellVal) + "</td></tr>" +
+        '<tr><td>賣出券商手續費</td><td class="text-right num">最低 20 元・無條件捨去</td><td class="text-right num">NT$ ' + fmtNum(res.sellFee) + "</td></tr>" +
+        '<tr><td>賣出證券交易稅</td><td class="text-right num">' + (res.assetType === "etf" ? "ETF 0.1%" : "個股 0.3%") + '</td><td class="text-right num">NT$ ' + fmtNum(res.sellTax) + "</td></tr>" +
+        '<tr><td><strong>預估淨損益</strong></td><td class="text-right num">實拿 － 總成本</td><td class="text-right num"><strong>' + pSign + "NT$ " + fmtNum(res.profit) + "</strong></td></tr>";
+    }
+
+    typeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        assetType = btn.getAttribute("data-stk-type");
+        typeBtns.forEach(function (b) { b.classList.toggle("active", b === btn); });
+        update();
+      });
+    });
+
+    document.querySelectorAll("[data-stk-preset]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var parts = chip.getAttribute("data-stk-preset").split(",");
+        buyEl.value = parts[0];
+        sellEl.value = parts[1];
+        update();
+      });
+    });
+
+    [buyEl, sellEl, lotsEl, discEl].forEach(function (el) {
+      el.addEventListener("input", update);
+      el.addEventListener("change", update);
+    });
+
+    copyBtn.addEventListener("click", function () {
+      if (!lastRes) return;
+      var pSign = lastRes.profit > 0 ? "+" : "";
+      var text =
+        "【台股整張手續費＆證交稅試算】\n" +
+        "標的：" + (lastRes.assetType === "etf" ? "股票型 ETF（稅 0.1%）" : "一般上市櫃股票（稅 0.3%）") + "・" + lastRes.lots + " 張（" + fmtNum(lastRes.shares) + " 股）\n" +
+        "買進價：" + lastRes.buyPrice + " 元（總成本 NT$ " + fmtNum(lastRes.buyTotal) + "，含手續費 " + fmtNum(lastRes.buyFee) + "）\n" +
+        "賣出價：" + lastRes.sellPrice + " 元（實拿 NT$ " + fmtNum(lastRes.sellNet) + "，扣手續費 " + fmtNum(lastRes.sellFee) + "＋證交稅 " + fmtNum(lastRes.sellTax) + "）\n" +
+        "預估淨損益：" + pSign + "NT$ " + fmtNum(lastRes.profit) + "（報酬率 " + pSign + fmtDec(lastRes.roiPct, 2) + "%）\n" +
+        "損益兩平賣價參考：" + fmtDec(lastRes.breakEvenPrice, 2) + " 元／股";
+      copyWithToast(text, "已複製台股稅費與損益明細");
+    });
+
+    if (cardBtn) {
+      cardBtn.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var pSign = lastRes.profit > 0 ? "+" : "";
+        window.RisuanjiUI.downloadResultCard({
+          title: "台股整張手續費 ＆ 證交稅試算",
+          subtitle: (lastRes.assetType === "etf" ? "股票型 ETF（0.1%）" : "一般股票（0.3%）") + "｜" + lastRes.lots + " 張｜買 " + lastRes.buyPrice + " → 賣 " + lastRes.sellPrice,
+          highlightLabel: "預估淨損益（含稅費）",
+          highlightValue: pSign + "NT$ " + fmtNum(lastRes.profit) + "（" + pSign + fmtDec(lastRes.roiPct, 2) + "%）",
+          rows: [
+            { label: "買進總成本（含手續費）", value: "NT$ " + fmtNum(lastRes.buyTotal) },
+            { label: "賣出實拿金額（扣費稅）", value: "NT$ " + fmtNum(lastRes.sellNet) },
+            { label: "來回手續費＋證交稅合計", value: "NT$ " + fmtNum(lastRes.totalFees) },
+            { label: "不虧錢最低賣價（損益兩平）", value: fmtDec(lastRes.breakEvenPrice, 2) + " 元／股" }
+          ],
+          filename: "risuanji-stock-fee.png"
+        });
+      });
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        var url = buildShareUrl({
+          t: assetType,
+          b: buyEl.value,
+          s: sellEl.value,
+          l: lotsEl.value,
+          d: discEl.value
+        });
+        copyWithToast(url, "已複製台股稅費試算連結");
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        assetType = "stock";
+        typeBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-stk-type") === "stock"); });
+        buyEl.value = "100";
+        sellEl.value = "105";
+        lotsEl.value = "1";
+        discEl.value = "0.6";
+        update();
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已重設台股試算條件");
+      });
+    }
+
+    var stkHistList = document.getElementById("stk-history-list");
+    var stkHistSave = document.getElementById("stk-history-save");
+    var stkHistClear = document.getElementById("stk-history-clear");
+
+    function renderStkHistory() {
+      if (!stkHistList || !window.RisuanjiUI) return;
+      var items = window.RisuanjiUI.loadHistory("stock");
+      if (!items.length) {
+        stkHistList.innerHTML = '<div style="font-size:0.8rem;color:var(--text-muted);">尚無本機紀錄，點擊下方「記下目前試算」即可保存。</div>';
+        return;
+      }
+      stkHistList.innerHTML = items
+        .map(function (it, idx) {
+          return (
+            '<div class="history-item">' +
+              '<div><strong>' + escapeHtml(it.summary) + '</strong><div class="history-item-meta num">' + escapeHtml(it.sub) + " · " + escapeHtml(it.time || "") + "</div></div>" +
+              '<button type="button" class="btn btn-sm" data-stk-hist-idx="' + idx + '">還原</button>' +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    if (stkHistSave && stkHistClear && stkHistList) {
+      stkHistSave.addEventListener("click", function () {
+        if (!lastRes || !window.RisuanjiUI) return;
+        var pSign = lastRes.profit > 0 ? "+" : "";
+        window.RisuanjiUI.saveHistory("stock", {
+          key: assetType + "_" + buyEl.value + "_" + sellEl.value + "_" + lotsEl.value + "_" + discEl.value,
+          t: assetType,
+          b: buyEl.value,
+          s: sellEl.value,
+          l: lotsEl.value,
+          d: discEl.value,
+          summary: (assetType === "etf" ? "ETF" : "個股") + " " + lastRes.lots + " 張（" + lastRes.buyPrice + "→" + lastRes.sellPrice + "）",
+          sub: "淨損益 " + pSign + "NT$ " + fmtNum(lastRes.profit) + "・總稅費 $" + fmtNum(lastRes.totalFees)
+        });
+        renderStkHistory();
+        window.RisuanjiUI.showToast("已記下此筆台股試算至本機瀏覽器");
+      });
+      stkHistClear.addEventListener("click", function () {
+        if (window.RisuanjiUI) {
+          window.RisuanjiUI.clearHistory("stock");
+          renderStkHistory();
+          window.RisuanjiUI.showToast("已清空台股試算紀錄");
+        }
+      });
+      stkHistList.addEventListener("click", function (e) {
+        var idxAttr = e.target.getAttribute("data-stk-hist-idx");
+        if (idxAttr === null || !window.RisuanjiUI) return;
+        var items = window.RisuanjiUI.loadHistory("stock");
+        var picked = items[Number(idxAttr)];
+        if (picked) {
+          assetType = picked.t === "etf" ? "etf" : "stock";
+          typeBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-stk-type") === assetType); });
+          buyEl.value = picked.b;
+          sellEl.value = picked.s;
+          lotsEl.value = picked.l;
+          discEl.value = picked.d;
+          update();
+          window.RisuanjiUI.showToast("已還原該筆台股試算");
+        }
+      });
+      renderStkHistory();
+    }
+
+    update();
+  }
+
   function initHomeSearch() {
     var inputEl = document.getElementById("home-tool-search");
     var gridEl = document.getElementById("home-tools-grid");
     if (!inputEl || !gridEl) return;
 
-    var cards = Array.prototype.slice.call(gridEl.querySelectorAll(".tool-card"));
+    var PIN_KEY = "risuanji_pinned_tools";
+    var cards = Array.prototype.slice.call(gridEl.querySelectorAll(".tool-card-wrap"));
     var clearBtn = document.getElementById("home-search-clear");
     var countEl = document.getElementById("home-search-count");
     var emptyEl = document.getElementById("home-search-empty");
     var termEl = document.getElementById("home-search-term");
     var resetBtn = document.getElementById("home-search-reset");
 
+    function loadPins() {
+      try {
+        var raw = localStorage.getItem(PIN_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function applyPinOrder() {
+      var pins = loadPins();
+      var ordered = cards.slice().sort(function (a, b) {
+        var idA = a.getAttribute("data-tool-id");
+        var idB = b.getAttribute("data-tool-id");
+        var iA = pins.indexOf(idA);
+        var iB = pins.indexOf(idB);
+        if (iA !== -1 && iB !== -1) return iA - iB;
+        if (iA !== -1) return -1;
+        if (iB !== -1) return 1;
+        return cards.indexOf(a) - cards.indexOf(b);
+      });
+      ordered.forEach(function (wrap) {
+        gridEl.appendChild(wrap);
+        var id = wrap.getAttribute("data-tool-id");
+        var isPinned = pins.indexOf(id) !== -1;
+        var cardEl = wrap.querySelector(".tool-card");
+        var pinBtn = wrap.querySelector(".pin-btn");
+        if (cardEl) cardEl.classList.toggle("pinned", isPinned);
+        if (pinBtn) {
+          pinBtn.classList.toggle("active", isPinned);
+          pinBtn.textContent = isPinned ? "已釘選" : "釘選";
+        }
+      });
+    }
+
+    gridEl.addEventListener("click", function (e) {
+      var pinBtn = e.target.closest ? e.target.closest("[data-pin-id]") : null;
+      if (!pinBtn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      var id = pinBtn.getAttribute("data-pin-id");
+      var pins = loadPins();
+      var idx = pins.indexOf(id);
+      if (idx === -1) {
+        pins.unshift(id);
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已將此工具釘選至首頁最前方");
+      } else {
+        pins.splice(idx, 1);
+        if (window.RisuanjiUI) window.RisuanjiUI.showToast("已取消釘選");
+      }
+      try { localStorage.setItem(PIN_KEY, JSON.stringify(pins)); } catch (err) {}
+      applyPinOrder();
+    });
+
     function filter() {
       var q = (inputEl.value || "").trim().toLowerCase();
       var tokens = q ? q.split(/\s+/) : [];
       var shown = 0;
 
-      cards.forEach(function (card) {
-        var hay = (card.textContent + " " + (card.getAttribute("data-keywords") || "")).toLowerCase();
+      cards.forEach(function (wrap) {
+        var hay = (wrap.textContent + " " + (wrap.getAttribute("data-keywords") || "")).toLowerCase();
         var match = tokens.every(function (tk) {
           return hay.indexOf(tk) !== -1;
         });
-        card.style.display = match ? "" : "none";
+        wrap.style.display = match ? "" : "none";
         if (match) shown++;
       });
 
@@ -2118,6 +2783,12 @@
     }
 
     inputEl.addEventListener("input", filter);
+    inputEl.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && inputEl.value) {
+        inputEl.value = "";
+        filter();
+      }
+    });
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
@@ -2142,6 +2813,7 @@
       });
     });
 
+    applyPinOrder();
     filter();
 
     // Render 最近使用快捷列 (localStorage)
@@ -2155,7 +2827,8 @@
             '<span class="recent-bar-label">最近使用：</span>' +
             list
               .map(function (it) {
-                return '<a class="recent-pill" href="' + escapeHtml(it.href) + '">' + escapeHtml(it.label) + "</a>";
+                var cleanHref = it.href && it.href.indexOf("/") === 0 ? it.href.replace(/\.html$/i, "") : "/" + String(it.href || "").replace(/\.html$/i, "");
+                return '<a class="recent-pill" href="' + escapeHtml(cleanHref) + '">' + escapeHtml(it.label) + "</a>";
               })
               .join("");
           recentBar.classList.add("visible");
@@ -2164,7 +2837,22 @@
     }
   }
 
+  function initClickToCopyKpis() {
+    document.addEventListener("click", function (e) {
+      var box = e.target.closest ? e.target.closest("[data-copy-target]") : null;
+      if (!box) return;
+      var targetId = box.getAttribute("data-copy-target");
+      var el = targetId ? document.getElementById(targetId) : null;
+      if (!el) return;
+      var val = (el.textContent || "").trim();
+      if (val) {
+        copyWithToast(val, "已單獨複製：" + val);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
+    initClickToCopyKpis();
     initHomeSearch();
     initInvoicePage();
     initElectricityPage();
@@ -2172,5 +2860,6 @@
     initPostagePage();
     initTicketDatePage();
     initRailFarePage();
+    initStockFeePage();
   });
 })(typeof window !== "undefined" ? window : globalThis);

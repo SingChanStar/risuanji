@@ -19,14 +19,16 @@
 
   var THEME_KEY = "risuanji_theme";
   var STYLE_KEY = "risuanji_style";
+  var FONT_KEY = "risuanji_font";
 
   var STYLE_OPTIONS = [
     { id: "teal", label: "清雅松墨" },
     { id: "paper", label: "暖紙書房" },
-    { id: "blue", label: "沉穩靛藍" }
+    { id: "blue", label: "沉穩靛藍" },
+    { id: "nova", label: "諾瓦星夜" }
   ];
 
-  // 集中式工具註冊表（未來擴充第 7、8... 個工具時，只需於此新增一筆即自動更新全站導覽列）
+  // 集中式工具註冊表（未來擴充新工具時，只需於此新增一筆即自動更新全站導覽列）
   var TOOL_CATEGORIES = [
     {
       id: "tax",
@@ -36,13 +38,19 @@
           href: "/invoice",
           label: "發票試算",
           sub: "5% 含稅未稅・國字大寫・統編",
-          keywords: "發票 三聯式 營業稅 5% 未稅 含稅 國字大寫 統編 統一編號 會計 報稅"
+          keywords: "發票 三聯式 二聯式 營業稅 5% 未稅 含稅 國字大寫 統編 統一編號 會計 報稅"
         },
         {
           href: "/car-tax",
           label: "汽機車稅",
           sub: "牌照稅・燃料費・電動車",
           keywords: "汽車 機車 重機 電動車 牌照稅 燃料費 公路養管費 1800 排氣量 馬力 買車"
+        },
+        {
+          href: "/stock-fee",
+          label: "台股稅費",
+          sub: "整張手續費・證交稅・損益試算",
+          keywords: "台股 股票 ETF 手續費 0.1425% 證交稅 0.3% 0.1% 券商折數 整張 買賣 成本 回本價"
         }
       ]
     },
@@ -109,9 +117,30 @@
   function getStoredStyle() {
     try {
       var saved = localStorage.getItem(STYLE_KEY);
-      if (saved === "teal" || saved === "paper" || saved === "blue") return saved;
+      if (saved === "teal" || saved === "paper" || saved === "blue" || saved === "nova") return saved;
     } catch (e) {}
     return "teal";
+  }
+
+  function getStoredFont() {
+    try {
+      var saved = localStorage.getItem(FONT_KEY);
+      if (saved === "large" || saved === "standard") return saved;
+    } catch (e) {}
+    return "standard";
+  }
+
+  function applyFont(mode) {
+    document.documentElement.setAttribute("data-font", mode);
+    try {
+      localStorage.setItem(FONT_KEY, mode);
+    } catch (e) {}
+    var btn = document.getElementById("font-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(mode === "large"));
+      btn.setAttribute("title", mode === "large" ? "切換回標準字體" : "切換大字護眼模式");
+      btn.textContent = mode === "large" ? "A-" : "A+";
+    }
   }
 
   function applyTheme(theme) {
@@ -144,19 +173,21 @@
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
   }
 
-  function getCoffeeIcon() {
-    return '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"></path><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path><line x1="6" y1="2" x2="6" y2="4"></line><line x1="10" y1="2" x2="10" y2="4"></line><line x1="14" y1="2" x2="14" y2="4"></line></svg>';
+  function getSupportIcon() {
+    return '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>';
   }
 
   function getMenuIcon() {
     return '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
   }
 
-  // Immediately apply theme & style before DOM paint to prevent flash
+  // Immediately apply theme, style & font size before DOM paint to prevent flash
   var initialTheme = getStoredTheme();
   var initialStyle = getStoredStyle();
+  var initialFont = getStoredFont();
   document.documentElement.setAttribute("data-theme", initialTheme);
   document.documentElement.setAttribute("data-style", initialStyle);
+  document.documentElement.setAttribute("data-font", initialFont);
 
   // Global Toast, Clipboard & Modal helpers
   window.RisuanjiUI = {
@@ -354,6 +385,37 @@
       } catch (e) {
         window.RisuanjiUI.showToast("圖卡產生失敗，請改用「一鍵複製結果」");
       }
+    },
+
+    // 本機試算歷史紀錄（純 localStorage，最多保留 5 筆，隨時可一鍵清空）
+    loadHistory: function (toolKey) {
+      try {
+        var raw = localStorage.getItem("risuanji_hist_" + toolKey);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    },
+
+    saveHistory: function (toolKey, entry) {
+      try {
+        var list = window.RisuanjiUI.loadHistory(toolKey);
+        var dedupKey = entry.key || entry.summary;
+        list = list.filter(function (x) { return (x.key || x.summary) !== dedupKey; });
+        var now = new Date();
+        entry.time =
+          String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        list.unshift(entry);
+        if (list.length > 5) list = list.slice(0, 5);
+        localStorage.setItem("risuanji_hist_" + toolKey, JSON.stringify(list));
+      } catch (e) {}
+    },
+
+    clearHistory: function (toolKey) {
+      try {
+        localStorage.removeItem("risuanji_hist_" + toolKey);
+      } catch (e) {}
     }
   };
 
@@ -470,12 +532,15 @@
               styleOptionsHtml +
             "</select>" +
           "</div>" +
+          '<button type="button" id="font-toggle-btn" class="icon-btn" style="font-weight:800;font-size:0.82rem;" aria-label="切換大字護眼模式" aria-pressed="' + (initialFont === "large") + '">' +
+            (initialFont === "large" ? "A-" : "A+") +
+          "</button>" +
           '<button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="切換深淺色模式">' +
             (initialTheme === "dark" ? getSunIcon() : getMoonIcon()) +
           "</button>" +
           '<button type="button" class="btn-coffee" data-open-sponsor="true">' +
-            getCoffeeIcon() +
-            '<span class="btn-coffee-text">請站長喝杯咖啡</span>' +
+            getSupportIcon() +
+            '<span class="btn-coffee-text">支持日算集</span>' +
           "</button>" +
           '<button type="button" id="mobile-menu-btn" class="icon-btn nav-toggle" aria-label="開啟選單" aria-expanded="false" aria-controls="mobile-nav-drawer">' +
             getMenuIcon() +
@@ -485,6 +550,16 @@
       '<nav id="mobile-nav-drawer" class="mobile-nav" aria-label="手機版導覽">' +
         mobileHtml +
       "</nav>";
+
+    // Font size toggle (A+ 大字護眼)
+    var fontBtn = document.getElementById("font-toggle-btn");
+    if (fontBtn) {
+      fontBtn.addEventListener("click", function () {
+        var next = document.documentElement.getAttribute("data-font") === "large" ? "standard" : "large";
+        applyFont(next);
+        window.RisuanjiUI.showToast(next === "large" ? "已切換為大字護眼模式" : "已恢復標準字體大小");
+      });
+    }
 
     // Theme toggle
     var themeBtn = document.getElementById("theme-toggle-btn");
@@ -565,8 +640,8 @@
             '<a href="/privacy">隱私權政策</a>' +
             '<a href="/contact">聯絡我們</a>' +
             '<button type="button" class="btn btn-sm" data-open-sponsor="true">' +
-              getCoffeeIcon() +
-              " 請站長喝杯咖啡" +
+              getSupportIcon() +
+              " 支持日算集" +
             "</button>" +
           "</div>" +
         "</div>" +
@@ -761,14 +836,14 @@
     backdrop.innerHTML =
       '<div class="modal-dialog">' +
         '<div class="modal-head">' +
-          '<h2 id="sponsor-modal-title">請站長喝杯咖啡</h2>' +
+          '<h2 id="sponsor-modal-title">支持日算集持續運作</h2>' +
           '<button type="button" id="sponsor-close-btn" class="icon-btn" aria-label="關閉視窗">✕</button>' +
         "</div>" +
         '<p style="margin:0 0 8px;color:var(--text-secondary);font-size:0.92rem;">' +
           "感謝支持日算集~ 本站由諾瓦（Nova Helix）獨立維護，堅持無登入、免安裝、所有計算皆於本地瀏覽器即時完成，並持續追蹤台灣最新稅率、電價與雙鐵票價更新。" +
         "</p>" +
         '<div class="coffee-tip-box">' +
-          "目前小額贊助設定為 NT$ 30 起跳（一杯超商咖啡或飲料的小小心意），每一份支持都是諾瓦持續維護網站與更新台灣最新費率的最大動力。" +
+          "目前開放 NT$ 30 小額贊助，作為網域維護與持續更新台灣最新費率的心意支持；完全自願、不影響任何工具使用權限。" +
         "</div>" +
         '<div class="qr-placeholder">' +
           '<div class="qr-box">' +
@@ -819,8 +894,35 @@
       if (trigger) {
         e.preventDefault();
         window.RisuanjiUI.openSponsorModal();
+        return;
+      }
+      var printTrigger = e.target.closest ? e.target.closest("[data-print-report]") : null;
+      if (printTrigger) {
+        e.preventDefault();
+        window.print();
       }
     });
+
+    // 鍵盤快捷鍵：按 / 跳至首頁搜尋框
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        var tag = (document.activeElement && document.activeElement.tagName) || "";
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+        var searchInput = document.getElementById("home-tool-search");
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      }
+    });
+  }
+
+  function registerOfflineSW() {
+    if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("/sw.js").catch(function () {});
+      });
+    }
   }
 
   function renderBackToTop() {
@@ -853,5 +955,7 @@
     bindGlobalEvents();
     applyTheme(initialTheme);
     applyStyle(initialStyle);
+    applyFont(initialFont);
+    registerOfflineSW();
   });
 })();

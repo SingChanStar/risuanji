@@ -91,7 +91,10 @@
       <div class="card">
         <h2 class="section-title">
           <span>設定用電條件</span>
-          <button type="button" id="elec-reset-btn" class="reset-btn">重設</button>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="elec-reset-btn" class="reset-btn">重設</button>
+          </span>
         </h2>
 
         <div class="input-row stack-sm">
@@ -177,6 +180,64 @@
               </div>
             </div>
             <div id="elec-split-result" class="status-badge ok num" style="display:block;">依目前度數拆算：約 NT$ 0</div>
+          </div>
+        </details>
+
+        <details class="mini-helper">
+          <summary>分租套房「多房公電分攤」計算（依分表比例拆帳）</summary>
+          <div class="mini-helper-body">
+            <div class="form-group" style="margin-bottom:10px;">
+              <label class="form-label" for="elec-shared-bill" style="font-size:0.82rem;">整戶台電帳單總金額（含公電，元）</label>
+              <input id="elec-shared-bill" class="input num" type="number" min="0" step="1" value="3600" style="font-size:0.86rem;padding:7px 9px;">
+            </div>
+            <div class="input-row" style="gap:8px;margin-bottom:8px;">
+              <div>
+                <label class="form-label" for="elec-room-1" style="font-size:0.78rem;">A 房分表度數</label>
+                <input id="elec-room-1" class="input num" type="number" min="0" step="1" value="250" style="font-size:0.84rem;padding:6px 8px;">
+              </div>
+              <div>
+                <label class="form-label" for="elec-room-2" style="font-size:0.78rem;">B 房分表度數</label>
+                <input id="elec-room-2" class="input num" type="number" min="0" step="1" value="180" style="font-size:0.84rem;padding:6px 8px;">
+              </div>
+              <div>
+                <label class="form-label" for="elec-room-3" style="font-size:0.78rem;">C 房分表（無填 0）</label>
+                <input id="elec-room-3" class="input num" type="number" min="0" step="1" value="170" style="font-size:0.84rem;padding:6px 8px;">
+              </div>
+              <div>
+                <label class="form-label" for="elec-room-4" style="font-size:0.78rem;">D 房分表（無填 0）</label>
+                <input id="elec-room-4" class="input num" type="number" min="0" step="1" value="0" style="font-size:0.84rem;padding:6px 8px;">
+              </div>
+            </div>
+            <div id="elec-shared-result" class="num" style="font-size:0.84rem;line-height:1.6;"></div>
+          </div>
+        </details>
+
+        <details class="mini-helper">
+          <summary>看房比價：A 房 vs. B 房「全年電費」雙方案並列比較</summary>
+          <div class="mini-helper-body">
+            <p style="margin:0 0 8px;font-size:0.78rem;color:var(--text-muted);">以您上方輸入的度數估算「4 個月夏月＋8 個月非夏月」全年電費總差距：</p>
+            <div class="input-row stack-sm" style="margin-bottom:8px;">
+              <div>
+                <label class="form-label" for="elec-ab-rate-a" style="font-size:0.8rem;">方案 A 房東單價（填 0 = 台電計費）</label>
+                <input id="elec-ab-rate-a" class="input num" type="number" min="0" max="20" step="0.1" value="0" style="font-size:0.84rem;padding:6px 8px;">
+              </div>
+              <div>
+                <label class="form-label" for="elec-ab-rate-b" style="font-size:0.8rem;">方案 B 房東單價（元／度）</label>
+                <input id="elec-ab-rate-b" class="input num" type="number" min="0" max="20" step="0.1" value="5.5" style="font-size:0.84rem;padding:6px 8px;">
+              </div>
+            </div>
+            <div id="elec-ab-result" class="status-badge warn num" style="display:block;"></div>
+          </div>
+        </details>
+
+        <details class="mini-helper">
+          <summary>本機最近 5 筆電費試算紀錄（僅存於瀏覽器）</summary>
+          <div class="mini-helper-body">
+            <div id="elec-history-list" class="history-list"></div>
+            <div style="margin-top:8px;text-align:right;">
+              <button type="button" id="elec-history-save" class="btn btn-sm">記下目前試算</button>
+              <button type="button" id="elec-history-clear" class="btn btn-sm">清空紀錄</button>
+            </div>
           </div>
         </details>
 
