@@ -31,13 +31,13 @@
       label: "稅務理財",
       items: [
         {
-          href: "invoice.html",
+          href: "/invoice",
           label: "發票試算",
           sub: "5% 含稅未稅・國字大寫・統編",
           keywords: "發票 三聯式 營業稅 5% 未稅 含稅 國字大寫 統編 統一編號 會計 報稅"
         },
         {
-          href: "car-tax.html",
+          href: "/car-tax",
           label: "汽機車稅",
           sub: "牌照稅・燃料費・電動車",
           keywords: "汽車 機車 重機 電動車 牌照稅 燃料費 公路養管費 1800 排氣量 馬力 買車"
@@ -49,13 +49,13 @@
       label: "生活費用",
       items: [
         {
-          href: "electricity.html",
+          href: "/electricity",
           label: "電費試算",
           sub: "台電 6 段累進・租屋一度比較",
           keywords: "電費 台電 累進 夏月 非夏月 租屋 房東 一度5元 冷氣 度數 電器耗電"
         },
         {
-          href: "postage.html",
+          href: "/postage",
           label: "郵資比價",
           sub: "平信・掛號・小包・便利包",
           keywords: "郵局 中華郵政 郵資 平信 掛號 限時 小包 便利包 1號包 2號包 3號包 便利箱 店到店 網拍"
@@ -67,13 +67,13 @@
       label: "交通雙鐵",
       items: [
         {
-          href: "ticket-date.html",
+          href: "/ticket-date",
           label: "搶票日期",
           sub: "高鐵 29 天・台鐵 28 天・日曆",
           keywords: "高鐵 台鐵 搶票 訂票日期 29天 28天 週五 連假 返鄉 去回程 Google日曆 提醒"
         },
         {
-          href: "rail-fare.html",
+          href: "/rail-fare",
           label: "雙鐵票價",
           sub: "高鐵 12 站・大學生／早鳥優惠",
           keywords: "高鐵 台鐵 票價 表 12站 大學生 5折 75折 88折 早鳥 65折 自由座 自強號 區間車 敬老"
@@ -89,8 +89,8 @@
   function getCurrentPage() {
     var path = (window.location.pathname || "").replace(/\/+$/, "");
     var file = path.split("/").pop() || "";
-    if (!file) return "index.html";
-    return file.indexOf(".") !== -1 ? file : file + ".html";
+    if (!file || file === "index.html") return "/";
+    return "/" + file.replace(/\.html$/i, "");
   }
 
   function getStoredTheme() {
@@ -240,7 +240,7 @@
     var current = getCurrentPage();
 
     var desktopNavHtml =
-      '<a href="index.html"' + (current === "index.html" ? ' class="active" aria-current="page"' : "") + ">首頁</a>";
+      '<a href="/"' + (current === "/" ? ' class="active" aria-current="page"' : "") + ">首頁</a>";
 
     desktopNavHtml += TOOL_CATEGORIES.map(function (cat) {
       var catActive = cat.items.some(function (it) {
@@ -271,8 +271,8 @@
     var mobileHtml =
       '<div class="mobile-cat-title">總覽</div>' +
       '<div class="mobile-nav-grid" style="margin-bottom:8px;">' +
-        '<a href="index.html"' + (current === "index.html" ? ' class="active" aria-current="page"' : "") + ">首頁總覽</a>" +
-        '<a href="about.html"' + (current === "about.html" ? ' class="active" aria-current="page"' : "") + ">關於本站</a>" +
+        '<a href="/"' + (current === "/" ? ' class="active" aria-current="page"' : "") + ">首頁總覽</a>" +
+        '<a href="/about"' + (current === "/about" ? ' class="active" aria-current="page"' : "") + ">關於本站</a>" +
       "</div>";
 
     mobileHtml += TOOL_CATEGORIES.map(function (cat) {
@@ -292,7 +292,7 @@
     headerEl.className = "site-header";
     headerEl.innerHTML =
       '<div class="container nav-inner">' +
-        '<a class="brand-link" href="index.html">' +
+        '<a class="brand-link" href="/">' +
           '<span class="brand-mark" aria-hidden="true">算</span>' +
           '<span>日算集 <span class="brand-sub">｜台灣日常秒算工具箱</span></span>' +
         "</a>" +
@@ -395,9 +395,9 @@
             '<p style="margin:6px 0 0;font-size:0.8rem;">客服聯絡信箱：<a href="mailto:' + SITE_CONFIG.contactEmail + '">' + SITE_CONFIG.contactEmail + "</a>（" + SITE_CONFIG.siteOwner + "）</p>" +
           "</div>" +
           '<div class="footer-links">' +
-            '<a href="about.html">關於本站</a>' +
-            '<a href="privacy.html">隱私權政策</a>' +
-            '<a href="contact.html">聯絡我們</a>' +
+            '<a href="/about">關於本站</a>' +
+            '<a href="/privacy">隱私權政策</a>' +
+            '<a href="/contact">聯絡我們</a>' +
             '<button type="button" class="btn btn-sm" data-open-sponsor="true">' +
               getCoffeeIcon() +
               " 請站長喝杯咖啡" +
@@ -469,7 +469,7 @@
       '<div class="feedback-actions">' +
         '<button type="button" id="fb-send-mail" class="btn btn-primary btn-sm">開啟郵件寄給站長</button>' +
         '<button type="button" id="fb-copy-btn" class="btn btn-sm">一鍵複製留言內容</button>' +
-        '<a class="btn btn-sm" href="contact.html?page=' + encodeURIComponent(matchedTool.label) + '">查看完整聯絡資訊</a>' +
+        '<a class="btn btn-sm" href="/contact?page=' + encodeURIComponent(matchedTool.label) + '">查看完整聯絡資訊</a>' +
       "</div>" +
       '<p class="feedback-foot-note">保護隱私：留言內容僅在您的瀏覽器整理並由您自行寄出至 ' + SITE_CONFIG.contactEmail + "，本站不攔截也不在伺服器留存資料。</p>";
     mainEl.appendChild(card);
