@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台斤／台兩 ⇄ 公克／公斤／錢 ＆ 菜市場單價換算機｜日算集</title>
+  <meta name="description" content="依經濟部標檢局法定換算基準（1 台斤＝600 公克＝16 台兩＝160 錢），即時互轉台斤、台兩、錢、公克與公斤，並同步換算菜市場每斤開價 vs. 超市每 100g 與每公斤比價。">
+  <link rel="canonical" href="https://risuanji.pages.dev/tw-weight">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台斤／台兩 ⇄ 公克／公斤 ＆ 菜市場單價換算機｜日算集">
+  <meta property="og:description" content="1 台斤＝600g＝16 台兩，一秒換算菜市場斤兩與超市每 100g 單價，買肉、買水果、抓中藥與金飾秤重不踩雷。">
+  <meta property="og:url" content="https://risuanji.pages.dev/tw-weight">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "台斤／台兩 ⇄ 公克／公斤 ＆ 菜市場單價換算機",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依台灣法定度量衡換算基準（1 台斤＝600 公克＝16 台兩＝160 錢），即時換算重量與菜市場／超市每 100g 單價比價。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 台斤等於幾公克？跟大陸市斤（500g）一樣嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不一樣！台灣傳統「1 台斤」精確等於 600 公克（0.6 公斤），由 16 台兩組成（1 台兩 ＝ 37.5 公克）；中國大陸的「市斤」則是 500 公克（10 兩制）。看對岸食譜或網購時記得先區分是台斤還是市斤。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "菜市場老闆喊「一斤 180 元」，跟全聯／超市標「每 100g 35 元」哪個比較便宜？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "快速心算法是把菜市場每台斤價格除以 6，就等於每 100 公克價格！例如一斤 180 元 ÷ 6 ＝ 每 100g 只要 30 元，比超市每 100g 35 元便宜 5 元。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "銀樓買黃金常說的「1 錢」是幾公克？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "台灣銀樓與中藥房使用的「1 台錢」等於 3.75 公克（1 台兩 ＝ 10 錢 ＝ 37.5 公克；1 台斤 ＝ 160 錢 ＝ 600 公克）。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "買茶葉常說「四兩茶」或「半斤」，分別是幾公克？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "「四兩」是 4 × 37.5g ＝ 150 公克（剛好 1/4 台斤）；「半斤」是 8 台兩 ＝ 300 公克，這也是台灣茶葉禮盒最常見的包裝規格。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>台斤／台兩 ＆ 菜市場單價換算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">日期與生活換算・買菜下廚比價必備</span>
+      <h1>台斤／台兩 ⇄ 公克／公斤 ＆ 單價換算機</h1>
+      <p class="page-lead">依據台灣現行度量衡習慣（1 台斤 ＝ 600 公克 ＝ 16 台兩 ＝ 160 錢），輸入任意重量與每台斤開價，瞬間對照公克、公斤與超市「每 100g 單價」。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="台斤台兩與菜市場單價試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>輸入重量與每台斤開價</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="tw-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="tw-w-val">重量數值</label>
+            <input id="tw-w-val" class="input input-lg num" type="number" min="0" step="0.1" value="1" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="tw-w-unit">輸入單位</label>
+            <select id="tw-w-unit" class="select">
+              <option value="jin" selected>台斤（600 g）</option>
+              <option value="liang">台兩（37.5 g）</option>
+              <option value="qian">台錢（3.75 g）</option>
+              <option value="g">公克（g）</option>
+              <option value="kg">公斤（kg）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chip-row" aria-label="常見台灣買菜與茶葉重量快選">
+          <button type="button" class="chip num" data-tww-preset="1,jin">1 台斤 (600g)</button>
+          <button type="button" class="chip num" data-tww-preset="0.5,jin">半斤 (300g)</button>
+          <button type="button" class="chip num" data-tww-preset="4,liang">四兩 (150g)</button>
+          <button type="button" class="chip num" data-tww-preset="100,g">100 公克</button>
+          <button type="button" class="chip num" data-tww-preset="1,kg">1 公斤</button>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="tw-w-price">菜市場開價：每台斤多少元？（NT$，選填）</label>
+          <input id="tw-w-price" class="input num" type="number" min="0" step="5" value="180" inputmode="decimal" placeholder="例如 180 代表一斤 180 元">
+          <div class="form-hint">填寫後自動算出本次應付金額，並同步轉換成超市常見的「每 100 公克」與「每公斤」單價方便比價。</div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="tw-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="tw-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="tw-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>全單位同步換算 ＆ 比價結果</span>
+          <span class="form-hint">點擊欄位單獨複製</span>
+        </h2>
+
+        <div class="kpi-box highlight copyable" data-copy-target="tw-out-cost" style="margin-bottom:12px;" title="點擊複製本次應付金額">
+          <div class="kpi-label">依每斤開價試算：本次購買應付金額 <span class="copy-hint">點此複製</span></div>
+          <div id="tw-out-cost" class="kpi-value num">NT$ 180</div>
+          <div id="tw-out-p100" class="kpi-sub num">每 100g 約 30.0 元｜每公斤約 300 元｜每台兩約 11.3 元</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box copyable" data-copy-target="tw-out-jin" title="點擊複製台斤">
+            <div class="kpi-label">台斤 <span class="copy-hint">點此複製</span></div>
+            <div id="tw-out-jin" class="kpi-value num">1.000 台斤</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="tw-out-liang" title="點擊複製台兩">
+            <div class="kpi-label">台兩（16 兩＝1 斤） <span class="copy-hint">點此複製</span></div>
+            <div id="tw-out-liang" class="kpi-value num">16.00 台兩</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="tw-out-g" title="點擊複製公克">
+            <div class="kpi-label">公克（g） <span class="copy-hint">點此複製</span></div>
+            <div id="tw-out-g" class="kpi-value num">600.0 公克</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="tw-out-kg" title="點擊複製公斤">
+            <div class="kpi-label">公斤（kg） <span class="copy-hint">點此複製</span></div>
+            <div id="tw-out-kg" class="kpi-value num">0.600 公斤</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="tw-out-qian" title="點擊複製台錢">
+            <div class="kpi-label">台錢（黃金／中藥） <span class="copy-hint">點此複製</span></div>
+            <div id="tw-out-qian" class="kpi-value num">160.00 錢</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>台灣常用俗稱</th>
+                <th class="text-right">台兩</th>
+                <th class="text-right">公克 (g)</th>
+                <th class="text-right">公斤 (kg)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>一錢（金飾／中藥）</td><td class="text-right num">0.1 兩</td><td class="text-right num">3.75 g</td><td class="text-right num">0.00375 kg</td></tr>
+              <tr><td>一台兩</td><td class="text-right num">1 兩</td><td class="text-right num">37.5 g</td><td class="text-right num">0.0375 kg</td></tr>
+              <tr><td>四兩（茶葉小包）</td><td class="text-right num">4 兩</td><td class="text-right num">150 g</td><td class="text-right num">0.15 kg</td></tr>
+              <tr><td>半斤（八兩）</td><td class="text-right num">8 兩</td><td class="text-right num">300 g</td><td class="text-right num">0.30 kg</td></tr>
+              <tr><td>一台斤（十六兩）</td><td class="text-right num">16 兩</td><td class="text-right num">600 g</td><td class="text-right num">0.60 kg</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>台灣傳統衡制與公制換算口訣</h2>
+      <ul>
+        <li><strong>法定公制與台制對應</strong>：<code>1 台斤 ＝ 600 公克 ＝ 0.6 公斤</code>；<code>1 公斤 ≈ 1.6667 台斤</code>。</li>
+        <li><strong>十六兩制（半斤八兩）</strong>：<code>1 台斤 ＝ 16 台兩</code>，故 <code>1 台兩 ＝ 37.5 公克</code>，<code>1 台錢 ＝ 3.75 公克</code>。</li>
+        <li><strong>菜市場 vs. 超市秒殺比價法</strong>：<code>超市每 100g 單價 ＝ 菜市場每台斤開價 ÷ 6</code>；<code>每公斤單價 ＝ 菜市場每台斤開價 ÷ 0.6</code>。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>為什麼成語說「半斤八兩」？現在大陸不是 1 斤 10 兩嗎？</summary>
+          <div class="faq-answer">古代中國與台灣現行「台斤」均沿用「1 斤 ＝ 16 兩」傳統制度，因此半斤剛好等於 8 兩（300 公克），意指兩者完全相等；中國大陸於 1959 年才將市斤改制為 1 斤 10 兩（500 公克）。</div>
+        </details>
+        <details class="faq-item">
+          <summary>日本或香港的「一斤」跟台灣一樣是 600 公克嗎？</summary>
+          <div class="faq-answer">日本傳統「一斤」與台灣同為 600 公克（但日本吐司標示 1 斤是指 340 公克以上）；香港「司馬斤」則約為 604.7898 公克（16 司馬兩），與台斤非常接近但略多約 4.8 公克。</div>
+        </details>
+        <details class="faq-item">
+          <summary>去菜市場買肉或水果時，如何防範電子秤偷斤減兩？</summary>
+          <div class="faq-answer">可留意攤販的電子秤是否貼有經濟部標準檢驗局「同」字檢定合格單，並在秤重前確認歸零狀態；也可隨身拿一瓶未拆封 600mL 寶特瓶礦泉水（含瓶重約 620–630g，略大於 1 台斤）做日常手感參考。</div>
+        </details>
+        <details class="faq-item">
+          <summary>烘焙食譜寫的「公克」可以直接用這裡換算成台兩去南北貨行買嗎？</summary>
+          <div class="faq-answer">可以！將食譜上的公克數輸入並把單位切到「公克（g）」，就能立刻看出要跟老闆買幾台斤或幾台兩。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方度量衡法規參考來源">
+      <div class="source-box-title">官方度量衡法規與交易資料參考來源</div>
+      <ul>
+        <li>經濟部標準檢驗局 — 《度量衡法》法定公制單位與傳統衡制換算說明（1 台斤 ＝ 600g ＝ 16 台兩）：<a href="https://www.bsmi.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.bsmi.gov.tw/</a></li>
+        <li>全國法規資料庫 — 《度量衡法》全文：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0100001" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0100001</a></li>
+        <li>農業部農產品批發市場交易行情站（公制公斤與台斤對照行情）：<a href="https://amis.afa.gov.tw/" target="_blank" rel="noopener noreferrer">https://amis.afa.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果依台灣通用 1 台斤＝600 公克標準換算，實際零售金額四捨五入方式與淨重誤差依現場經檢定合格之衡器秤重為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

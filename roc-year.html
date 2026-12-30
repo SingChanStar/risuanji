@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>民國年 ⇄ 西元年 ＆ 實歲／虛歲／生肖／星座秒算機｜日算集</title>
+  <meta name="description" content="輸入民國年或西元年與出生月日，瞬間雙向換算民國紀元與西元年份，同步列出法定實歲（足歲）、傳統虛歲、十二生肖與西洋星座，並附前後五年快速對照表。">
+  <link rel="canonical" href="https://risuanji.pages.dev/roc-year">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="民國年 ⇄ 西元年 ＆ 實歲／虛歲／生肖／星座秒算機｜日算集">
+  <meta property="og:description" content="填表報稅、看履歷、查長輩年紀必備：一鍵雙向換算民國年與西元年，同步查實歲、虛歲、生肖與星座。">
+  <meta property="og:url" content="https://risuanji.pages.dev/roc-year">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "民國年 ⇄ 西元年 ＆ 實歲／虛歲／生肖／星座秒算機",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依中華民國紀元換算規則（西元年 - 1911 = 民國年）與《民法》第 124 條足歲計算原則，雙向換算民國年與西元年、實歲、虛歲、生肖與星座。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "民國年跟西元年怎麼快速心算換算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "中華民國元年為西元 1912 年，因此口訣非常簡單：「民國年 ＋ 1911 ＝ 西元年」、「西元年 － 1911 ＝ 民國年」。例如民國 85 年 ＋ 1911 ＝ 西元 1996 年；西元 2026 年 － 1911 ＝ 民國 115 年。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "法定「實歲（週歲）」和台灣傳統「虛歲」差在哪裡？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "實歲是依《民法》第 124 條從出生日算起滿一年才加一歲（當年未過生日前不加歲），用於身分證件、保險、投票與退休年齡；傳統虛歲則是一出生即算 1 歲，且每過一次農曆年（或新年）就加 1 歲，因此虛歲通常比實歲大 1～2 歲。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "民國元年（1912 年）以前的「民前幾年」怎麼算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "因為歷史紀元沒有「民國 0 年」，西元 1911 年為民前 1 年、1910 年為民前 2 年，公式為「1912 － 西元年 ＝ 民前年數」。本工具已內建無 0 年的精確民前換算。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "1 月或 2 月初出生的人，生肖應該算前一年還是當一年？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "本工具生肖欄位係以西元公曆年份為一般常用對照；依傳統農曆（或節氣立春）嚴格劃分，若生日落在當年農曆正月初一（或立春）之前，生肖在習俗上通常仍歸屬前一年，可搭配本站「工作天數＆萬年曆」確認當年春節日期。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>民國年 ⇄ 西元年 ＆ 歲數換算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">日期換算・填表看履歷秒查</span>
+      <h1>民國年 ⇄ 西元年 ＆ 實歲／虛歲秒算機</h1>
+      <p class="page-lead">無論是填寫銀行保單、公家機關表單、核對面試履歷或幫長輩查年紀，輸入民國或西元年份與生日，瞬間對照西元、民國、法定實歲、虛歲、生肖與星座。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="民國西元與年齡試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>輸入年份 ＆ 出生月日</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="roc-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <div class="form-label">輸入紀元模式</div>
+          <div class="seg-group" role="group" aria-label="切換輸入民國年或西元年">
+            <button type="button" class="seg-btn active" data-roc-mode="roc">輸入民國年（轉西元）</button>
+            <button type="button" class="seg-btn" data-roc-mode="ad">輸入西元年（轉民國）</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="roc-year-val">年份數值（民前請輸入負數，例如 -1 為民前 1 年）</label>
+          <input id="roc-year-val" class="input input-lg num" type="number" min="-100" max="2200" step="1" value="85" inputmode="numeric">
+          <div class="chip-row" aria-label="常見台灣世代民國年快速帶入">
+            <button type="button" class="chip num" data-roc-preset="55">民國 55 年</button>
+            <button type="button" class="chip num" data-roc-preset="65">民國 65 年</button>
+            <button type="button" class="chip num" data-roc-preset="75">民國 75 年</button>
+            <button type="button" class="chip num" data-roc-preset="85">民國 85 年</button>
+            <button type="button" class="chip num" data-roc-preset="95">民國 95 年</button>
+            <button type="button" class="chip num" data-roc-preset="105">民國 105 年</button>
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="roc-birth-month">出生月份（計算實歲與星座）</label>
+            <select id="roc-birth-month" class="select num">
+              <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+              <option value="4">4 月</option><option value="5">5 月</option><option value="6" selected>6 月</option>
+              <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+              <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="roc-birth-day">出生日期</label>
+            <select id="roc-birth-day" class="select num">
+              <option value="1">1 日</option><option value="2">2 日</option><option value="3">3 日</option>
+              <option value="4">4 日</option><option value="5">5 日</option><option value="6">6 日</option>
+              <option value="7">7 日</option><option value="8">8 日</option><option value="9">9 日</option>
+              <option value="10">10 日</option><option value="11">11 日</option><option value="12">12 日</option>
+              <option value="13">13 日</option><option value="14">14 日</option><option value="15" selected>15 日</option>
+              <option value="16">16 日</option><option value="17">17 日</option><option value="18">18 日</option>
+              <option value="19">19 日</option><option value="20">20 日</option><option value="21">21 日</option>
+              <option value="22">22 日</option><option value="23">23 日</option><option value="24">24 日</option>
+              <option value="25">25 日</option><option value="26">26 日</option><option value="27">27 日</option>
+              <option value="28">28 日</option><option value="29">29 日</option><option value="30">30 日</option>
+              <option value="31">31 日</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="roc-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="roc-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="roc-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>紀元換算 ＆ 歲數生肖結果</span>
+          <span class="form-hint">點擊欄位單獨複製</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-box highlight copyable" data-copy-target="roc-out-ad" title="點擊複製西元年">
+            <div class="kpi-label">西元年份 <span class="copy-hint">點此複製</span></div>
+            <div id="roc-out-ad" class="kpi-value num">西元 1996 年</div>
+            <div id="roc-out-roc" class="kpi-sub num">民國 85 年</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="roc-out-realage" title="點擊複製實歲">
+            <div class="kpi-label">法定實歲（足歲） <span class="copy-hint">點此複製</span></div>
+            <div id="roc-out-realage" class="kpi-value num">30 歲</div>
+            <div id="roc-out-nomage" class="kpi-sub num">傳統虛歲 31 歲</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="roc-out-zodiac" title="點擊複製生肖">
+            <div class="kpi-label">生肖 ＆ 星座 <span class="copy-hint">點此複製</span></div>
+            <div id="roc-out-zodiac" class="kpi-value">生肖屬「鼠」</div>
+            <div id="roc-out-star" class="kpi-sub">雙子座</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>西元年份</th>
+                <th>民國紀年</th>
+                <th>對應生肖</th>
+              </tr>
+            </thead>
+            <tbody id="roc-near-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>換算規則與法律定義</h2>
+      <ul>
+        <li><strong>民國與西元換算</strong>：西元 1912 年為中華民國元年，故 <code>西元年 ＝ 民國年 ＋ 1911</code>；西元 1911 年以前無民國 0 年，<code>民前年數 ＝ 1912 － 西元年</code>。</li>
+        <li><strong>法定實歲（週歲）</strong>：依《民法》第 124 條規定，年齡自出生之日起算，未滿當年出生月日時不進位，為台灣戶籍、投票、投保與健保費率認定之唯一法定年齡。</li>
+        <li><strong>傳統虛歲</strong>：依民俗一出生即算 1 歲，<code>虛歲 ≈ 當年度 － 出生年 ＋ 1</code>，常見於長輩祝壽、安太歲或農民曆查詢。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>買保險常聽到的「保險年齡」跟實歲一樣嗎？</summary>
+          <div class="faq-answer">略有不同。台灣商業壽險與醫療險多採「足歲加計半年進位法」：若距離上次生日超過 6 個月（183 天），保險年齡便會多算 1 歲，因此許多人會在生日前 6 個月內評估投保。</div>
+        </details>
+        <details class="faq-item">
+          <summary>報稅或申請政府補助時，是看實歲還是虛歲？</summary>
+          <div class="faq-answer">台灣所有政府機關、報稅（如扶養滿 70 歲直系尊親屬）、敬老卡（滿 65 歲）與勞保退休金，一律以身分證出生年月日計算之「實歲（週歲）」為準，部分補助則採當年度滿幾歲之寬鬆認定。</div>
+        </details>
+        <details class="faq-item">
+          <summary>為什麼外國表格寫的民國出生年份常常會填錯？</summary>
+          <div class="faq-answer">護照與海外機票一律使用「西元四碼年份（YYYY）」，例如民國 85 年生應填 <code>1996</code>；切勿直接把 85 寫成 1985，以免登機資料不符。</div>
+        </details>
+        <details class="faq-item">
+          <summary>我輸入的出生年月日會被記錄下來嗎？</summary>
+          <div class="faq-answer">完全不會。本頁面所有日期與年齡運算皆於您的裝置本地執行，不收集亦不傳輸任何個人生日資訊。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方曆法與法規參考來源">
+      <div class="source-box-title">官方曆法與法規參考來源</div>
+      <ul>
+        <li>全國法規資料庫（法務部）— 《民法》第 124 條（年齡自出生之日起算之法定足歲原則）：<a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&flno=124" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=B0000001&amp;flno=124</a></li>
+        <li>內政部戶政司 — 民國紀年與戶籍出生登記標準：<a href="https://www.ris.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.ris.gov.tw/</a></li>
+        <li>交通部中央氣象署 — 國農曆對照與天文曆法資料：<a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.cwa.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供日常換算參考，實歲依您裝置目前系統日期計算；農曆正月初一前出生之傳統生肖歸屬與特定保險年齡認定，請以戶政與保險公司正式規範為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

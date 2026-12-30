@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣工作天數計算機 ＆ 1960–2040 國定假日萬年曆（含 2025 4+1 新制）｜日算集</title>
+  <meta name="description" content="依據台灣 2025 最新修正《紀念日及節日實施條例》（4+1 國定假日共 16 日與補假原則），精準計算兩日區間工作天數與專案到期日，內建 1960–2040 年可切換互動月曆，點日期即時帶入試算。">
+  <link rel="canonical" href="https://risuanji.pages.dev/workdays">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台灣工作天數計算機 ＆ 1960–2040 國定假日萬年曆｜日算集">
+  <meta property="og:description" content="內建 1960–2040 年台灣農曆春節／端午／中秋／清明與 2025 4+1 新制國定假日互動月曆，秒算工作天數與專案到期日。">
+  <meta property="og:url" content="https://risuanji.pages.dev/workdays">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "台灣工作天數計算機 ＆ 1960–2040 國定假日萬年曆",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依台灣現行《紀念日及節日實施條例》（2025 年 4+1 新制國定假日共 16 日與週末補假原則），計算兩日區間工作天數、往後推算專案到期日，並附 1960–2040 年可切換互動月曆。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2025 年台灣《紀念日及節日實施條例》新制新增了哪 4+1 個國定假日？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2025 年 5 月三讀通過的新制將「農曆小年夜」、「教師節（9/28）」、「臺灣光復暨古寧頭大捷紀念日（10/25）」與「行憲紀念日（12/25）」納入全國放假之國定假日，並將原僅勞工放假的「勞動節（5/1）」擴大為全國統一放假，全年法定國定假日合計 16 日。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "國定假日遇到星期六或星期日時，補假規則是什麼？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依現行《紀念日及節日實施條例》補假原則：一般國定假日逢週六於前一日（週五）補假、逢週日於次一日（週一）補假；農曆春節連假逢週六或週日則順延至春節後的次一上班日補假；兒童節與清明節同為 4 月 4 日時，依法於前一日 4 月 3 日放假。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "這個萬年曆可以查詢 1960 到 2040 年哪些資料？怎麼點月曆來算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "右側月曆支援從西元 1960 年（民國 49 年）一路自由切換到 2040 年（民國 129 年），所有年份皆完整內建對應的農曆春節、端午、中秋與清明節氣日期，並以現行台灣法定國定假日規則標註紅字假日。直接點擊月曆上的日期，就能直接設定試算的開始日與結束日！"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "歷史年份（例如 1980 年或 2000 年）為何也標示 2025 新制國定假日？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "本站統一以「目前台灣現行法規（2025《紀念日及節日實施條例》）」作為全區間 1960–2040 年的計算與標示基準，確保長跨度專案、排程與曆法對照有一致邏輯；如需排除補假僅算當日，可取消勾選「套用法定補假規則」。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>台灣工作天數 ＆ 1960–2040 萬年曆</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">日期換算・2025 最新 4+1 法定國定假日</span>
+      <h1>台灣工作天數 ＆ 1960–2040 互動萬年曆</h1>
+      <p class="page-lead">以台灣現行《紀念日及節日實施條例》（含小年夜、5/1 勞動節、9/28 教師節、10/25 光復節、12/25 行憲紀念日共 16 日）為計算原則，提供起訖工作天數試算、專案到期日推算與 1960–2040 年互動月曆。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="台灣工作天數與互動萬年曆區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>工作天數 ＆ 到期日試算</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="wd-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <div class="form-label">試算模式</div>
+          <div class="seg-group" role="group" aria-label="選擇區間工作天或推算到期日">
+            <button type="button" class="seg-btn active" data-wd-mode="range">兩日期之間有幾個工作天</button>
+            <button type="button" class="seg-btn" data-wd-mode="add">起始日 ＋ N 個工作天＝到期日</button>
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="wd-start">開始日期（1960–2040）</label>
+            <input id="wd-start" class="input num" type="date" min="1960-01-01" max="2040-12-31">
+          </div>
+          <div id="wd-end-wrap" class="form-group">
+            <label class="form-label" for="wd-end">結束日期（含當日）</label>
+            <input id="wd-end" class="input num" type="date" min="1960-01-01" max="2040-12-31">
+          </div>
+          <div id="wd-add-wrap" class="form-group" style="display:none;">
+            <label class="form-label" for="wd-add-count">往後加計工作天數（天）</label>
+            <input id="wd-add-count" class="input num" type="number" min="1" max="2000" step="1" value="15" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="check-row"><input type="checkbox" id="wd-makeup" checked> <span>套用台灣現行法定補假規則（週六補週五、週日補週一、春節順延）</span></label>
+        </div>
+
+        <div class="kpi-box highlight copyable" data-copy-target="wd-out-main" style="margin-top:12px;" title="點擊複製結果">
+          <div class="kpi-label"><span id="wd-out-main-label">區間內實際工作天數</span> <span class="copy-hint">點此複製</span></div>
+          <div id="wd-out-main" class="kpi-value num">0 個工作天</div>
+          <div id="wd-out-sub1" class="kpi-sub num" style="margin-top:4px;">總日曆天：0 天</div>
+          <div id="wd-out-sub2" class="kpi-sub num">週末 0 天・平日國定假日 0 天</div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="wd-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="wd-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="wd-share-btn" class="btn">複製連結</button>
+        </div>
+
+        <div class="notice-banner" style="margin-top:14px;margin-bottom:0;font-size:0.84rem;">
+          小技巧：直接點擊右側月曆上的任一日期，即可快速設為「開始日」與「結束日」，並在月曆上高亮標出工作區間！
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>台灣 1960–2040 國定假日月曆</span>
+          <button type="button" id="wd-cal-today" class="reset-btn">回本月</button>
+        </h2>
+
+        <div class="cal-controls">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:1;">
+            <button type="button" id="wd-cal-prev" class="btn btn-sm" aria-label="上個月">◀</button>
+            <label for="wd-cal-year" class="sr-only">選擇年份（1960 至 2040）</label>
+            <select id="wd-cal-year" class="select num" style="width:auto;min-width:155px;padding:6px 10px;"></select>
+            <label for="wd-cal-month" class="sr-only">選擇月份</label>
+            <select id="wd-cal-month" class="select num" style="width:auto;min-width:78px;padding:6px 10px;">
+              <option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option>
+              <option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option>
+              <option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option>
+              <option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option>
+            </select>
+            <button type="button" id="wd-cal-next" class="btn btn-sm" aria-label="下個月">▶</button>
+          </div>
+        </div>
+
+        <div id="wd-cal-summary" class="form-hint num" style="margin-bottom:8px;font-weight:700;color:var(--text-primary);"></div>
+
+        <div id="wd-cal-grid" class="cal-grid" role="grid" aria-label="可點擊選取日期的台灣國定假日月曆"></div>
+
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-size:0.84rem;font-weight:800;margin-bottom:6px;color:var(--text-primary);">本月法定國定假日與補假清單</div>
+          <ul id="wd-cal-holidays" style="margin:0;padding-left:18px;font-size:0.84rem;color:var(--text-secondary);line-height:1.7;"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>台灣現行 16 日法定國定假日計算原則（2025 新制）</h2>
+      <ul>
+        <li><strong>國曆固定節日（8 日）</strong>：1/1 開國紀念日（元旦）、2/28 和平紀念日、4/4 兒童節、5/1 勞動節（全國統一放假）、9/28 教師節、10/10 國慶日、10/25 臺灣光復暨古寧頭大捷紀念日、12/25 行憲紀念日。</li>
+        <li><strong>農曆與節氣節日（8 日）</strong>：農曆小年夜、除夕、春節初一至初三（共 5 日）、民族掃墓節（清明節，國曆 4/4 或 4/5）、端午節（農曆五月初五）、中秋節（農曆八月十五）。</li>
+        <li><strong>法定補假原則</strong>：非春節假日遇週六補週五、遇週日補週一；兒童節與清明節同日（4/4）時於前一日 4/3 補假；春節連假遇週末則順延至春節後上班日補假。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>公司合約寫「15 個工作天內完成」，算不算開始那一天？</summary>
+          <div class="faq-answer">依台灣商業習慣與《民法》期間計算原則（始日不算入），「推算專案到期日」模式會從起始日的隔天開始計算第 1 個工作天，自動跳過週六、週日與台灣國定假日（含補假），得出精確的最後交件日。</div>
+        </details>
+        <details class="faq-item">
+          <summary>行政院偶爾宣布的「彈性放假與週六補班日」有包含在內嗎？</summary>
+          <div class="faq-answer">自 2024–2025 年修正後，行政院人事行政總處已大幅減少補班（僅極少數特例或配合《紀念日及節日實施條例》原則放假）。因彈性調班屬於各年度臨時行政公告，本工具係依現行法規固定原則推算 1960–2040 年全區間，當年度行政機關確切辦公日曆仍請參照人事行政總處公告。</div>
+        </details>
+        <details class="faq-item">
+          <summary>月曆中不同顏色的格子分別代表什麼？</summary>
+          <div class="faq-answer">紅底紅字代表台灣法定國定假日或補假；淡灰底代表週末（週六、週日）；淺主題色代表目前所選試算區間內的日期；深主題色代表開始日與結束日（或到期日）。</div>
+        </details>
+        <details class="faq-item">
+          <summary>可以查 1960 年的春節或 2040 年的中秋節是幾月幾號嗎？</summary>
+          <div class="faq-answer">可以！只要在右側月曆上方年份下拉選單切換至 1960～2040 任一年份並選擇 1–2 月、4 月、5–6 月或 9–10 月，就能直接查到該年的春節、清明、端午與中秋精確國曆日期。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方國定假日法源與曆法來源">
+      <div class="source-box-title">官方國定假日法源與曆法參考來源</div>
+      <ul>
+        <li>全國法規資料庫（內政部）— 《紀念日及節日實施條例》（2025 年修正全國 16 日國定假日與補假規則）：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020033" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0020033</a></li>
+        <li>行政院人事行政總處 — 中華民國政府行政機關辦公日曆表：<a href="https://www.dgpa.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.dgpa.gov.tw/</a></li>
+        <li>交通部中央氣象署 — 國農曆對照與二十四節氣（清明）天文曆法資料：<a href="https://www.cwa.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.cwa.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：1960–2040 年萬年曆均統一套用台灣現行《紀念日及節日實施條例》原則推算，不含歷年臨時宣布之彈性放假、週六補班或颱風停班停課；正式合約期限與公務機關辦公日以行政院人事行政總處當年度公告為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

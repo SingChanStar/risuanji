@@ -4,7 +4,7 @@
    - 無網路（如搭高鐵進隧道、地下室）自動回傳本機快取，所有試算照常秒算
    - 外部 API（如 Web3Forms 回饋表單）絕不快取
    ========================================================================== */
-var CACHE_NAME = "risuanji-offline-v1.4";
+var CACHE_NAME = "risuanji-offline-v1.5";
 
 var PRECACHE_URLS = [
   "/",
@@ -15,12 +15,22 @@ var PRECACHE_URLS = [
   "/ticket-date",
   "/rail-fare",
   "/stock-fee",
+  "/ping-area",
+  "/ac-btu",
+  "/water-bill",
+  "/etc-toll",
+  "/roc-year",
+  "/workdays",
+  "/tw-weight",
+  "/bmi-tdee",
+  "/dca-compound",
   "/about",
   "/privacy",
   "/contact",
   "/css/style.css",
   "/js/layout.js",
   "/js/tools.js",
+  "/js/tools-extra.js",
   "/favicon.svg",
   "/manifest.json",
   "/images/logo-d-nova.svg",

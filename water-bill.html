@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣自來水費試算機（台水 4 段 vs. 臺北自來水 5 級累進對比）｜日算集</title>
+  <meta name="description" content="同步內建「台灣自來水公司（全台多數縣市）」4 段水價與「臺北自來水事業處（台北市＆新北部分區）」5 級水價，支援單月／雙月帳單、13–40mm 口徑基本費與跨區水費即時對比。">
+  <link rel="canonical" href="https://risuanji.pages.dev/water-bill">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="台灣自來水費試算機（台水 vs. 北水雙制）｜日算集">
+  <meta property="og:description" content="輸入水表度數與口徑，立即拆解台灣自來水公司 4 段或臺北自來水事業處 5 級累進水費與基本費。">
+  <meta property="og:url" content="https://risuanji.pages.dev/water-bill">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "台灣自來水費試算機（台水／北水雙制）",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依台灣自來水公司 4 段累進費率與臺北自來水事業處 5 級累進費率（含基本費與 5% 營業稅），即時試算單月或雙月一期自來水費。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "台灣自來水公司（台水）和臺北自來水事業處（北水）的供水範圍怎麼分？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "臺北自來水事業處（北水）負責「台北市全區」以及新北市之三重、新店、永和、中和與汐止部分區域；其餘全台縣市（含基隆、桃園、台中、台南、高雄、宜花東與新北其他區）皆由台灣自來水公司（台水）供水。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "水費帳單裡的「一度水」是多少公升？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "自來水計量 1 度等於 1 立方公尺（1,000 公升，約 1 公噸重的水）。一般台灣 3～4 人家庭每 2 個月一期用水量約落在 30～55 度之間。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "為什麼我家實際收到的水費帳單總金額比這裡算的多一點？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "自來水費單除了「基本費＋用水費」之外，各縣市政府通常會委託隨水費代徵「清除處理費（垃圾處理費，例如每度約 3.7 元）」、「污水下水道使用費（有接管用戶每度約 5 元）」與水源保育回饋費，因此實際帳單總額會高於純水費。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "一般家庭的水表口徑要選 13mm 還是 20mm？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "台灣一般住宅、公寓與大樓住戶最常見的水表口徑為 20mm（俗稱 6 分表），部分老式套房或小戶為 13mm（4 分表）；您可在水費通知單左上角「口徑」欄位確認自家規格。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>台灣自來水費試算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">居家生活・台水／北水雙制對比</span>
+      <h1>台灣自來水費試算機</h1>
+      <p class="page-lead">同步收錄「台灣自來水公司（4 段累進）」與「臺北自來水事業處（5 級累進）」現行官方水價表與水表口徑基本費，支援 2 個月一期與單月即時拆算。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="自來水費試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>選擇供水單位 ＆ 用水度數</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="water-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <div class="form-label">供水事業單位</div>
+          <div class="seg-group" role="group" aria-label="選擇台灣自來水公司或臺北自來水事業處">
+            <button type="button" class="seg-btn active" data-water-prov="twc">台灣自來水（全台多數縣市）</button>
+            <button type="button" class="seg-btn" data-water-prov="twdc">臺北自來水（北市＆新北5區）</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">計費期別</div>
+          <div class="seg-group" role="group" aria-label="選擇雙月或單月帳單">
+            <button type="button" class="seg-btn active" data-water-months="2">2 個月一期（一般家庭帳單）</button>
+            <button type="button" class="seg-btn" data-water-months="1">1 個月（單月試算）</button>
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="water-units">本期用水度數（度／m³）</label>
+            <input id="water-units" class="input input-lg num" type="number" min="0" max="50000" step="1" value="40" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="water-meter">水表口徑（mm）</label>
+            <select id="water-meter" class="select num">
+              <option value="13">13 mm（4 分表・小套房常見）</option>
+              <option value="20" selected>20 mm（6 分表・一般家庭標準）</option>
+              <option value="25">25 mm（1 吋表・透天／小型商用）</option>
+              <option value="40">40 mm（1.5 吋表・大戶／社區總表）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="chip-row" aria-label="常見家庭雙月用水度數">
+          <button type="button" class="chip num" data-water-preset="18">單身租屋 18 度</button>
+          <button type="button" class="chip num" data-water-preset="40">小家庭 40 度</button>
+          <button type="button" class="chip num" data-water-preset="70">四人家庭 70 度</button>
+          <button type="button" class="chip num" data-water-preset="120">大家庭 120 度</button>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="water-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="water-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="water-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>本期純水費明細 ＆ 累進瀑布圖</span>
+          <span class="form-hint">含 5% 營業稅</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-box highlight copyable" data-copy-target="water-out-total" title="點擊複製水費總額">
+            <div class="kpi-label">本期水費合計 <span class="copy-hint">點此複製</span></div>
+            <div id="water-out-total" class="kpi-value num">NT$ 407</div>
+            <div id="water-out-avg" class="kpi-sub num">平均每度 10.18 元</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="water-out-base" title="點擊複製基本費">
+            <div class="kpi-label">水表基本費 <span class="copy-hint">點此複製</span></div>
+            <div id="water-out-base" class="kpi-value num">NT$ 71.4</div>
+            <div class="kpi-sub">依口徑與期別計收</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="water-out-usage" title="點擊複製用水費">
+            <div class="kpi-label">累進用水費 <span class="copy-hint">點此複製</span></div>
+            <div id="water-out-usage" class="kpi-value num">NT$ 336.0</div>
+            <div class="kpi-sub">按各段級距累加</div>
+          </div>
+        </div>
+
+        <div id="water-waterfall" class="waterfall-list" style="margin-top:16px;" aria-label="各段水價累進拆解瀑布圖"></div>
+
+        <div id="water-compare-tip" class="notice-banner" style="margin-top:14px;margin-bottom:0;font-size:0.86rem;"></div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>台灣雙制官方水價費率對照（單月級距，雙月帳單度數上限 × 2）</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>段別</th>
+              <th>台灣自來水公司（台水，含 5% 稅）</th>
+              <th>臺北自來水事業處（北水，含 5% 稅）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>第 1 段</td><td class="num">1 – 10 度：7.35 元／度</td><td class="num">1 – 20 度：5.0 元／度</td></tr>
+            <tr><td>第 2 段</td><td class="num">11 – 30 度：9.45 元／度</td><td class="num">21 – 60 度：6.7 元／度</td></tr>
+            <tr><td>第 3 段</td><td class="num">31 – 50 度：11.55 元／度</td><td class="num">61 – 200 度：8.5 元／度</td></tr>
+            <tr><td>第 4 段</td><td class="num">51 度以上：12.075 元／度</td><td class="num">201 – 1,000 度：14.0 元／度</td></tr>
+            <tr><td>第 5 段</td><td class="num">—</td><td class="num">1,001 度以上：20.0 元／度</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>兩個月一期計費時，為什麼各段度數會變兩倍？</summary>
+          <div class="faq-answer">因為水價表是以「單月」為級距基礎，當自來水公司每兩個月抄表開單一次時，每一段的度數上限（以及水表基本費）都會乘以 2 倍計算，確保用戶不會因為雙月合併收費而被提前推入高價級距。</div>
+        </details>
+        <details class="faq-item">
+          <summary>帳單上的「代徵費用」通常包含哪些項目？</summary>
+          <div class="faq-answer">最常見有三項：各縣市「一般廢棄物清除處理費（隨水費徵收區）」、「污水下水道使用費（依是否接管計收）」及「水源保育與回饋費（水費 5%）」。本工具計算的是最核心的純自來水費（基本費＋用水費）。</div>
+        </details>
+        <details class="faq-item">
+          <summary>家裡水費突然暴增兩三倍，怎麼快速排查是不是漏水？</summary>
+          <div class="faq-answer">先關閉屋內所有水龍頭、馬桶與洗衣機，觀察水表上的「紅色三角指針（漏水指示針）」是否仍在緩慢轉動；若仍在轉動，最常見原因是馬桶水箱止水皮老化滲漏或暗管破管，及早檢修並保留修繕證明可向水公司申請漏水減免。</div>
+        </details>
+        <details class="faq-item">
+          <summary>租屋處房東說水費一度收 15 元或每月收 100 元合理嗎？</summary>
+          <div class="faq-answer">一般單人套房雙月約用 10～20 度水，純水費加上代徵費平均每度多落在 10～15 元之間；若採定額每人每月 100 元通常屬台灣租屋市場常見慣例，可用本工具搭配度數核對。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方水價表參考來源">
+      <div class="source-box-title">官方水價費率資料參考來源</div>
+      <ul>
+        <li>台灣自來水公司（TWC）— 現行自來水價表（基本費與 4 段累進用水費，含 5% 營業稅）：<a href="https://www.water.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.water.gov.tw/</a></li>
+        <li>臺北自來水事業處（TWDC）— 現行水費費率與口徑基本費表（5 級累進費率）：<a href="https://www.water.gov.taipei/" target="_blank" rel="noopener noreferrer">https://www.water.gov.taipei/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：本試算包含自來水基本費與累進用水費（含 5% 營業稅），不含各縣市隨單代徵之垃圾清除處理費、污水下水道使用費及水源保育回饋費；實際應繳總額以自來水事業單位寄發之水費通知單為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

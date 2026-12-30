@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>冷氣坪數 ＆ 建議噸數／kW／BTU 換算機（西曬頂樓加成秒算）｜日算集</title>
+  <meta name="description" content="依據經濟部能源署冷房標示規範與台灣空調住宅負荷標準（每坪 450 kcal/h），輸入空間坪數或長寬公尺，勾選西曬、頂樓、挑高與落地窗熱源，一鍵算出建議變頻冷氣 kW 級距、BTU 與噸數。">
+  <link rel="canonical" href="https://risuanji.pages.dev/ac-btu">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="冷氣坪數 ＆ 建議噸數／kW／BTU 換算機｜日算集">
+  <meta property="og:description" content="輸入房間坪數或長寬，勾選西曬、頂樓、挑高與大落地窗，立即推薦市售變頻冷氣標準 kW 級距、BTU 與噸數。">
+  <meta property="og:url" content="https://risuanji.pages.dev/ac-btu">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "冷氣坪數 ＆ 建議噸數／kW／BTU 換算機",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依經濟部能源署冷氣能力標示規範（kW）與工研院住宅空調熱負荷標準（每坪 450 kcal/h），結合西曬、頂樓、挑高等環境加成，推薦合適之冷氣級距與 BTU/噸數換算。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "台灣買冷氣為什麼要看 kW 而不是只問「幾噸」？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "經濟部能源署現行能源效率分級標示皆以國際標準「額定冷氣能力（kW）」為唯一法定規格。口語常說的「1 噸」在台灣空調界多指約 2.5～2.8 kW（約 2,500 kcal/h），與美制冷凍噸（3.517 kW）不同，直接對照 kW 最準確不易買小。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "房間有西曬或住頂樓，冷氣需要買大一級嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "需要。西曬會增加約 15% 熱負荷、頂樓或鐵皮加蓋約增加 20% 熱負荷。若買得剛剛好，壓縮機將長期高頻滿載運轉，不只吹不涼，電費還會明顯暴增，建議依加成後的 kW 挑選高一級變頻機種。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "kW、kcal/h、BTU/h 之間怎麼換算？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "標準熱力學換算為：1 kW ＝ 860 kcal/h ≈ 3,412 BTU/h；1 kcal/h ≈ 3.968 BTU/h。例如一台 2.8 kW 的冷氣，相當於約 2,408 kcal/h 或 9,554 BTU/h。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "變頻冷氣買稍微大一級會比較耗電嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "在合理範圍內（大一級）反而更省電。因為大一級變頻機能更快將室溫降到設定溫度並轉入低頻省電巡航；但若買得過度誇張（例如 3 坪裝 7.2 kW），低頻下限過高反而會頻繁啟停。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>冷氣坪數 ＆ 噸數 BTU 換算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">居家生活・空調選購防雷工具</span>
+      <h1>冷氣坪數 ＆ 建議噸數／kW／BTU 換算機</h1>
+      <p class="page-lead">依據台灣住宅標準冷房熱負荷（450 kcal/h／坪）與經濟部能源署 kW 級距規範，納入西曬、頂樓、挑高與落地窗熱源加成，幫您避開冷氣買太小不涼又耗電的陷阱。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="冷氣冷房能力試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>輸入空間坪數 ＆ 環境熱源</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="ac-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <label class="form-label" for="ac-ping">空間實際坪數（坪）</label>
+          <input id="ac-ping" class="input input-lg num" type="number" min="0.5" max="100" step="0.5" value="5" inputmode="decimal">
+          <div class="chip-row" aria-label="常見房間坪數快速帶入">
+            <button type="button" class="chip num" data-ac-preset="3">小雅房 3 坪</button>
+            <button type="button" class="chip num" data-ac-preset="5">標準臥室 5 坪</button>
+            <button type="button" class="chip num" data-ac-preset="8">主臥／套房 8 坪</button>
+            <button type="button" class="chip num" data-ac-preset="12">開放客廳 12 坪</button>
+          </div>
+        </div>
+
+        <details class="mini-helper" style="margin-bottom:14px;">
+          <summary>不知道幾坪？用房間長寬（公尺）幫您算</summary>
+          <div class="mini-helper-body">
+            <div class="input-row stack-sm">
+              <div>
+                <label class="form-label" for="ac-len" style="font-size:0.82rem;">空間長度（公尺）</label>
+                <input id="ac-len" class="input num" type="number" min="0.5" step="0.1" value="4.2" inputmode="decimal">
+              </div>
+              <div>
+                <label class="form-label" for="ac-wid" style="font-size:0.82rem;">空間寬度（公尺）</label>
+                <input id="ac-wid" class="input num" type="number" min="0.5" step="0.1" value="3.9" inputmode="decimal">
+              </div>
+            </div>
+            <div style="margin-top:8px;text-align:right;">
+              <button type="button" id="ac-dim-apply" class="btn btn-sm btn-primary">換算並套用坪數</button>
+            </div>
+          </div>
+        </details>
+
+        <div class="form-group">
+          <div class="form-label">勾選額外熱源條件（依台灣空調實務負荷係數）</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+            <label class="check-row"><input type="checkbox" id="ac-west"> <span>西曬牆面或下午直射日照（<strong>+15%</strong>）</span></label>
+            <label class="check-row"><input type="checkbox" id="ac-top"> <span>頂樓／鐵皮加蓋／屋頂無隔熱（<strong>+20%</strong>）</span></label>
+            <label class="check-row"><input type="checkbox" id="ac-high"> <span>挑高空間（樓高大於 3.2 公尺，<strong>+15%</strong>）</span></label>
+            <label class="check-row"><input type="checkbox" id="ac-win"> <span>大面積落地窗或相連開放式廚房（<strong>+10%</strong>）</span></label>
+            <label class="check-row"><input type="checkbox" id="ac-ppl"> <span>長時間 4 人以上／多台電腦或熱源電器（<strong>+10%</strong>）</span></label>
+          </div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="ac-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="ac-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="ac-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>建議冷房能力 ＆ 市售變頻級距</span>
+          <span class="form-hint">以 kW 為主最準確</span>
+        </h2>
+
+        <div class="kpi-box highlight copyable" data-copy-target="ac-out-kw" style="margin-bottom:12px;" title="點擊複製建議 kW">
+          <div class="kpi-label">建議額定冷房能力（能源署標準 kW） <span class="copy-hint">點此複製</span></div>
+          <div id="ac-out-kw" class="kpi-value num">2.62 kW</div>
+          <div id="ac-out-class" class="kpi-sub num" style="font-weight:700;color:var(--brand-text);">建議挑選 2.8 kW 級距</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box copyable" data-copy-target="ac-out-tons" title="點擊複製台灣慣用噸數">
+            <div class="kpi-label">台灣慣用噸數 <span class="copy-hint">點此複製</span></div>
+            <div id="ac-out-tons" class="kpi-value num">0.93 噸</div>
+            <div class="kpi-sub">1 台灣噸 ≈ 2.8 kW</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="ac-out-kcal" title="點擊複製 kcal/h">
+            <div class="kpi-label">熱量需求 <span class="copy-hint">點此複製</span></div>
+            <div id="ac-out-kcal" class="kpi-value num">2,250 kcal/h</div>
+            <div class="kpi-sub">每坪基準 450 kcal/h</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="ac-out-btu" title="點擊複製 BTU/h">
+            <div class="kpi-label">英制 BTU <span class="copy-hint">點此複製</span></div>
+            <div id="ac-out-btu" class="kpi-value num">8,929 BTU/h</div>
+            <div class="kpi-sub">1 kW ≈ 3,412 BTU/h</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div id="ac-factor-summary" class="form-hint" style="font-weight:700;color:var(--text-primary);">總冷房熱負荷係數：100%</div>
+          <div class="dual-stack-bar" role="img" aria-label="基礎冷房負荷與環境熱源加成比例">
+            <div id="ac-bar-base" class="dual-seg-a" style="width:100%;"></div>
+            <div id="ac-bar-extra" class="dual-seg-b" style="width:0%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);">
+            <span>主色：空間坪數基礎負荷</span>
+            <span>橘色：西曬／頂樓等環境熱源加成</span>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>市售常見級距 (kW)</th>
+                <th>約當 BTU/h</th>
+                <th>標準環境適用坪數</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="num">2.2 kW</td><td class="num">約 7,500 BTU</td><td class="num">3 – 4 坪</td></tr>
+              <tr><td class="num">2.8 kW</td><td class="num">約 9,500 BTU</td><td class="num">4 – 5 坪</td></tr>
+              <tr><td class="num">3.6 kW</td><td class="num">約 12,300 BTU</td><td class="num">5 – 7 坪</td></tr>
+              <tr><td class="num">4.1 kW</td><td class="num">約 14,000 BTU</td><td class="num">6 – 8 坪</td></tr>
+              <tr><td class="num">5.0 kW</td><td class="num">約 17,000 BTU</td><td class="num">8 – 10 坪</td></tr>
+              <tr><td class="num">6.3 – 7.2 kW</td><td class="num">約 21,500 – 24,500</td><td class="num">10 – 14 坪</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算公式與選購原則</h2>
+      <ul>
+        <li><strong>住宅冷房基準</strong>：台灣副熱帶高濕度氣候下，一般住宅建議以每坪 <code>450 kcal/h</code>（約 0.52 kW／坪）作為基礎熱負荷，再乘上西曬（+15%）、頂樓（+20%）、挑高（+15%）、大窗／廚房（+10%）與多人電器（+10%）加成係數。</li>
+        <li><strong>國際單位換算</strong>：<code>kW ＝ kcal/h ÷ 860</code>；<code>BTU/h ＝ kcal/h × 3.96832</code>（亦即 <code>1 kW ≈ 3,412 BTU/h</code>）。</li>
+        <li><strong>選購黃金口訣「買大不買小」</strong>：試算出的需求 kW 若剛好落在兩個級距之間（例如 3.0 kW），務必向上選擇 <strong>3.6 kW</strong> 並優先挑選能源效率 1 級（高 CSPF 值）的變頻機型。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>能源效率標示上的 CSPF 是什麼？越高越好嗎？</summary>
+          <div class="faq-answer">CSPF（冷氣季節性能因數）是經濟部能源署採用的能效指標，代表冷氣在整個夏季實際運轉下的「總冷房量 ÷ 總耗電量」。CSPF 數值越高，代表產生相同冷度所耗的電費越省。</div>
+        </details>
+        <details class="faq-item">
+          <summary>客廳和餐廳相通沒有隔間，坪數要一起算嗎？</summary>
+          <div class="faq-answer">是的！若沒有拉門或窗簾阻隔，冷空氣會往整個連通空間擴散，請將客廳與餐廳（甚至開放式廚房）的坪數合併輸入，並勾選「大面積落地窗或開放廚房」加成。</div>
+        </details>
+        <details class="faq-item">
+          <summary>冷氣搭配循環扇真的能幫助省電嗎？</summary>
+          <div class="faq-answer">可以。將冷氣設定在 26–28°C 並搭配電風扇或循環扇促進對流，能加速室溫均勻分布並讓變頻壓縮機更快進入低頻運轉，依據能源署宣導，冷氣每調高 1°C 約可節省 6% 空調用電。</div>
+        </details>
+        <details class="faq-item">
+          <summary>商業空間（店面、診所、火鍋店）能直接用這個數字嗎？</summary>
+          <div class="faq-answer">商業空間因為大門頻繁開關、燈具與餐飲熱源極高，每坪需求常達 600–900 kcal/h 以上，建議請專業冷凍空調技師進行現場熱負荷勘查。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="權威機構與技術文獻參考來源">
+      <div class="source-box-title">權威機構與技術標準參考來源</div>
+      <ul>
+        <li>經濟部能源署 — 能源效率分級標示管理系統（無風管空氣調節機 kW 額定冷氣能力與 CSPF 規範）：<a href="https://ranking.energylabel.org.tw/" target="_blank" rel="noopener noreferrer">https://ranking.energylabel.org.tw/</a></li>
+        <li>工業技術研究院（ITRI）節約能源園區 — 空調系統節能與住宅冷房負荷估算指引：<a href="https://www.energypark.org.tw/" target="_blank" rel="noopener noreferrer">https://www.energypark.org.tw/</a></li>
+        <li>台灣冷凍空調學會（TSHRAE）— 建築空調熱負荷基礎標準（SI 制 1 kW ＝ 860 kcal/h ≈ 3,412 BTU/h）：<a href="https://www.tshrae.org.tw/" target="_blank" rel="noopener noreferrer">https://www.tshrae.org.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果依台灣一般住宅熱負荷經驗標準提供選購參考，實際機型選擇與管線安裝建議仍以合格空調技師現場丈量評估為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

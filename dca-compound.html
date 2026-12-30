@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>定期定額複利 ＆ 存股滾雪球試算機（含 72 法則與逐年成長表）｜日算集</title>
+  <meta name="description" content="輸入初始單筆資金、每月定期定額投入金額、預期年化報酬率與投資年數，即時試算長期複利終值、累計本金 vs. 複利收益佔比、72 法則翻倍年數與逐年資產滾雪球成長表。">
+  <link rel="canonical" href="https://risuanji.pages.dev/dca-compound">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="定期定額複利 ＆ 存股滾雪球試算機｜日算集">
+  <meta property="og:description" content="看清時間與複利的力量：每月定期定額存 ETF 或基金，逐年拆解投入本金與複利收益成長曲線。">
+  <meta property="og:url" content="https://risuanji.pages.dev/dca-compound">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "定期定額複利 ＆ 存股滾雪球試算機",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依標準按月複利期初投入年金模型，計算定期定額存股／ETF 之累計本金、複利總收益、期滿資產終值與 72 法則翻倍年數。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "定期定額複利試算裡的「年化報酬率」通常設定多少比較合理？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "合理假設取決於投資工具：高利活存或定存約 1.5%–2%、投資等級債券約 3%–5%、全球或台灣市值型股票 ETF 長期含息歷史年化報酬率常落在 6%–8%（短期市場波動極大，可能出現負報酬）。建議採保守區間（如 5%–7%）規劃退休或長期目標。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "什麼是理財常用的「72 法則」？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "72 法則是用來快速估算「單筆資金在固定年化報酬率下翻倍所需年數」的近似公式：翻倍年數 ≈ 72 ÷ 年化報酬率(%)。例如年化 6% 約需 12 年翻倍、年化 8% 約需 9 年翻倍。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "定期定額為什麼特別強調「股息再投入」？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "複利的本質是「利滾利」。若將 ETF 或股票每年領到的現金股利花掉而非再投入買進，長期資產成長會退化為較接近單利曲線，20 年下來與股息再投入的複利終值差距可能達數十萬甚至數百萬元。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "這個試算有扣除通貨膨脹、券商手續費或股利所得稅嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "本試算呈現的是名目稅前複利模型，未扣除手續費、ETF 內扣管理費、股利課稅與通膨。若想估算「扣除通膨後的實質購買力」，可將預期年化報酬率減去約 2%（例如由 7% 改填 5%）進行保守模擬。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>定期定額複利試算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">稅務理財・長期存股與退休規劃</span>
+      <h1>定期定額複利 ＆ 存股滾雪球試算機</h1>
+      <p class="page-lead">輸入初始資金、每月定期定額投入金額、預期年化報酬率與投資年數，直觀對比「累計本金」與「複利收益」如何隨時間越滾越大。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="定期定額複利試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>輸入定期定額條件</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="dca-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="dca-init">初始單筆投入（NT$，可填 0）</label>
+            <input id="dca-init" class="input input-lg num" type="number" min="0" step="10000" value="100000" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dca-monthly">每月定期定額投入（NT$）</label>
+            <input id="dca-monthly" class="input input-lg num" type="number" min="0" step="1000" value="10000" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="dca-rate">預期年化報酬率（%）</label>
+            <input id="dca-rate" class="input num" type="number" min="0" max="50" step="0.5" value="7" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="dca-years">持續投資年數（1–40 年）</label>
+            <input id="dca-years" class="input num" type="number" min="1" max="40" step="1" value="20" inputmode="numeric">
+          </div>
+        </div>
+
+        <div class="chip-row" aria-label="常見台灣小資存股方案快選">
+          <button type="button" class="chip num" data-dca-preset="5000,6,15">月存 5 千・6%・15 年</button>
+          <button type="button" class="chip num" data-dca-preset="10000,7,20">月存 1 萬・7%・20 年</button>
+          <button type="button" class="chip num" data-dca-preset="15000,7,20">月存 1.5 萬・7%・20 年</button>
+          <button type="button" class="chip num" data-dca-preset="20000,6,25">退休規劃 2 萬・25 年</button>
+        </div>
+
+        <div class="kpi-grid" style="margin-top:16px;">
+          <div class="kpi-box highlight copyable" data-copy-target="dca-out-total" title="點擊複製期滿總資產">
+            <div class="kpi-label">期滿預估總資產 <span class="copy-hint">點此複製</span></div>
+            <div id="dca-out-total" class="kpi-value num">NT$ 0</div>
+            <div id="dca-out-ratio" class="kpi-sub num">複利收益佔總資產 0%</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="dca-out-principal" title="點擊複製累計投入本金">
+            <div class="kpi-label">累計投入本金 <span class="copy-hint">點此複製</span></div>
+            <div id="dca-out-principal" class="kpi-value num">NT$ 0</div>
+            <div class="kpi-sub">初始 ＋ 每月投入加總</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="dca-out-gain" title="點擊複製累計複利收益">
+            <div class="kpi-label">累計複利收益 <span class="copy-hint">點此複製</span></div>
+            <div id="dca-out-gain" class="kpi-value num">+NT$ 0</div>
+            <div class="kpi-sub">時間滾出的利潤</div>
+          </div>
+        </div>
+
+        <div id="dca-out-rule72" class="notice-banner" style="margin-top:14px;margin-bottom:0;font-size:0.84rem;"></div>
+
+        <div class="action-bar triple">
+          <button type="button" id="dca-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="dca-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="dca-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>滾雪球成長視覺圖（本金 vs. 複利）</span>
+          <span class="form-hint">按月複利期初投入</span>
+        </h2>
+
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:0.78rem;color:var(--text-muted);margin-bottom:10px;">
+          <span><strong style="color:var(--accent);">■</strong> 累計投入本金</span>
+          <span><strong style="color:var(--brand);">■</strong> 複利滾出收益</span>
+        </div>
+
+        <div id="dca-chart" class="waterfall-list" aria-label="各年度本金與複利堆疊成長圖"></div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>里程碑年度</th>
+                <th class="text-right">累計本金</th>
+                <th class="text-right">複利收益</th>
+                <th class="text-right">總資產終值</th>
+              </tr>
+            </thead>
+            <tbody id="dca-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>計算公式與理財基礎概念</h2>
+      <ul>
+        <li><strong>按月複利計算模型</strong>：月利率 <code>r = 年化報酬率 ÷ 12</code>；每月期初投入當月本金後計息 <code>餘額 = (上月餘額 ＋ 每月投入) × (1 ＋ r)</code>，共連續複利 <code>年數 × 12</code> 期。</li>
+        <li><strong>定期定額平均成本法（Dollar-Cost Averaging）</strong>：每月固定金額買進，在市場價格較低時買到較多單位數、價格較高時買到較少單位數，有助於平滑長期進場成本並克服追高殺低的人性弱點。</li>
+        <li><strong>72 法則（Rule of 72）</strong>：快速心算單筆資產翻倍時間 <code>約 72 ÷ 年化報酬率(%)</code> 年。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>每月只存 3,000～5,000 元小額資金，複利真的有感嗎？</summary>
+          <div class="faq-answer">關鍵在於「趁早開始與持續不中斷」。例如每月投入 5,000 元、假設年化 7%，前 5 年收益看似不明顯，但拉長到 25 年時，累計投入本金 150 萬元，複利終值可超過 400 萬元，其中超過六成都是由複利滾出來的。</div>
+        </details>
+        <details class="faq-item">
+          <summary>「期初投入」跟「期末投入」算出來差很多嗎？</summary>
+          <div class="faq-answer">期初投入代表當月扣款後立即開始參與整個月的複利計算，期末投入則是月底才投入；長期 20 年下來期初投入會比期末投入多出約 1 個月的複利效益（差距約 0.5%）。</div>
+        </details>
+        <details class="faq-item">
+          <summary>現實股市每年漲跌幅度都不一樣，這個試算表為什麼是平滑曲線？</summary>
+          <div class="faq-answer">本試算採固定年化報酬率作為數學期望值模擬。真實股市具有劇烈波動（例如單年可能 +25% 或 -20%），因此投資前務必保留緊急預備金，確保在市場低檔時不需要被迫停扣或賣出。</div>
+        </details>
+        <details class="faq-item">
+          <summary>輸入的投資金額與退休計畫會上傳到網站嗎？</summary>
+          <div class="faq-answer">絕不會。所有理財試算皆於您的瀏覽器本地端即時執行，沒有後端資料庫，亦不會儲存或傳輸您的財務規劃數字。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方金融理財教育參考來源">
+      <div class="source-box-title">官方金融理財教育與參考來源</div>
+      <ul>
+        <li>金融監督管理委員會（金管會）金融知識網 — 複利原理與定期定額長期理財教育：<a href="https://moneywise.fsc.gov.tw/" target="_blank" rel="noopener noreferrer">https://moneywise.fsc.gov.tw/</a></li>
+        <li>中華民國證券投資信託暨顧問商業同業公會（SITCA）— 基金與定期定額投資基礎概念：<a href="https://www.sitca.org.tw/" target="_blank" rel="noopener noreferrer">https://www.sitca.org.tw/</a></li>
+        <li>臺灣證券交易所（TWSE）— 投資人知識網（ETF 與定期定額交易制度）：<a href="https://www.twse.com.tw/" target="_blank" rel="noopener noreferrer">https://www.twse.com.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">投資風險免責聲明：本試算工具僅為數學複利模型示範與理財教育參考，絕不構成任何投資建議或報酬保證。金融商品價格具波動風險，過去績效亦不代表未來表現，投資人應審慎評估自身風險承受度。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

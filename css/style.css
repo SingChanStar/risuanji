@@ -391,7 +391,7 @@ th,
   color: var(--text-muted);
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1240px) {
   .brand-sub {
     display: inline;
   }
@@ -400,10 +400,10 @@ th,
 .nav-links {
   display: none;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
 }
 
-@media (min-width: 920px) {
+@media (min-width: 1020px) {
   .nav-links {
     display: flex;
   }
@@ -411,9 +411,9 @@ th,
 
 .nav-links > a,
 .nav-drop-btn {
-  padding: 6px 11px;
+  padding: 6px 9px;
   border-radius: var(--radius-sm);
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--text-secondary);
   background: transparent;
@@ -1223,6 +1223,226 @@ th,
   }
 }
 
+/* Home Category Filter Tabs (For 16+ Encyclopedia Tools) */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.cat-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cat-tab:hover {
+  border-color: var(--brand);
+  color: var(--brand-text);
+}
+
+.cat-tab.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+/* Stacked Dual Bar (Ping Real vs Public, AC Base vs Extra, DCA Principal vs Gain) */
+.dual-stack-bar {
+  display: flex;
+  height: 26px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  margin: 10px 0 8px;
+}
+
+.dual-seg-a {
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.25s ease;
+}
+
+.dual-seg-b {
+  height: 100%;
+  background: var(--warn);
+  transition: width 0.25s ease;
+}
+
+.dca-stack-track {
+  display: flex;
+}
+
+.dca-bar-principal {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}
+
+.dca-bar-gain {
+  height: 100%;
+  background: var(--brand);
+  transition: width 0.25s ease;
+}
+
+/* Interactive 1960-2040 Monthly Calendar Grid */
+.cal-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  padding: 5px 0;
+}
+
+.cal-cell {
+  min-height: 50px;
+  padding: 4px 2px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: pointer;
+  transition: border-color 0.12s ease;
+}
+
+.cal-cell:hover {
+  border-color: var(--brand);
+}
+
+.cal-cell.empty {
+  border: none;
+  background: transparent;
+  cursor: default;
+}
+
+.cal-cell.is-weekend {
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+}
+
+.cal-cell.is-holiday {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.cal-cell.in-range {
+  background: var(--brand-soft-bg);
+  border-color: var(--brand-soft);
+}
+
+.cal-cell.is-edge {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #ffffff;
+}
+
+.cal-day-num {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.cal-hol-tag {
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 2px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .cal-grid {
+    gap: 2px;
+  }
+  .cal-cell {
+    min-height: 42px;
+    padding: 3px 1px;
+  }
+  .cal-day-num {
+    font-size: 0.78rem;
+  }
+  .cal-hol-tag {
+    font-size: 0.56rem;
+  }
+  .cal-controls select {
+    min-width: 0 !important;
+    font-size: 0.82rem;
+    padding: 5px 7px !important;
+  }
+}
+
+/* BMI Spectrum Gauge */
+.bmi-gauge-wrap {
+  position: relative;
+  margin: 18px 0 10px;
+  padding-top: 16px;
+}
+
+.bmi-gauge-bar {
+  display: grid;
+  grid-template-columns: 15.2% 23.9% 13% 13% 21.7% 13.2%;
+  height: 18px;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bmi-g-1 { background: #3b82f6; }
+.bmi-g-2 { background: #10b981; }
+.bmi-g-3 { background: #f59e0b; }
+.bmi-g-4 { background: #f97316; }
+.bmi-g-5 { background: #ef4444; }
+.bmi-g-6 { background: #991b1b; }
+
+.bmi-gauge-pin {
+  position: absolute;
+  top: 2px;
+  width: 14px;
+  height: 28px;
+  margin-left: -7px;
+  border-radius: 4px;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-elevated);
+  box-shadow: var(--shadow-sm);
+  transition: left 0.25s ease;
+}
+
+.bmi-gauge-ticks {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
@@ -1287,7 +1507,7 @@ th,
   display: inline-flex;
 }
 
-@media (min-width: 920px) {
+@media (min-width: 1020px) {
   .nav-toggle {
     display: none;
   }

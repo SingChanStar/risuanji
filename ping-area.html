@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>房屋坪數 ＆ 公設比實坪換算機（平方公尺／實坪單價秒算）｜日算集</title>
+  <meta name="description" content="依內政部《地籍測量實施規則》法定 1 坪＝3.305785 平方公尺，即時雙向換算坪數與平方公尺，並試算台灣常見 30%～35% 公設比扣除後的實際室內可用坪數與真實實坪單價。">
+  <link rel="canonical" href="https://risuanji.pages.dev/ping-area">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="房屋坪數 ＆ 公設比實坪換算機｜日算集">
+  <meta property="og:description" content="依內政部地籍測量基準雙向換算坪數與 m²，一眼看清公設比扣除後的實際室內坪數與真實每實坪單價。">
+  <meta property="og:url" content="https://risuanji.pages.dev/ping-area">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "房屋坪數 ＆ 公設比實坪換算機",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依內政部《地籍測量實施規則》法定面積基準（1 坪＝400/121 平方公尺），雙向換算坪數與平方公尺，並試算扣除公設比後之室內實坪與實坪單價。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "1 坪等於幾平方公尺？台灣謄本上的數字怎麼換算成坪？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依內政部《地籍測量實施規則》與度量衡法定基準，1 坪精確等於 400/121 平方公尺（約 3.305785 m²），反之 1 平方公尺約等於 0.3025 坪。拿建物登記謄本上的平方公尺乘以 0.3025 即可換算出坪數。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "台灣新建案公設比 33%～35% 是怎麼算的？包含車位嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "公設比通常指「共有部分坪數 ÷ 建物登記總坪數（扣除車位坪數）」。若建案廣告將車位面積灌入公設分母，會使帳面公設比看起來偏低，看屋時建議確認是否已扣除車位坪數。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "什麼是「實坪單價」？為什麼買房看屋一定要算實坪單價？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "實坪單價是把房屋總價除以「實際室內可用坪數（權狀坪數扣除公設）」。例如單價 55 萬、公設比 33% 的新大樓，換算後每實坪實際單價高達 82.1 萬元，用來與低公設老屋或透天比較才客觀。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "陽台和雨遮算在室內實坪裡面嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "建物權狀包含「主建物（純室內）」與「附屬建物（陽台、露台等）」，兩者合稱「室內坪數」或「主＋附」；2018 年起新制雨遮已不登記不計價。實際格局規劃仍應以建物測量成果圖為主建物面積為準。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>房屋坪數 ＆ 公設比換算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">居家生活・買房租屋看房必備</span>
+      <h1>房屋坪數 ＆ 公設比實坪換算機</h1>
+      <p class="page-lead">依據內政部法定面積換算基準（1 坪 ＝ 3.305785 m²），雙向換算權狀坪數與平方公尺，並即時拆解公設空間與真實「實坪單價」。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="房屋坪數與公設比試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>輸入建物面積與公設比</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="ping-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <div class="form-label">輸入單位模式</div>
+          <div class="seg-group" role="group" aria-label="切換坪數或平方公尺輸入">
+            <button type="button" class="seg-btn active" data-ping-mode="ping">輸入坪數（坪 → m²）</button>
+            <button type="button" class="seg-btn" data-ping-mode="m2">輸入平方公尺（謄本 m² → 坪）</button>
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="ping-val">權狀總面積（不含車位）</label>
+            <input id="ping-val" class="input input-lg num" type="number" min="0" step="0.5" value="30" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ping-pub">公設比（%）</label>
+            <input id="ping-pub" class="input input-lg num" type="number" min="0" max="80" step="0.5" value="33" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="chip-row" aria-label="常見台灣住宅公設比快速帶入">
+          <button type="button" class="chip num" data-ping-preset="0">透天／無公設 0%</button>
+          <button type="button" class="chip num" data-ping-preset="15">老公寓／華廈 15%</button>
+          <button type="button" class="chip num" data-ping-preset="28">中古電梯大樓 28%</button>
+          <button type="button" class="chip num" data-ping-preset="33">新大樓 33%</button>
+          <button type="button" class="chip num" data-ping-preset="36">高公設新案 36%</button>
+        </div>
+
+        <div class="form-group" style="margin-top:14px;">
+          <label class="form-label" for="ping-price">權狀每坪開價／單價（萬元，選填）</label>
+          <input id="ping-price" class="input num" type="number" min="0" step="1" value="55" inputmode="decimal" placeholder="例如 55 代表每坪 55 萬">
+          <div class="form-hint">填寫後自動反推房屋總價與「扣除公設後的真實每實坪單價」。</div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="ping-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="ping-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="ping-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>實坪面積 ＆ 單價拆解結果</span>
+          <span class="form-hint">點擊欄位可單獨複製</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-box copyable" data-copy-target="ping-out-ping" title="點擊複製權狀坪數">
+            <div class="kpi-label">權狀坪數 <span class="copy-hint">點此複製</span></div>
+            <div id="ping-out-ping" class="kpi-value num">30.00 坪</div>
+            <div id="ping-out-m2" class="kpi-sub num">99.17 m²</div>
+          </div>
+          <div class="kpi-box highlight copyable" data-copy-target="ping-out-real" title="點擊複製室內實坪">
+            <div class="kpi-label">實際室內可用坪數 <span class="copy-hint">點此複製</span></div>
+            <div id="ping-out-real" class="kpi-value num">20.10 坪</div>
+            <div id="ping-out-pub" class="kpi-sub num">公設約 9.90 坪（33.0%）</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="ping-out-realprice" title="點擊複製實坪單價">
+            <div class="kpi-label">真實實坪單價 <span class="copy-hint">點此複製</span></div>
+            <div id="ping-out-realprice" class="kpi-value num">82.1 萬／實坪</div>
+            <div id="ping-out-total" class="kpi-sub num">總價約 1,650 萬元</div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="form-label" style="margin-bottom:4px;">權狀面積比例視覺化（實坪 vs. 公設）</div>
+          <div class="dual-stack-bar" role="img" aria-label="室內實坪與公設空間佔比條">
+            <div id="ping-bar-real" class="dual-seg-a" style="width:67%;"></div>
+            <div id="ping-bar-pub" class="dual-seg-b" style="width:33%;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:0.82rem;">
+            <span id="ping-bar-real-lbl" class="num" style="color:var(--brand-text);font-weight:700;">室內實坪 20.10 坪（67.0%）</span>
+            <span id="ping-bar-pub-lbl" class="num" style="color:var(--warn);font-weight:700;">公設空間 9.90 坪（33.0%）</span>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>住宅類型參考</th>
+                <th>常見公設比</th>
+                <th>室內使用率</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>傳統透天厝</td><td class="num">0%</td><td class="num">100%</td></tr>
+              <tr><td>舊式 5 樓公寓</td><td class="num">0% – 12%</td><td class="num">88% – 100%</td></tr>
+              <tr><td>早期電梯華廈</td><td class="num">15% – 25%</td><td class="num">75% – 85%</td></tr>
+              <tr><td>2005 年後法規新大樓</td><td class="num">31% – 36%</td><td class="num">64% – 69%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>法定換算公式說明</h2>
+      <ul>
+        <li><strong>坪與平方公尺精確換算</strong>：依我國度量衡與地政法令，1 台尺 ＝ 10/33 公尺，1 坪為 6 台尺 × 6 台尺 ＝ <code>(60/33)² ＝ 400/121 ≈ 3.30578512 m²</code>；因此 <code>坪數 ＝ 平方公尺 × 0.3025</code>。</li>
+        <li><strong>實際室內可用坪數</strong>：<code>權狀總坪數 × (1 － 公設比)</code>。</li>
+        <li><strong>真實實坪單價</strong>：<code>(權狀總坪數 × 權狀每坪單價) ÷ 室內可用坪數 ＝ 權狀單價 ÷ (1 － 公設比)</code>。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>建物權狀上只有平方公尺，如何快速確認廣告坪數有沒有灌水？</summary>
+          <div class="faq-answer">把謄本上的「主建物面積」加上「附屬建物（陽台）」與「共有部分（依持分計算）」全部加總成平方公尺，切換上方模式至「輸入平方公尺」即可得出精確權狀坪數，並單獨用「主建物 m²」換算純室內實坪。</div>
+        </details>
+        <details class="faq-item">
+          <summary>為什麼 2005 年以後的新大樓公設比普遍超過 32%？</summary>
+          <div class="faq-answer">因《建築技術規則》於 2005 年 7 月起要求 8 層以上建物須設置雙安全梯、排煙室與更完整的消防機電空間，再加上無障礙電梯與社區大廳，使新大樓必要法規公設基礎即落在 30%～35% 區間。</div>
+        </details>
+        <details class="faq-item">
+          <summary>租屋看房時，如何用卷尺估算房間大概幾坪？</summary>
+          <div class="faq-answer">量出房間的長（公尺）× 寬（公尺）得到平方公尺後，乘以 0.3025 就是坪數。例如長 4 公尺、寬 3.3 公尺的臥室為 13.2 m²，大約就是 4 坪。</div>
+        </details>
+        <details class="faq-item">
+          <summary>看房計算的總價與坪數資料會被網站記錄嗎？</summary>
+          <div class="faq-answer">完全不會。本頁面所有算式皆在您的瀏覽器本地即時完成，不會傳送或儲存任何購屋預算或面積資料。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方文獻與法規參考來源">
+      <div class="source-box-title">權威法規與官方資料參考來源</div>
+      <ul>
+        <li>全國法規資料庫（內政部）— 《地籍測量實施規則》（建物面積以平方公尺為法定計量單位）：<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060003" target="_blank" rel="noopener noreferrer">https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=D0060003</a></li>
+        <li>經濟部標準檢驗局 — 《度量衡法》法定度量衡單位與傳統坪制換算基準（1 坪 ＝ 400/121 m²）：<a href="https://www.bsmi.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.bsmi.gov.tw/</a></li>
+        <li>內政部不動產資訊平台 — 建物登記面積、共有部分與公設比名詞解釋：<a href="https://pip.moi.gov.tw/" target="_blank" rel="noopener noreferrer">https://pip.moi.gov.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：試算結果僅供看屋與租屋評估參考，實際權狀面積、主建物、附屬建物與車位登記坪數均以地政機關核發之建物所有權狀與測量成果圖為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

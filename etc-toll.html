@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國道 ETC 計程通行費試算機（20km 免費・長途 75 折・eTag 9 折）｜日算集</title>
+  <meta name="description" content="依據交通部高速公路局國道計程電子收費費率標準，試算小型車、大型車、聯結車行駛國道通行費，完整拆解每日 20 公里免費里程、200 公里內標準段、逾 200 公里長途 75 折與 eTag 預儲 9 折優惠。">
+  <link rel="canonical" href="https://risuanji.pages.dev/etc-toll">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="國道 ETC 計程通行費試算機｜日算集">
+  <meta property="og:description" content="依高公局國道計程收費標準，即時計算小型車／大型車／聯結車過路費、長途 75 折與 eTag 9 折省下金額。">
+  <meta property="og:url" content="https://risuanji.pages.dev/etc-toll">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "國道 ETC 計程通行費試算機",
+    "applicationCategory": "TravelApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依交通部高速公路局國道計程收費費率表（每日 20 公里免費、20–200 公里標準費率、逾 200 公里 75 折與 eTag 預儲 9 折），試算台灣高速公路通行費。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "國道每天 20 公里免費里程是「每次上國道」都送 20 公里嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "不是。依高公局規定，免費里程是以「每車每日（00:00–23:59）」累計計算，同一天內不論上下國道幾次，合計只折抵一次 20 公里免費里程。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "連續假期（如春節、端午、中秋）國道收費規則有什麼不同？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "高公局在重大連續假期常採「單一費率」收費（取消每日 20 公里免費里程，並取消 200 公里後長途折扣，全線改按 75 折單一費率計價，例如小型車每公里 0.9 元），且國 3 新竹系統至燕巢系統可能另有差別費率，連假出發前請留意高公局公告。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "有申辦 eTag 銀行自動儲值或足額預儲，通行費打幾折？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "eTag 用戶若帳戶餘額充足或已綁定銀行自動儲值，通行費享有 9 折優惠；未申辦 eTag 之非用戶或逾期補繳者則依牌價原價計收。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "從台北開車到台中或高雄，國道過路費大概多少錢？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "以平日小型車含 20 公里免費與 eTag 9 折估算：台北至台中約 160 公里，過路費約 NT$ 151；台北至高雄約 345 公里，因超過 200 公里享長途 75 折，單程過路費約 NT$ 312（實際依起訖交流道門架為準）。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>國道 ETC 通行費試算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">交通出行・高公局計程收費標準</span>
+      <h1>國道 ETC 計程通行費試算機</h1>
+      <p class="page-lead">依據交通部高速公路局國道計程費率，一鍵試算小型車、大型車與聯結車過路費，清楚呈現每日 20 公里免費、長途 75 折與 eTag 9 折差額。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="國道 ETC 計程收費試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>選擇車種 ＆ 當日國道里程</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="etc-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <div class="form-label">車輛種類</div>
+          <div class="seg-group" role="group" aria-label="選擇國道收費車種">
+            <button type="button" class="seg-btn active" data-etc-veh="small">小型車（1.2 元/km）</button>
+            <button type="button" class="seg-btn" data-etc-veh="large">大型車（1.5 元/km）</button>
+            <button type="button" class="seg-btn" data-etc-veh="trailer">聯結車（1.8 元/km）</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="etc-km">當日累計國道行駛里程（公里 km）</label>
+          <input id="etc-km" class="input input-lg num" type="number" min="0" max="2000" step="1" value="160" inputmode="decimal">
+          <div class="chip-row" aria-label="常見台灣國道區間里程參考">
+            <button type="button" class="chip num" data-etc-preset="45">台北–桃園 45km</button>
+            <button type="button" class="chip num" data-etc-preset="85">台北–新竹 85km</button>
+            <button type="button" class="chip num" data-etc-preset="160">台北–台中 160km</button>
+            <button type="button" class="chip num" data-etc-preset="255">台北–嘉義 255km</button>
+            <button type="button" class="chip num" data-etc-preset="345">台北–高雄 345km</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <div class="form-label">優惠條件設定</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px;">
+            <label class="check-row"><input type="checkbox" id="etc-free20" checked> <span>套用「每日每車前 20 公里免費里程」（一般平日／週末）</span></label>
+            <label class="check-row"><input type="checkbox" id="etc-etag90" checked> <span>套用「eTag 預儲／銀行自動扣款 9 折優惠」</span></label>
+          </div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="etc-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="etc-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="etc-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>過路費拆解明細 ＆ 里程分級圖</span>
+          <span class="form-hint">元以下四捨五入</span>
+        </h2>
+
+        <div class="kpi-grid">
+          <div class="kpi-box highlight copyable" data-copy-target="etc-out-final" title="點擊複製預估實付過路費">
+            <div class="kpi-label">預估實付通行費 <span class="copy-hint">點此複製</span></div>
+            <div id="etc-out-final" class="kpi-value num">NT$ 151</div>
+            <div id="etc-out-saved" class="kpi-sub num">eTag 9 折省 NT$ 17</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="etc-out-raw" title="點擊複製牌價原價">
+            <div class="kpi-label">折扣前牌價參考 <span class="copy-hint">點此複製</span></div>
+            <div id="etc-out-raw" class="kpi-value num">原價 NT$ 168</div>
+            <div class="kpi-sub">未扣 eTag 9 折金額</div>
+          </div>
+        </div>
+
+        <div id="etc-waterfall" class="waterfall-list" style="margin-top:16px;" aria-label="國道三段里程費用拆解條"></div>
+
+        <div class="table-wrap" style="margin-top:16px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>車種</th>
+                <th class="text-right">20km 內</th>
+                <th class="text-right">20–200km 標準</th>
+                <th class="text-right">逾 200km（75 折）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>小型車</td><td class="text-right num">0 元</td><td class="text-right num">1.20 元／km</td><td class="text-right num">0.90 元／km</td></tr>
+              <tr><td>大型車</td><td class="text-right num">0 元</td><td class="text-right num">1.50 元／km</td><td class="text-right num">1.12 元／km</td></tr>
+              <tr><td>聯結車</td><td class="text-right num">0 元</td><td class="text-right num">1.80 元／km</td><td class="text-right num">1.35 元／km</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>國道計程收費規則白話說明</h2>
+      <ul>
+        <li><strong>每日免費優惠里程（0 – 20 km）</strong>：一般日每車每日享有前 20 公里免費，適合都會區短程通勤接駁。若當天為來回行程，建議把去程與回程里程加總後再輸入。</li>
+        <li><strong>標準費率段（20 – 200 km）</strong>：小型車每公里 <code>1.20 元</code>、大型車 <code>1.50 元</code>、聯結車 <code>1.80 元</code>。</li>
+        <li><strong>長途優惠段（超過 200 km）</strong>：當日累計超過 200 公里後的里程打 75 折（小型車 <code>0.90 元／km</code>、大型車 <code>1.12 元／km</code>、聯結車 <code>1.35 元／km</code>）。</li>
+        <li><strong>eTag 用戶 9 折</strong>：以上合計後若為 eTag 預儲或銀行自動儲值用戶，再乘以 <code>0.9</code> 並四捨五入至新台幣整數元。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>同一天來回跑兩趟台北—桃園，要分開算還是合併算？</summary>
+          <div class="faq-answer">要合併算！因為 20 公里免費與 200 公里長途折扣都是以「同一天累計總里程」為基準，例如去程 45km ＋ 回程 45km ＝ 90km，輸入 90 公里即可算出當天總過路費。</div>
+        </details>
+        <details class="faq-item">
+          <summary>國道 1 號、國道 3 號與國道 5 號的費率都一樣嗎？</summary>
+          <div class="faq-answer">一般平日國 1、國 3、國 5 均適用同一套標準計程費率；但國 3 橫向支線（如國 2、國 4、國 6、國 8、國 10）目前全線免收通行費，國道 3 號「新竹系統至燕巢系統」於特定連假或公告期間則可能有差別費率優惠。</div>
+        </details>
+        <details class="faq-item">
+          <summary>如果沒有裝 eTag 上國道會被罰款嗎？</summary>
+          <div class="faq-answer">不會馬上罰款。未辦 eTag 車輛稱為「非用戶」，只需在通行後 3 天起（自動繳費期內）至超商、遠通電收網站或 App 依原價補繳通行費即可；僅逾期未繳才會有作業處理費與罰鍰。</div>
+        </details>
+        <details class="faq-item">
+          <summary>本工具的計算結果與實際遠通帳單為何有時會差 1～2 元？</summary>
+          <div class="faq-answer">實際收費是以車輛通過的每座「收費門架間精確牌價」逐門架加總計算，而非單純以 Google 地圖總里程乘以費率，因此依上下交流道位置不同可能會有數元以內的合理誤差。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="官方國道收費資料參考來源">
+      <div class="source-box-title">官方國道計程收費資料參考來源</div>
+      <ul>
+        <li>交通部高速公路局 — 國道計程電子收費費率標準與優惠措施：<a href="https://www.freeway.gov.tw/" target="_blank" rel="noopener noreferrer">https://www.freeway.gov.tw/</a></li>
+        <li>交通部高速公路局 — 通行費官方門架試算查詢系統：<a href="https://fare.fetc.net.tw/" target="_blank" rel="noopener noreferrer">https://fare.fetc.net.tw/</a></li>
+      </ul>
+      <p class="source-disclaimer">免責聲明：本試算依高公局一般日計程費率基準估算，不含連假單一費率、國 3 差別費率及免費橫向國道分段；實際應繳金額以交通部高速公路局與遠通電收門架計費明細為準。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

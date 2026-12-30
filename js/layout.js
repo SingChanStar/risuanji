@@ -28,7 +28,7 @@
     { id: "nova", label: "諾瓦星夜" }
   ];
 
-  // 集中式工具註冊表（未來擴充新工具時，只需於此新增一筆即自動更新全站導覽列）
+  // 集中式工具註冊表（16 款台灣百科型工具，未來擴充只需於此新增即全站導覽同步）
   var TOOL_CATEGORIES = [
     {
       id: "tax",
@@ -51,18 +51,42 @@
           label: "台股稅費",
           sub: "整張手續費・證交稅・損益試算",
           keywords: "台股 股票 ETF 手續費 0.1425% 證交稅 0.3% 0.1% 券商折數 整張 買賣 成本 回本價"
+        },
+        {
+          href: "/dca-compound",
+          label: "定期定額複利",
+          sub: "存股滾雪球・72 法則・逐年成長",
+          keywords: "定期定額 複利 存股 ETF 投資 退休 72法則 滾雪球 理財 年化報酬"
         }
       ]
     },
     {
-      id: "life",
-      label: "生活費用",
+      id: "home",
+      label: "居家生活",
       items: [
         {
           href: "/electricity",
           label: "電費試算",
           sub: "台電 6 段累進・租屋一度比較",
           keywords: "電費 台電 累進 夏月 非夏月 租屋 房東 一度5元 冷氣 度數 電器耗電"
+        },
+        {
+          href: "/water-bill",
+          label: "自來水費",
+          sub: "台水 4 段 vs. 北水 5 級雙制",
+          keywords: "水費 自來水 台水 臺北自來水 北水 累進 基本費 口徑 度數 居家"
+        },
+        {
+          href: "/ping-area",
+          label: "坪數公設",
+          sub: "坪 ⇄ m²・實際室內坪・實坪單價",
+          keywords: "坪數 平方公尺 m2 公設比 實坪 權狀 謄本 買房 租屋 看房"
+        },
+        {
+          href: "/ac-btu",
+          label: "冷氣坪數",
+          sub: "建議 kW 級距・BTU・噸數・西曬",
+          keywords: "冷氣 坪數 噸數 BTU kW kcal 西曬 頂樓 挑高 變頻 空調 能源署"
         },
         {
           href: "/postage",
@@ -74,7 +98,7 @@
     },
     {
       id: "travel",
-      label: "交通雙鐵",
+      label: "交通出行",
       items: [
         {
           href: "/ticket-date",
@@ -87,6 +111,48 @@
           label: "雙鐵票價",
           sub: "高鐵 12 站・大學生／早鳥優惠",
           keywords: "高鐵 台鐵 票價 表 12站 大學生 5折 75折 88折 早鳥 65折 自由座 自強號 區間車 敬老"
+        },
+        {
+          href: "/etc-toll",
+          label: "國道 ETC",
+          sub: "20km 免費・長途 75 折・eTag 9 折",
+          keywords: "國道 高速公路 ETC eTag 過路費 通行費 計程收費 20公里 免費 長途 高公局"
+        }
+      ]
+    },
+    {
+      id: "date",
+      label: "日期換算",
+      items: [
+        {
+          href: "/roc-year",
+          label: "民國西元",
+          sub: "民國 ⇄ 西元・實歲虛歲・生肖星座",
+          keywords: "民國 西元 年份 換算 實歲 虛歲 年齡 生肖 星座 生日 民前"
+        },
+        {
+          href: "/workdays",
+          label: "工作天數",
+          sub: "2025 新制國定假日・1960–2040 月曆",
+          keywords: "工作天數 到期日 專案 國定假日 補假 萬年曆 月曆 1960 2040 4+1 小年夜 教師節 光復節 行憲"
+        },
+        {
+          href: "/tw-weight",
+          label: "台斤台兩",
+          sub: "斤兩錢 ⇄ 公克公斤・菜市場比價",
+          keywords: "台斤 台兩 台錢 公克 公斤 600g 37.5g 菜市場 超市 100g 單價 黃金 中藥"
+        }
+      ]
+    },
+    {
+      id: "health",
+      label: "健康日常",
+      items: [
+        {
+          href: "/bmi-tdee",
+          label: "BMI／TDEE",
+          sub: "衛福部成人 BMI・BMR・減脂熱量",
+          keywords: "BMI BMR TDEE 基礎代謝 熱量 減脂 增肌 衛福部 國健署 Mifflin 飲水量 健康 體重"
         }
       ]
     }
@@ -900,6 +966,16 @@
       if (printTrigger) {
         e.preventDefault();
         window.print();
+        return;
+      }
+      var copyBox = e.target.closest ? e.target.closest("[data-copy-target]") : null;
+      if (copyBox) {
+        var targetId = copyBox.getAttribute("data-copy-target");
+        var el = targetId ? document.getElementById(targetId) : null;
+        if (el) {
+          var val = (el.textContent || "").trim();
+          if (val) window.RisuanjiUI.copyText(val, "已單獨複製：" + val);
+        }
       }
     });
 

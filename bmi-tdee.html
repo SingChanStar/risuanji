@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI・BMR 基礎代謝 ＆ TDEE 每日熱量計算機（衛福部標準＋Mifflin-St Jeor 文獻）｜日算集</title>
+  <meta name="description" content="依據衛生福利部國民健康署台灣成人 BMI 體位標準（18.5/24/27/30/35）、Mifflin-St Jeor (1990) 美國臨床營養期刊 BMR 實證公式與 FAO/WHO/UNU 活動係數，精準試算 BMI、健康體重範圍、BMR、TDEE 與減脂增肌熱量。">
+  <link rel="canonical" href="https://risuanji.pages.dev/bmi-tdee">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#1b3554">
+  <meta property="og:site_name" content="日算集">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BMI・BMR 基礎代謝 ＆ TDEE 每日熱量計算機｜日算集">
+  <meta property="og:description" content="採用衛福部國健署台灣成人體位標準與 Mifflin-St Jeor (1990) 原始臨床文獻公式，完整計算 BMI、BMR、TDEE 與每日飲水建議。">
+  <meta property="og:url" content="https://risuanji.pages.dev/bmi-tdee">
+  <meta property="og:image" content="https://risuanji.pages.dev/images/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "BMI・BMR 基礎代謝 ＆ TDEE 每日熱量計算機",
+    "applicationCategory": "HealthApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+    "description": "依衛生福利部國民健康署台灣成人 BMI 切點（18.5/24/27/30/35）、Mifflin-St Jeor (1990, Am J Clin Nutr) BMR 公式與 FAO/WHO/UNU 活動係數計算 TDEE。"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "為什麼台灣衛福部的 BMI 過重標準是 24、肥胖是 27，跟歐美 WHO（25／30）不同？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "依據衛生福利部國民健康署與國內流行病學實證研究，亞洲族群在較低 BMI 數值時，內臟脂肪比例與三高、糖尿病等代謝疾病風險即顯著上升，因此台灣成人標準定為：健康體位 18.5≦BMI<24、過重 24≦BMI<27、輕度肥胖 27≦BMI<30、中度肥胖 30≦BMI<35、重度肥胖 BMI≧35。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "為什麼採用 Mifflin-St Jeor (1990) 公式而不是舊版 Harris-Benedict (1919)？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "根據美國營養學會（ADA）發表於 Journal of the American Dietetic Association (2005) 的系統性文獻回顧（Frankenfield et al.），Mifflin-St Jeor 公式在現代非肥胖與肥胖成人族群中預測靜態代謝率的準確度最高，誤差小於百年歷史的 Harris-Benedict 公式，是目前國際營養師與臨床指引最推薦的標準公式。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "減脂期間每天吃的熱量可以低於 BMR 基礎代謝率嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "一般不建議長期低於 BMR。BMR 是人體在完全靜止狀態下維持呼吸、心跳與器官運作的最低能量需求；長期過度節食易導致肌肉流失、代謝適應下降與復胖。溫和減脂通常建議每日攝取 TDEE 減去 300–500 大卡且不低於 BMR。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "我的身高、體重與年齡資料會被網站上傳或保存嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "絕對不會。本工具 100% 於您的瀏覽器本地端即時計算，不會上傳、儲存或分享任何個人健康與身體數值。"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳至主要內容</a>
+  <header id="site-header"></header>
+
+  <main id="main-content" class="container page-wrap">
+    <nav class="breadcrumb" aria-label="麵包屑導覽">
+      <a href="/">首頁</a>
+      <span aria-hidden="true">/</span>
+      <span>BMI・BMR ＆ TDEE 熱量計算</span>
+    </nav>
+
+    <header class="page-header">
+      <span class="page-badge">健康日常・實證醫學文獻標準</span>
+      <h1>BMI・BMR 基礎代謝 ＆ TDEE 每日熱量計算機</h1>
+      <p class="page-lead">依據衛生福利部國民健康署「台灣成人體位標準」、Mifflin-St Jeor (1990) 臨床實證公式與 FAO/WHO/UNU 活動係數，一次看懂健康體重、基礎代謝與每日熱量建議。</p>
+    </header>
+
+    <section class="tool-grid" aria-label="BMI、BMR 與 TDEE 試算區">
+      <div class="card">
+        <h2 class="section-title">
+          <span>輸入基本身體條件</span>
+          <span class="header-tools-group">
+            <button type="button" class="reset-btn print-btn" data-print-report="true">列印／存 PDF</button>
+            <button type="button" id="bmi-reset-btn" class="reset-btn">重設</button>
+          </span>
+        </h2>
+
+        <div class="form-group">
+          <div class="form-label">生理性別（用於 Mifflin-St Jeor 基礎代謝常數）</div>
+          <div class="seg-group" role="group" aria-label="選擇生理性別">
+            <button type="button" class="seg-btn active" data-bmi-sex="male">男性（+5）</button>
+            <button type="button" class="seg-btn" data-bmi-sex="female">女性（-161）</button>
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="bmi-height">身高（公分 cm）</label>
+            <input id="bmi-height" class="input input-lg num" type="number" min="100" max="240" step="0.5" value="172" inputmode="decimal">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bmi-weight">體重（公斤 kg）</label>
+            <input id="bmi-weight" class="input input-lg num" type="number" min="25" max="250" step="0.5" value="68" inputmode="decimal">
+          </div>
+        </div>
+
+        <div class="input-row stack-sm">
+          <div class="form-group">
+            <label class="form-label" for="bmi-age">年齡（實歲）</label>
+            <input id="bmi-age" class="input num" type="number" min="18" max="100" step="1" value="28" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="bmi-pal">日常活動強度（PAL 係數）</label>
+            <select id="bmi-pal" class="select">
+              <option value="1.2">久坐不動／辦公室少運動（× 1.20）</option>
+              <option value="1.375" selected>輕度活動／每週運動 1–3 天（× 1.375）</option>
+              <option value="1.55">中度活動／每週運動 3–5 天（× 1.55）</option>
+              <option value="1.725">高度活動／每週運動 6–7 天（× 1.725）</option>
+              <option value="1.9">極高強度／體力勞動或運動員（× 1.90）</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="action-bar triple">
+          <button type="button" id="bmi-copy-btn" class="btn btn-primary">一鍵複製結果</button>
+          <button type="button" id="bmi-card-btn" class="btn">下載圖卡</button>
+          <button type="button" id="bmi-share-btn" class="btn">複製連結</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">
+          <span>體位評估 ＆ 每日熱量建議</span>
+          <span class="form-hint">衛福部 18 歲以上成人標準</span>
+        </h2>
+
+        <div class="kpi-box highlight" style="margin-bottom:12px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div class="kpi-label">身體質量指數（BMI）</div>
+              <div id="bmi-out-val" class="kpi-value num">23.0</div>
+            </div>
+            <span id="bmi-out-cat" class="status-badge ok">健康體位（標準）</span>
+          </div>
+          <div id="bmi-out-ideal" class="kpi-sub num" style="margin-top:6px;">健康體重範圍：54.7 – 70.7 kg</div>
+
+          <div class="bmi-gauge-wrap" aria-label="台灣衛福部成人 BMI 區間光譜條">
+            <div id="bmi-gauge-pin" class="bmi-gauge-pin" style="left:35%;"></div>
+            <div class="bmi-gauge-bar">
+              <div class="bmi-g-1" title="過輕 <18.5"></div>
+              <div class="bmi-g-2" title="健康 18.5–23.9"></div>
+              <div class="bmi-g-3" title="過重 24–26.9"></div>
+              <div class="bmi-g-4" title="輕度肥胖 27–29.9"></div>
+              <div class="bmi-g-5" title="中度肥胖 30–34.9"></div>
+              <div class="bmi-g-6" title="重度肥胖 ≧35"></div>
+            </div>
+            <div class="bmi-gauge-ticks num">
+              <span>15</span><span>18.5</span><span>24</span><span>27</span><span>30</span><span>35+</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box copyable" data-copy-target="bmi-out-bmr" title="點擊複製 BMR">
+            <div class="kpi-label">基礎代謝率 BMR <span class="copy-hint">點此複製</span></div>
+            <div id="bmi-out-bmr" class="kpi-value num">1,620 kcal</div>
+            <div class="kpi-sub">靜止不動最低需求</div>
+          </div>
+          <div class="kpi-box copyable" data-copy-target="bmi-out-tdee" title="點擊複製 TDEE">
+            <div class="kpi-label">每日總消耗 TDEE <span class="copy-hint">點此複製</span></div>
+            <div id="bmi-out-tdee" class="kpi-value num">2,228 kcal</div>
+            <div class="kpi-sub">維持體重參考熱量</div>
+          </div>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>飲食管理目標</th>
+                <th class="text-right">每日參考攝取量</th>
+                <th>說明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>溫和減脂（熱量赤字）</td><td id="bmi-out-cut" class="text-right num" style="font-weight:800;color:var(--brand-text);">1,828 kcal／日</td><td>TDEE － 400（不低於 BMR）</td></tr>
+              <tr><td>維持目前體重</td><td id="bmi-out-keep" class="text-right num" style="font-weight:800;">2,228 kcal／日</td><td>約等於 TDEE</td></tr>
+              <tr><td>乾淨增肌（熱量盈餘）</td><td id="bmi-out-bulk" class="text-right num" style="font-weight:800;">2,528 kcal／日</td><td>TDEE ＋ 300 搭配重訓</td></tr>
+              <tr><td>每日基本飲水參考</td><td id="bmi-out-water" class="text-right num" style="font-weight:800;">2,040 – 2,380 mL／日</td><td>體重(kg) × 30–35 mL</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Google AdSense Slot: Tool Bottom -->
+
+    <article class="content-section">
+      <h2>實證公式與台灣成人體位標準</h2>
+      <ul>
+        <li><strong>身體質量指數（BMI）</strong>：<code>體重 (kg) ÷ 身高 (m)²</code>。衛福部國健署台灣成人分級：過輕 <code>&lt; 18.5</code>、健康體位 <code>18.5 – 23.9</code>、過重 <code>24.0 – 26.9</code>、輕度肥胖 <code>27.0 – 29.9</code>、中度肥胖 <code>30.0 – 34.9</code>、重度肥胖 <code>≧ 35.0</code>。</li>
+        <li><strong>基礎代謝率（BMR — Mifflin-St Jeor, 1990）</strong>：
+          男性 <code>10 × 體重(kg) ＋ 6.25 × 身高(cm) － 5 × 年齡 ＋ 5</code>；
+          女性 <code>10 × 體重(kg) ＋ 6.25 × 身高(cm) － 5 × 年齡 － 161</code>。</li>
+        <li><strong>每日總消耗熱量（TDEE）</strong>：<code>BMR × 日常活動係數 (PAL)</code>。</li>
+      </ul>
+
+      <!-- Google AdSense Slot: Content Mid -->
+
+      <h2>常見問題 FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>有固定重訓、肌肉量高的人，為什麼 BMI 會顯示過重？</summary>
+          <div class="faq-answer">BMI 僅計算身高與總體重，無法區分脂肪與骨骼肌重量。肌肉量偏高者建議同時參考「體脂率」與「腰圍」（國健署建議男性腰圍小於 90 公分、女性小於 80 公分），較能客觀評估代謝健康。</div>
+        </details>
+        <details class="faq-item">
+          <summary>兒童、青少年或孕婦可以使用這套成人 BMI 與 BMR 試算嗎？</summary>
+          <div class="faq-answer">不適用。未滿 18 歲兒童與青少年需依衛福部「兒童與青少年生長身體質量指數建議值」按性別與年齡百分位判讀；孕婦、哺乳期婦女及洗腎／慢性病患者之熱量與飲水需求亦與一般成人不同，請諮詢醫師或營養師。</div>
+        </details>
+        <details class="faq-item">
+          <summary>TDEE 算出來後，體重兩週都沒變怎麼辦？</summary>
+          <div class="faq-answer">所有預測公式對個人體質、體脂率與非運動性活動產熱（NEAT）皆存在約 ±10% 合理誤差。建議實際記錄飲食與晨起體重 2 週，再依體重變化微調 ±150～200 大卡，就是專屬於您的真實 TDEE。</div>
+        </details>
+        <details class="faq-item">
+          <summary>每天喝水量「體重 × 30–35 mL」包含湯、茶或無糖黑咖啡嗎？</summary>
+          <div class="faq-answer">一般健康成人以白開水為主，清湯與無糖茶飲亦可計入部分總液體攝取；但若有心臟衰竭、腎臟疾病或醫師限制飲水醫囑，切勿直接套用此公式，請務必遵照醫囑攝取水分。</div>
+        </details>
+      </div>
+    </article>
+
+    <aside class="source-box" aria-label="權威醫學與營養學文獻參考來源">
+      <div class="source-box-title">權威醫學與營養學文獻參考來源</div>
+      <ul>
+        <li><strong>衛生福利部國民健康署</strong> — 《成人肥胖防治實證指引》暨台灣 18 歲以上成人 BMI 體位標準（18.5 / 24 / 27 / 30 / 35）：<a href="https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&pid=9737" target="_blank" rel="noopener noreferrer">https://www.hpa.gov.tw/Pages/Detail.aspx?nodeid=542&amp;pid=9737</a></li>
+        <li><strong>Mifflin MD, St Jeor ST, Hill LA, Scott BJ, Daugherty SA, Koh YO (1990)</strong>. "A new predictive equation for resting energy expenditure in healthy individuals." <em>The American Journal of Clinical Nutrition</em>, 51(2):241–247. <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">PubMed PMID: 2305711</a></li>
+        <li><strong>Frankenfield D, Roth-Yousey L, Compher C (2005)</strong>. "Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review." <em>Journal of the American Dietetic Association</em>, 105(5):775–789. <a href="https://pubmed.ncbi.nlm.nih.gov/15883556/" target="_blank" rel="noopener noreferrer">PubMed PMID: 15883556</a></li>
+        <li><strong>FAO / WHO / UNU Expert Consultation (2004)</strong>. <em>Human Energy Requirements</em> (Physical Activity Level, PAL 評估框架)：<a href="https://www.fao.org/3/y5686e/y5686e00.htm" target="_blank" rel="noopener noreferrer">https://www.fao.org/3/y5686e/y5686e00.htm</a></li>
+      </ul>
+      <p class="source-disclaimer">醫療與健康免責聲明：本試算工具僅供一般健康成人日常自我管理與衛教參考，不構成醫療診斷、營養處方或減重治療建議。未滿 18 歲、孕產婦、銀髮族或患有慢性疾病者，請諮詢合格醫師或臨床營養師。</p>
+    </aside>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/layout.js"></script>
+  <script src="js/tools-extra.js"></script>
+</body>
+</html>

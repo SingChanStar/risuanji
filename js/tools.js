@@ -2702,6 +2702,8 @@
     var emptyEl = document.getElementById("home-search-empty");
     var termEl = document.getElementById("home-search-term");
     var resetBtn = document.getElementById("home-search-reset");
+    var catBtns = Array.prototype.slice.call(document.querySelectorAll("[data-home-cat]"));
+    var activeCat = "all";
 
     function loadPins() {
       try {
@@ -2764,23 +2766,40 @@
       var shown = 0;
 
       cards.forEach(function (wrap) {
+        var catMatch = activeCat === "all" || wrap.getAttribute("data-category") === activeCat;
         var hay = (wrap.textContent + " " + (wrap.getAttribute("data-keywords") || "")).toLowerCase();
-        var match = tokens.every(function (tk) {
+        var kwMatch = tokens.every(function (tk) {
           return hay.indexOf(tk) !== -1;
         });
+        var match = catMatch && kwMatch;
         wrap.style.display = match ? "" : "none";
         if (match) shown++;
       });
 
       if (clearBtn) clearBtn.style.display = q ? "" : "none";
       if (countEl) {
-        countEl.textContent = q ? "找到 " + shown + " 款符合工具" : "共顯示 " + cards.length + " 款工具";
+        if (q || activeCat !== "all") {
+          countEl.textContent = "顯示 " + shown + " 款符合工具（共 " + cards.length + " 款）";
+        } else {
+          countEl.textContent = "共顯示 " + cards.length + " 款工具";
+        }
       }
       if (emptyEl) {
         emptyEl.style.display = shown === 0 ? "block" : "none";
       }
-      if (termEl) termEl.textContent = inputEl.value.trim();
+      if (termEl) termEl.textContent = inputEl.value.trim() || "此分類";
     }
+
+    catBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeCat = btn.getAttribute("data-home-cat") || "all";
+        catBtns.forEach(function (b) {
+          b.classList.toggle("active", b === btn);
+          b.setAttribute("aria-pressed", String(b === btn));
+        });
+        filter();
+      });
+    });
 
     inputEl.addEventListener("input", filter);
     inputEl.addEventListener("keydown", function (e) {
@@ -2801,6 +2820,12 @@
     if (resetBtn) {
       resetBtn.addEventListener("click", function () {
         inputEl.value = "";
+        activeCat = "all";
+        catBtns.forEach(function (b) {
+          var isAll = b.getAttribute("data-home-cat") === "all";
+          b.classList.toggle("active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        });
         filter();
         inputEl.focus();
       });
@@ -2808,6 +2833,12 @@
 
     document.querySelectorAll("[data-search-chip]").forEach(function (chip) {
       chip.addEventListener("click", function () {
+        activeCat = "all";
+        catBtns.forEach(function (b) {
+          var isAll = b.getAttribute("data-home-cat") === "all";
+          b.classList.toggle("active", isAll);
+          b.setAttribute("aria-pressed", String(isAll));
+        });
         inputEl.value = chip.getAttribute("data-search-chip");
         filter();
       });
@@ -2837,22 +2868,7 @@
     }
   }
 
-  function initClickToCopyKpis() {
-    document.addEventListener("click", function (e) {
-      var box = e.target.closest ? e.target.closest("[data-copy-target]") : null;
-      if (!box) return;
-      var targetId = box.getAttribute("data-copy-target");
-      var el = targetId ? document.getElementById(targetId) : null;
-      if (!el) return;
-      var val = (el.textContent || "").trim();
-      if (val) {
-        copyWithToast(val, "已單獨複製：" + val);
-      }
-    });
-  }
-
   document.addEventListener("DOMContentLoaded", function () {
-    initClickToCopyKpis();
     initHomeSearch();
     initInvoicePage();
     initElectricityPage();
