@@ -13,7 +13,7 @@
     serviceHours: "週一至週五 10:00~17:00（1~3 個工作天回覆）",
     ecpayUrl: "https://p.ecpay.com.tw/7C6E0A9",
     ecpayQrImg: "/images/ecpay-qr.png",
-    brandLogo: "/images/logo-a-abacus.svg",
+    brandLogo: "/images/logo-d-nova.svg",
     web3formsKey: "cbbe8516-fcee-4f1f-aa81-d22df41a1687"
   };
 
