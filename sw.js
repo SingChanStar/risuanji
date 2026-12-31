@@ -4,7 +4,7 @@
    - 無網路（如搭高鐵進隧道、地下室）自動回傳本機快取，所有試算照常秒算
    - 外部 API（如 Web3Forms 回饋表單）絕不快取
    ========================================================================== */
-var CACHE_NAME = "risuanji-offline-v1.5.3";
+var CACHE_NAME = "risuanji-offline-v1.6";
 
 var PRECACHE_URLS = [
   "/",

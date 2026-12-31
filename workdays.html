@@ -175,6 +175,56 @@
       </div>
     </section>
 
+    <section id="wd-year-overview" class="year-overview-card" aria-label="全年國定假日與連假總覽">
+      <div class="section-title" style="flex-wrap:wrap;margin-bottom:6px;">
+        <span id="wd-year-ov-title">全年連假 ＆ 國定假日總覽</span>
+        <button type="button" id="wd-ics-btn" class="btn btn-primary btn-sm">下載本年假日 .ics 日曆檔</button>
+      </div>
+      <div id="wd-year-ov-stats" class="form-hint num" style="margin-bottom:10px;"></div>
+
+      <div style="font-size:0.86rem;font-weight:800;color:var(--text-primary);margin-bottom:4px;">本年度 3 天以上連續假期（可直接一鍵帶入高鐵／台鐵搶票日）</div>
+      <div id="wd-year-longweekends" class="lw-grid"></div>
+
+      <details class="mini-helper" open>
+        <summary>展開檢視該年度全部 12 個月國定假日明細表（點任一列可切至該月月曆）</summary>
+        <div class="mini-helper-body">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>星期</th>
+                  <th>國定假日／補假名稱</th>
+                  <th class="text-right">快速跳轉</th>
+                </tr>
+              </thead>
+              <tbody id="wd-year-hol-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <section class="next-tool-strip" aria-label="下一步關聯試算推薦">
+      <div class="next-tool-head">下一步常用關聯工具</div>
+      <div class="next-tool-grid">
+        <a class="next-tool-link" href="/ticket-date">
+          <div>
+            <strong>高鐵／台鐵搶票日期秒算機</strong>
+            <small>看到連假想返鄉出遊？直接算提前 29 天／28 天凌晨 00:00 開搶日</small>
+          </div>
+          <span class="next-tool-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="next-tool-link" href="/roc-year">
+          <div>
+            <strong>民國年 ⇄ 西元年 ＆ 歲數秒算</strong>
+            <small>同步對照民國紀年、法定實歲、虛歲與十二生肖星座</small>
+          </div>
+          <span class="next-tool-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
     <!-- Google AdSense Slot: Tool Bottom -->
 
     <article class="content-section">

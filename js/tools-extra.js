@@ -537,6 +537,117 @@
     };
   }
 
+  function getYearHolidayOverview(year, applyMakeup) {
+    var y = Math.max(1960, Math.min(2040, Number(year) || 2026));
+    var mk = applyMakeup !== false;
+    var hols = getTaiwanHolidays(y, mk);
+    var wkNames = ["日", "一", "二", "三", "四", "五", "六"];
+
+    var holidaysList = Object.keys(hols)
+      .filter(function (k) { return k.indexOf(String(y) + "-") === 0; })
+      .sort()
+      .map(function (k) {
+        var dt = parseYMD(k);
+        return {
+          date: k,
+          month: dt.getMonth() + 1,
+          day: dt.getDate(),
+          weekday: wkNames[dt.getDay()],
+          name: hols[k]
+        };
+      });
+
+    // Detect consecutive 3+ day long weekends containing at least 1 statutory holiday
+    var longWeekends = [];
+    var cur = new Date(y, 0, 1);
+    var end = new Date(y, 11, 31);
+    var block = [];
+
+    function flushBlock() {
+      if (block.length >= 3) {
+        var holNames = [];
+        block.forEach(function (item) {
+          if (item.holName) {
+            var base = item.holName.replace(/（補假）/g, "").replace(/補假/g, "").trim();
+            if (base.indexOf("春節") !== -1 || base.indexOf("除夕") !== -1 || base.indexOf("小年夜") !== -1) base = "農曆春節連假";
+            else if (base.indexOf("元旦") !== -1) base = "元旦連假";
+            else if (base.indexOf("和平") !== -1) base = "二二八連假";
+            else if (base.indexOf("兒童") !== -1 || base.indexOf("清明") !== -1) base = "兒童清明連假";
+            else if (base.indexOf("勞動") !== -1) base = "勞動節連假";
+            else if (base.indexOf("端午") !== -1) base = "端午連假";
+            else if (base.indexOf("教師") !== -1) base = "教師節連假";
+            else if (base.indexOf("中秋") !== -1) base = "中秋連假";
+            else if (base.indexOf("國慶") !== -1) base = "國慶連假";
+            else if (base.indexOf("光復") !== -1) base = "光復節連假";
+            else if (base.indexOf("行憲") !== -1) base = "行憲紀念日連假";
+            if (base && holNames.indexOf(base) === -1) holNames.push(base);
+          }
+        });
+        if (holNames.length > 0) {
+          var first = block[0];
+          var last = block[block.length - 1];
+          longWeekends.push({
+            title: holNames.slice(0, 2).join("／"),
+            start: first.date,
+            end: last.date,
+            startMonth: first.month,
+            days: block.length
+          });
+        }
+      }
+      block = [];
+    }
+
+    var totalWorkdays = 0;
+    while (cur <= end) {
+      var k = formatYMD(cur);
+      var dow = cur.getDay();
+      var hName = hols[k] || "";
+      var isOff = dow === 0 || dow === 6 || !!hName;
+      if (isOff) {
+        block.push({ date: k, month: cur.getMonth() + 1, holName: hName });
+      } else {
+        totalWorkdays++;
+        flushBlock();
+      }
+      cur = shiftDays(cur, 1);
+    }
+    flushBlock();
+
+    return {
+      year: y,
+      rocYear: y - 1911,
+      totalWorkdays: totalWorkdays,
+      holidaysList: holidaysList,
+      longWeekends: longWeekends
+    };
+  }
+
+  function buildYearHolidaysIcs(year, applyMakeup) {
+    var ov = getYearHolidayOverview(year, applyMakeup);
+    var lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Risuanji//Taiwan Holidays 1960-2040//ZH-TW",
+      "CALSCALE:GREGORIAN",
+      "X-WR-CALNAME:台灣 " + ov.year + " 年國定假日（日算集）",
+      "X-WR-TIMEZONE:Asia/Taipei"
+    ];
+    ov.holidaysList.forEach(function (h) {
+      var dtStart = h.date.replace(/-/g, "");
+      var nextDay = formatYMD(shiftDays(parseYMD(h.date), 1)).replace(/-/g, "");
+      lines.push("BEGIN:VEVENT");
+      lines.push("UID:tw-holiday-" + dtStart + "@risuanji.pages.dev");
+      lines.push("DTSTART;VALUE=DATE:" + dtStart);
+      lines.push("DTEND;VALUE=DATE:" + nextDay);
+      lines.push("SUMMARY:[台灣國定假日] " + h.name);
+      lines.push("DESCRIPTION:日算集 1960–2040 台灣國定假日萬年曆（依現行紀念日及節日實施條例）https://risuanji.pages.dev/workdays");
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n") + "\r\n";
+  }
+
   // --------------------------------------------------------------------------
   // 7. 台灣台斤／台兩 ⇄ 公克／公斤 ＆ 菜市場單價換算
   // 法源：經濟部標準檢驗局《度量衡法》 1 台斤 = 600g = 16 台兩 = 160 錢
@@ -693,6 +804,8 @@
     calcEtcToll: calcEtcToll,
     calcRocYear: calcRocYear,
     getTaiwanHolidays: getTaiwanHolidays,
+    getYearHolidayOverview: getYearHolidayOverview,
+    buildYearHolidaysIcs: buildYearHolidaysIcs,
     calcWorkdaysRange: calcWorkdaysRange,
     addWorkdays: addWorkdays,
     calcTwWeight: calcTwWeight,
@@ -746,6 +859,14 @@
       document.getElementById("ping-bar-pub").style.width = res.pubRatio + "%";
       document.getElementById("ping-bar-real-lbl").textContent = "室內實坪 " + fmtDec(res.realPing, 2) + " 坪（" + fmtDec(realPct, 1) + "%）";
       document.getElementById("ping-bar-pub-lbl").textContent = "公設空間 " + fmtDec(res.pubPing, 2) + " 坪（" + fmtDec(res.pubRatio, 1) + "%）";
+
+      var nextAcLink = document.getElementById("ping-next-ac");
+      var nextAcSub = document.getElementById("ping-next-ac-sub");
+      if (nextAcLink && res.realPing > 0) {
+        var acP = Math.max(1, Math.round(res.realPing * 10) / 10);
+        nextAcLink.href = "/ac-btu?p=" + encodeURIComponent(String(acP));
+        if (nextAcSub) nextAcSub.textContent = "自動帶入實際室內 " + fmtDec(acP, 1) + " 坪，立即試算冷氣建議 kW 級距與噸數";
+      }
     }
 
     modeBtns.forEach(function (btn) {
@@ -832,6 +953,17 @@
       document.getElementById("ac-bar-extra").style.width = extraPct + "%";
       document.getElementById("ac-factor-summary").textContent =
         "總冷房熱負荷係數：" + Math.round(res.factor * 100) + "%（基礎 100%" + (extraPct > 0 ? " ＋ 環境熱源加成 +" + Math.round((res.factor - 1) * 100) + "%" : "，無額外熱源") + "）";
+
+      var nextElecLink = document.getElementById("ac-next-elec");
+      var nextElecSub = document.getElementById("ac-next-elec-sub");
+      if (nextElecLink) {
+        // 依經濟部能源署一級能效變頻冷氣常見 CSPF ≈ 5.5 估算：每日吹 8 小時 × 雙月 60 天
+        var est2mKwh = Math.max(20, Math.round((res.suggestedClassKw / 5.5) * 8 * 60));
+        nextElecLink.href = "/electricity?kwh=" + est2mKwh + "&m=2&s=summer";
+        if (nextElecSub) {
+          nextElecSub.textContent = "預估 " + fmtDec(res.suggestedClassKw, 1) + " kW 變頻冷氣夏月每天吹 8 小時（雙月約 " + fmtNum(est2mKwh) + " 度），直接帶入台電 6 段試算";
+        }
+      }
     }
 
     document.getElementById("ac-dim-apply").addEventListener("click", function () {
@@ -1103,6 +1235,19 @@
         rows.push("<tr" + hl + "><td class='num'>" + ay + " 年</td><td class='num'>" + ry + "</td><td>屬" + z + "</td></tr>");
       }
       document.getElementById("roc-near-tbody").innerHTML = rows.join("");
+
+      var nextWdLink = document.getElementById("roc-next-workdays");
+      var nextWdSub = document.getElementById("roc-next-workdays-sub");
+      if (nextWdLink) {
+        var clampedY = Math.max(1960, Math.min(2040, res.adYear));
+        nextWdLink.href = "/workdays?y=" + clampedY + "&mo=1";
+        if (nextWdSub) {
+          nextWdSub.textContent =
+            res.adYear >= 1960 && res.adYear <= 2040
+              ? "直接開啟西元 " + res.adYear + " 年（" + res.rocLabel + "）全年國定假日與 12 個月連假總覽"
+              : "目前萬年曆收錄 1960–2040 年，點擊前往查看 " + clampedY + " 年國定假日";
+        }
+      }
     }
 
     modeBtns.forEach(function (b) {
@@ -1266,6 +1411,95 @@
       } else {
         calHolListEl.innerHTML = '<li style="color:var(--text-muted);">本月無國定假日。</li>';
       }
+
+      renderYearOverview(y, applyMk);
+    }
+
+    var ovTitleEl = document.getElementById("wd-year-ov-title");
+    var ovStatsEl = document.getElementById("wd-year-ov-stats");
+    var ovLwEl = document.getElementById("wd-year-longweekends");
+    var ovTbodyEl = document.getElementById("wd-year-hol-tbody");
+
+    function renderYearOverview(y, applyMk) {
+      if (!ovTitleEl || !ovLwEl || !ovTbodyEl) return;
+      var ov = getYearHolidayOverview(y, applyMk);
+      ovTitleEl.textContent = ov.year + " 年（民國 " + ov.rocYear + " 年）全年連假 ＆ 國定假日總覽";
+      if (ovStatsEl) {
+        ovStatsEl.textContent =
+          "全年上班工作天 " + ov.totalWorkdays + " 天・國定假日與補假共 " + ov.holidaysList.length + " 日・3 天以上連假共 " + ov.longWeekends.length + " 個";
+      }
+
+      if (ov.longWeekends.length) {
+        ovLwEl.innerHTML = ov.longWeekends
+          .map(function (lw) {
+            return (
+              '<div class="lw-card">' +
+                '<div class="lw-card-top">' +
+                  "<strong>" + escapeHtml(lw.title) + "</strong>" +
+                  '<span class="lw-badge num">連休 ' + lw.days + " 天</span>" +
+                "</div>" +
+                '<div class="lw-dates num">' + lw.start + " ～ " + lw.end + "</div>" +
+                '<div class="lw-actions">' +
+                  '<button type="button" class="btn btn-sm" data-jump-month="' + lw.startMonth + '">看月曆</button>' +
+                  '<a class="btn btn-sm" href="/ticket-date?d=' + lw.start + "&ret=" + lw.end + '">算搶票日 →</a>' +
+                "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      } else {
+        ovLwEl.innerHTML = '<div style="font-size:0.84rem;color:var(--text-muted);">目前條件下無 3 天以上連續假期（請確認是否已勾選法定補假規則）。</div>';
+      }
+
+      ovTbodyEl.innerHTML = ov.holidaysList
+        .map(function (h) {
+          return (
+            '<tr class="hol-jump-row" data-jump-month="' + h.month + '" title="點擊切換上方月曆至 ' + h.month + ' 月">' +
+              '<td class="num"><strong>' + h.date + "</strong></td>" +
+              "<td>週" + h.weekday + "</td>" +
+              "<td>" + escapeHtml(h.name) + "</td>" +
+              '<td class="text-right"><span style="font-size:0.78rem;color:var(--brand-text);font-weight:700;">切至 ' + h.month + " 月 →</span></td>" +
+            "</tr>"
+          );
+        })
+        .join("");
+    }
+
+    var ovWrap = document.getElementById("wd-year-overview");
+    if (ovWrap) {
+      ovWrap.addEventListener("click", function (e) {
+        var jumper = e.target.closest ? e.target.closest("[data-jump-month]") : null;
+        if (!jumper) return;
+        if (e.target.closest && e.target.closest("a")) return;
+        var mo = jumper.getAttribute("data-jump-month");
+        if (mo) {
+          calMonthEl.value = mo;
+          renderCalendar();
+          var calTop = document.getElementById("wd-cal-grid");
+          if (calTop && calTop.scrollIntoView) calTop.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      });
+    }
+
+    var icsBtn = document.getElementById("wd-ics-btn");
+    if (icsBtn) {
+      icsBtn.addEventListener("click", function () {
+        var y = Number(calYearEl.value);
+        var icsText = buildYearHolidaysIcs(y, makeupEl.checked);
+        try {
+          var blob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+          var a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = "risuanji-tw-holidays-" + y + ".ics";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+          if (window.RisuanjiUI) window.RisuanjiUI.showToast("已下載 " + y + " 年台灣國定假日 .ics 行事曆檔，可直接匯入 Google／iPhone 日曆！");
+        } catch (err) {
+          if (window.RisuanjiUI) window.RisuanjiUI.showToast("下載失敗，請改用現代瀏覽器開啟");
+        }
+      });
     }
 
     function update() {

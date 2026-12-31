@@ -2538,6 +2538,15 @@
         '<tr><td>賣出券商手續費</td><td class="text-right num">最低 20 元・無條件捨去</td><td class="text-right num">NT$ ' + fmtNum(res.sellFee) + "</td></tr>" +
         '<tr><td>賣出證券交易稅</td><td class="text-right num">' + (res.assetType === "etf" ? "ETF 0.1%" : "個股 0.3%") + '</td><td class="text-right num">NT$ ' + fmtNum(res.sellTax) + "</td></tr>" +
         '<tr><td><strong>預估淨損益</strong></td><td class="text-right num">實拿 － 總成本</td><td class="text-right num"><strong>' + pSign + "NT$ " + fmtNum(res.profit) + "</strong></td></tr>";
+
+      var nextDca = document.getElementById("stk-next-dca");
+      var nextDcaSub = document.getElementById("stk-next-dca-sub");
+      if (nextDca && res.buyTotal > 0) {
+        nextDca.href = "/dca-compound?i=" + Math.round(res.buyTotal);
+        if (nextDcaSub) {
+          nextDcaSub.textContent = "將本次投入成本 NT$ " + fmtNum(res.buyTotal) + " 作為初始本金，直接試算長期定期定額複利成長";
+        }
+      }
     }
 
     typeBtns.forEach(function (btn) {
