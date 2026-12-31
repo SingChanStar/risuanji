@@ -518,32 +518,6 @@ th,
   outline: none;
 }
 
-@media (max-width: 440px) {
-  .container {
-    padding: 0 14px;
-  }
-  .nav-inner {
-    gap: 6px;
-  }
-  .nav-actions {
-    gap: 4px;
-  }
-  .style-select {
-    font-size: 0.75rem;
-    padding: 0 4px;
-    min-width: 82px;
-    max-width: 94px;
-  }
-  .icon-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 0.76rem;
-  }
-  .btn-coffee {
-    padding: 6px 8px;
-  }
-}
-
 .mobile-cat-title {
   font-size: 0.76rem;
   font-weight: 800;
@@ -1524,6 +1498,42 @@ th,
 @media (min-width: 1020px) {
   .nav-toggle {
     display: none;
+  }
+}
+
+@media (max-width: 440px) {
+  .container {
+    padding: 0 12px;
+  }
+  .nav-inner {
+    gap: 6px;
+  }
+  .brand-link {
+    gap: 7px;
+    font-size: 0.96rem;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .nav-actions {
+    gap: 4px;
+  }
+  .style-select {
+    height: 32px;
+    font-size: 0.74rem;
+    padding: 0 4px;
+    min-width: 80px;
+    max-width: 88px;
+  }
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.76rem;
+  }
+  .btn-coffee {
+    height: 32px;
+    padding: 0 8px;
   }
 }
 
