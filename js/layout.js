@@ -122,7 +122,7 @@
     },
     {
       id: "date",
-      label: "日期換算",
+      label: "日期・單位",
       items: [
         {
           href: "/roc-year",

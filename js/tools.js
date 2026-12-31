@@ -2854,15 +2854,26 @@
         var raw = localStorage.getItem("risuanji_recent_tools");
         var list = raw ? JSON.parse(raw) : [];
         if (Array.isArray(list) && list.length > 0) {
-          recentBar.innerHTML =
-            '<span class="recent-bar-label">最近使用：</span>' +
-            list
-              .map(function (it) {
-                var cleanHref = it.href && it.href.indexOf("/") === 0 ? it.href.replace(/\.html$/i, "") : "/" + String(it.href || "").replace(/\.html$/i, "");
-                return '<a class="recent-pill" href="' + escapeHtml(cleanHref) + '">' + escapeHtml(it.label) + "</a>";
-              })
-              .join("");
-          recentBar.classList.add("visible");
+          var seenRecent = {};
+          var dedupRecent = [];
+          list.forEach(function (it) {
+            if (!it || !it.href) return;
+            var cleanHref = it.href.indexOf("/") === 0 ? it.href.replace(/\.html$/i, "") : "/" + String(it.href).replace(/\.html$/i, "");
+            if (!seenRecent[cleanHref]) {
+              seenRecent[cleanHref] = true;
+              dedupRecent.push({ href: cleanHref, label: it.label });
+            }
+          });
+          if (dedupRecent.length > 0) {
+            recentBar.innerHTML =
+              '<span class="recent-bar-label">最近使用：</span>' +
+              dedupRecent
+                .map(function (it) {
+                  return '<a class="recent-pill" href="' + escapeHtml(it.href) + '">' + escapeHtml(it.label) + "</a>";
+                })
+                .join("");
+            recentBar.classList.add("visible");
+          }
         }
       } catch (e) {}
     }

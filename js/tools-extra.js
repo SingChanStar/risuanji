@@ -1235,7 +1235,17 @@
         if (rStart && rEnd && key >= rStart && key <= rEnd) cls += " in-range";
         if (key === rStart || key === rEnd) cls += " is-edge";
 
-        var shortTag = holName ? holName.replace(/（.*?）/g, "").slice(0, 4) : "";
+        var shortTag = "";
+        if (holName) {
+          if (holName.indexOf("元旦") !== -1) shortTag = "元旦";
+          else if (holName.indexOf("清明") !== -1 && holName.indexOf("補假") === -1) shortTag = "清明節";
+          else if (holName.indexOf("光復") !== -1) shortTag = "光復節";
+          else if (holName.indexOf("教師") !== -1) shortTag = "教師節";
+          else if (holName.indexOf("行憲") !== -1) shortTag = "行憲日";
+          else if (holName.indexOf("和平紀念") !== -1) shortTag = "228";
+          else if (holName.indexOf("補假") !== -1) shortTag = "補假";
+          else shortTag = holName.replace(/（.*?）/g, "").slice(0, 4);
+        }
         html +=
           '<button type="button" class="' + cls + '" data-cal-pick="' + key + '" title="' + escapeHtml(key + (holName ? " " + holName : "")) + '">' +
             '<span class="cal-day-num">' + d + "</span>" +
